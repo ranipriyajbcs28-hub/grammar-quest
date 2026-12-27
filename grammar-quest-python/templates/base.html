@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}GRAMMAR QUEST – Spin, Learn &amp; Win!{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('dashboard' if student else 'landing') }}" class="brand">
+        <span class="brand-badge">🎡</span>
+        <span>
+          <span class="brand-title">GRAMMAR QUEST</span>
+        </span>
+      </a>
+
+      {% if student %}
+      <nav class="nav-links">
+        <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">🏠 Home</a>
+        <a href="{{ url_for('topics') }}" class="nav-link {% if request.endpoint == 'topics' %}active{% endif %}">📚 Topics</a>
+        <a href="{{ url_for('topic_leaderboard', slug='synonym') }}" class="nav-link {% if request.endpoint == 'topic_leaderboard' %}active{% endif %}">🥇 Topic Ranks</a>
+        <a href="{{ url_for('overall_leaderboard') }}" class="nav-link {% if request.endpoint == 'overall_leaderboard' %}active{% endif %}">👑 Overall</a>
+        <a href="{{ url_for('progress') }}" class="nav-link {% if request.endpoint == 'progress' %}active{% endif %}">📈 Progress</a>
+        <a href="{{ url_for('profile') }}" class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}">👤 Profile</a>
+        {% if student.is_admin %}
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">🛡️ Admin</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+
+      <div class="nav-actions">
+        <button id="mute-toggle" class="icon-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
+        {% if student %}
+        <a href="{{ url_for('profile') }}" class="avatar-circle" style="background: {{ student.avatar_color or '#8b5cf6' }}" title="{{ student.full_name }}">
+          {{ student.full_name | initials }}
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-ghost btn-sm">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-gold btn-sm">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-wrap">
+      {% for cat, msg in messages %}
+      <div class="flash flash-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="container" style="padding-top:24px;padding-bottom:96px">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Floating Connection Mode Badge -->
+  <div class="mode-badge" title="Database backend status">
+    {% if supabase_connected %}🟢 Supabase Connected{% else %}🟡 Local SQLite Mode (add .env for Supabase){% endif %}
+    {% if model_loaded %} • 🧠 ML {{ (model_metrics.get('logistic_regression_cv_acc', 0) * 100) | round(1) }}%{% endif %}
+  </div>
+
+  <!-- Animated Emoji Guide Mascot ("Grammy Owl") -->
+  <div class="emoji-guide-fab">
+    <div id="guide-bubble" class="guide-bubble">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <strong style="color:#fde047;font-size:0.78rem;letter-spacing:0.04em;text-transform:uppercase">Grammy Owl Guide</strong>
+        <button id="guide-close" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:0.9rem" title="Hide">✕</button>
+      </div>
+      <div id="guide-text">{{ guide_message | default("Hi! I'm Grammy Owl 🦉! Log in with your email & password to spin the wheel, learn grammar, and climb the leaderboard!") }}</div>
+      <a id="guide-link" href="#" style="display:none;margin-top:8px;color:#67e8f9;font-weight:800;font-size:0.8rem;text-decoration:underline">Open Topic →</a>
+      <form id="guide-form" class="guide-ask-row">
+        <input id="guide-input" type="text" placeholder="Ask for a hint or rule (no answers!)..." aria-label="Ask Grammy Owl" />
+        <button type="submit">Hint</button>
+      </form>
+    </div>
+    <button id="guide-avatar" type="button" class="guide-avatar" title="Click Grammy Owl for guidance!">
+      {% set m = guide_mood | default('welcome') %}
+      {% if m == 'excited' %}🤩{% elif m == 'study' %}🦉{% elif m == 'cheer' %}🥳{% elif m == 'fire' %}🔥{% elif m == 'trophy' %}🏆{% elif m == 'think' %}🤔{% elif m == 'happy' %}😊{% else %}👋{% endif %}
+    </button>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/sound.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/emoji_guide.js') }}"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('mute-toggle');
+      if (!btn) return;
+      function sync() { btn.textContent = window.GQSound.isMuted() ? '🔇' : '🔊'; }
+      sync();
+      btn.addEventListener('click', () => { window.GQSound.toggleMute(); sync(); });
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name if mode == 'topic' else 'Overall' }} Leaderboard – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+  <div>
+    <div class="pill mb-1">{{ '🥇 Topic-Wise Leaderboard' if mode == 'topic' else '👑 Overall Leaderboard' }}</div>
+    <h1 style="margin:4px 0 0;font-size:2rem">{{ topic.name if mode == 'topic' else 'Grammar Quest Champions' }}</h1>
+    <p class="text-dim" style="font-size:0.84rem;margin:4px 0 0">
+      {{ 'Ranked by best valid score (fastest completion time breaks ties). Real database records only.' if mode == 'topic' else 'Calculated from best valid score across all 11 topics (max 1,650 pts).' }}
+    </p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    {% if mode == 'topic' %}
+    <a href="{{ url_for('overall_leaderboard') }}" class="btn btn-ghost btn-sm">👑 Overall Ranks</a>
+    <a href="{{ url_for('topic_learn', slug=topic.slug) }}" class="btn btn-primary btn-sm">Play This Topic</a>
+    {% else %}
+    <a href="{{ url_for('topic_leaderboard', slug='synonym') }}" class="btn btn-ghost btn-sm">🥇 Topic Ranks</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if mode == 'topic' %}
+<div style="display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px">
+  {% for t in all_topics %}
+  <a href="{{ url_for('topic_leaderboard', slug=t.slug) }}" class="btn btn-sm {{ 'btn-primary' if t.id == topic.id else 'btn-ghost' }}"
+     style="white-space:nowrap;{% if t.id == topic.id %}background:{{ t.color }};box-shadow:none{% endif %}">
+    {{ t.shortName }}
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if not rows %}
+<div class="glass-strong p-4 text-center">
+  <div style="font-size:3rem">🏆</div>
+  <h2>No Scores Recorded Yet — Claim Rank #1!</h2>
+  <p class="text-muted">Spin the wheel and complete a Final Round Quiz to appear on this live leaderboard.</p>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-gold">Go to Spinning Wheel</a>
+</div>
+{% else %}
+<!-- Gold / Silver / Bronze Top 3 Podium -->
+<div class="podium">
+  {% set slots = [(rows[1] if rows|length > 1 else None, 2, '🥈'), (rows[0], 1, '👑'), (rows[2] if rows|length > 2 else None, 3, '🥉')] %}
+  {% for r, rank, emoji in slots %}
+  <div class="podium-slot podium-{{ rank }}">
+    {% if r %}
+    <div style="font-size:1.6rem">{{ emoji }}</div>
+    <div class="avatar-circle" style="width:48px;height:48px;font-size:1rem;margin:6px auto;background:{{ r.avatar_color or '#8b5cf6' }}">{{ r.student_name | initials }}</div>
+    <div class="font-display" style="font-weight:700">{{ r.student_name }}</div>
+    <div class="font-display text-gold" style="font-size:1.35rem;font-weight:700">
+      {{ r.total_points if mode == 'overall' else r.best_score_points }} pts
+    </div>
+    <div class="text-muted" style="font-size:0.75rem">
+      {% if mode == 'overall' %}{{ r.topics_completed }}/11 topics{% else %}{{ r.best_correct_answers }}/{{ r.total_questions }} • {{ r.best_time_seconds | duration }}{% endif %}
+    </div>
+    {% else %}
+    <div class="text-dim" style="font-weight:800">#{{ rank }} Open</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<div class="glass-strong table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Student</th>
+        <th>Points</th>
+        {% if mode == 'topic' %}
+        <th>Correct</th><th>Time</th><th>Attempts</th>
+        {% else %}
+        <th>Topics</th><th>Avg Accuracy</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr class="{{ 'me-row' if r.student_id == student.id else '' }}">
+        <td class="font-display">
+          {% if r.rank == 1 %}🥇 #1{% elif r.rank == 2 %}🥈 #2{% elif r.rank == 3 %}🥉 #3{% else %}#{{ r.rank }}{% endif %}
+        </td>
+        <td>
+          <strong>{{ r.student_name }}</strong>
+          {% if r.student_id == student.id %}<span class="pill" style="margin-left:6px;padding:2px 7px">YOU</span>{% endif %}
+          {% if r.school_name %}<div class="text-dim" style="font-size:0.74rem">{{ r.school_name }}</div>{% endif %}
+        </td>
+        <td class="font-display text-gold" style="font-weight:700">{{ r.total_points if mode == 'overall' else r.best_score_points }}</td>
+        {% if mode == 'topic' %}
+        <td class="text-mint">{{ r.best_correct_answers }}/{{ r.total_questions }}</td>
+        <td class="text-cyan">{{ r.best_time_seconds | duration }}</td>
+        <td>{{ r.attempts_count }}</td>
+        {% else %}
+        <td class="text-mint">{{ r.topics_completed }} / 11</td>
+        <td class="text-cyan">{{ (r.average_accuracy or 0) | round(1) }}%</td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

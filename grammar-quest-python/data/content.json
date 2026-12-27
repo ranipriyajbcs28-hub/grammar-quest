@@ -1,0 +1,4771 @@
+{
+  "topics": [
+    {
+      "id": 1,
+      "slug": "synonym",
+      "name": "Synonym",
+      "shortName": "Synonym",
+      "wheelOrder": 1,
+      "color": "#EF4444",
+      "accentColor": "#FCA5A5",
+      "icon": "BookOpen",
+      "description": "Find words with the closest meaning from Samacheer Kalvi 10th prose glossaries.",
+      "sourceNote": "Based on TN 10th English (Samacheer Kalvi) prose glossaries (Units 1–7) plus supplementary practice items.",
+      "isTextbookBased": true
+    },
+    {
+      "id": 2,
+      "slug": "antonym",
+      "name": "Antonym",
+      "shortName": "Antonym",
+      "wheelOrder": 2,
+      "color": "#F97316",
+      "accentColor": "#FDBA74",
+      "icon": "ArrowLeftRight",
+      "description": "Master opposite meanings frequently tested in SSLC 1-mark vocabulary questions.",
+      "sourceNote": "Based on TN 10th English (Samacheer Kalvi) prose glossaries (Units 1–7) plus supplementary practice items.",
+      "isTextbookBased": true
+    },
+    {
+      "id": 3,
+      "slug": "singular-plural",
+      "name": "Singular – Plural",
+      "shortName": "Singular–Plural",
+      "wheelOrder": 3,
+      "color": "#F59E0B",
+      "accentColor": "#FDE68A",
+      "icon": "Copy",
+      "description": "Convert regular, irregular, Latin, and Greek nouns cleanly into plural forms.",
+      "sourceNote": "Aligned with TN 10th SSLC English syllabus; includes standard textbook-style and supplementary practice items.",
+      "isTextbookBased": false
+    },
+    {
+      "id": 4,
+      "slug": "abbreviation",
+      "name": "Abbreviation",
+      "shortName": "Abbreviation",
+      "wheelOrder": 4,
+      "color": "#10B981",
+      "accentColor": "#6EE7B7",
+      "icon": "Type",
+      "description": "Expand important abbreviations and acronyms used in exams and everyday English.",
+      "sourceNote": "Aligned with TN 10th SSLC English syllabus; mixes well-known textbook-listed and supplementary exam abbreviations.",
+      "isTextbookBased": false
+    },
+    {
+      "id": 5,
+      "slug": "prefix-suffix",
+      "name": "Prefix – Suffix",
+      "shortName": "Prefix–Suffix",
+      "wheelOrder": 5,
+      "color": "#06B6D4",
+      "accentColor": "#67E8F9",
+      "icon": "Puzzle",
+      "description": "Build new words accurately using prefixes before and suffixes after root words.",
+      "sourceNote": "Supplementary practice material aligned with the Tamil Nadu 10th Standard English grammar syllabus.",
+      "isTextbookBased": false
+    },
+    {
+      "id": 6,
+      "slug": "tense",
+      "name": "Tense",
+      "shortName": "Tense",
+      "wheelOrder": 6,
+      "color": "#0EA5E9",
+      "accentColor": "#7DD3FC",
+      "icon": "Clock",
+      "description": "Choose the right verb form across present, past, and future tenses with time clues.",
+      "sourceNote": "Supplementary practice material aligned with the Tamil Nadu 10th Standard English grammar syllabus.",
+      "isTextbookBased": false
+    },
+    {
+      "id": 7,
+      "slug": "compound-words",
+      "name": "Compound Words",
+      "shortName": "Compound Words",
+      "wheelOrder": 7,
+      "color": "#3B82F6",
+      "accentColor": "#93C5FD",
+      "icon": "Link2",
+      "description": "Combine two words using Noun, Verb, Adjective, Gerund, and Preposition patterns.",
+      "sourceNote": "Aligned with TN 10th SSLC English syllabus; includes common textbook-style and supplementary combinations.",
+      "isTextbookBased": false
+    },
+    {
+      "id": 8,
+      "slug": "phrasal-verbs",
+      "name": "Phrasal Verbs",
+      "shortName": "Phrasal Verbs",
+      "wheelOrder": 8,
+      "color": "#6366F1",
+      "accentColor": "#A5B4FC",
+      "icon": "Sparkles",
+      "description": "Understand verb + preposition/adverb idioms and use them correctly in sentences.",
+      "sourceNote": "Aligned with TN 10th SSLC English syllabus; mixes textbook-commonly-taught and supplementary phrasal verbs.",
+      "isTextbookBased": false
+    },
+    {
+      "id": 9,
+      "slug": "simple-compound-complex",
+      "name": "Simple, Compound and Complex Sentences",
+      "shortName": "Simple / Comp.",
+      "wheelOrder": 9,
+      "color": "#8B5CF6",
+      "accentColor": "#C4B5FD",
+      "icon": "GitBranch",
+      "description": "Identify and transform Simple, Compound, and Complex sentences confidently.",
+      "sourceNote": "Supplementary practice material aligned with the Tamil Nadu 10th Standard English grammar syllabus.",
+      "isTextbookBased": false
+    },
+    {
+      "id": 10,
+      "slug": "reported-speech",
+      "name": "Reported Speech",
+      "shortName": "Reported Speech",
+      "wheelOrder": 10,
+      "color": "#D946EF",
+      "accentColor": "#F0ABFC",
+      "icon": "MessageSquareQuote",
+      "description": "Transform Direct Speech to Indirect Speech across statements, questions, and commands.",
+      "sourceNote": "Supplementary practice material aligned with the Tamil Nadu 10th Standard English grammar syllabus.",
+      "isTextbookBased": false
+    },
+    {
+      "id": 11,
+      "slug": "active-passive-voice",
+      "name": "Active and Passive Voice",
+      "shortName": "Active / Passive",
+      "wheelOrder": 11,
+      "color": "#EC4899",
+      "accentColor": "#F9A8D4",
+      "icon": "RefreshCw",
+      "description": "Switch sentences between Active and Passive Voice while keeping tense and meaning intact.",
+      "sourceNote": "Supplementary practice material aligned with the Tamil Nadu 10th Standard English grammar syllabus.",
+      "isTextbookBased": false
+    }
+  ],
+  "content": {
+    "synonym": {
+      "learning": {
+        "introduction": "Synonyms are tested right at the start of the Tamil Nadu 10th Standard SSLC English Public Examination (Questions 1–3). Mastering prose glossary words from Units 1 to 7 helps you score full marks quickly and understand passages better.",
+        "definition": "A synonym is a word that has the same or nearly the same meaning as another word in the same context (e.g., happy → joyful, muster → gather).",
+        "rules": [
+          {
+            "title": "Match the Part of Speech",
+            "explanation": "Always replace a noun with a noun, a verb with a verb, an adjective with an adjective, and an adverb with an adverb."
+          },
+          {
+            "title": "Read the Full Sentence Context",
+            "explanation": "Many English words have more than one meaning. Check how the underlined word is used inside the sentence before picking your option."
+          },
+          {
+            "title": "Eliminate Opposite Words First",
+            "explanation": "Exam options often include antonyms as traps. Cross out obvious opposites immediately to narrow your choices."
+          },
+          {
+            "title": "Study Textbook Prose Glossaries",
+            "explanation": "Units 1–7 (His First Flight, The Night the Ghost Got In, Empowered Women Navigating the World, The Attic, Tech Bloomers, The Last Lesson, The Dying Detective) contain high-priority glossary words."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "Ledge (Unit 1: His First Flight)",
+            "answer": "A narrow horizontal shelf projecting from a cliff or wall"
+          },
+          {
+            "prompt": "Muster (Unit 1: His First Flight)",
+            "answer": "Gather / summon (courage or strength)"
+          },
+          {
+            "prompt": "Hullabaloo (Unit 2: The Night the Ghost Got In)",
+            "answer": "A lot of loud noise / commotion"
+          },
+          {
+            "prompt": "Indignant (Unit 2: The Night the Ghost Got In)",
+            "answer": "Angry at unfair treatment / resentful"
+          },
+          {
+            "prompt": "Voyage (Unit 3: Empowered Women...)",
+            "answer": "A long journey, especially by sea"
+          },
+          {
+            "prompt": "Affluent (Unit 4: The Attic)",
+            "answer": "Wealthy / prosperous"
+          },
+          {
+            "prompt": "Empowered (Unit 5: Tech Bloomers)",
+            "answer": "Given power, authority, or confidence"
+          },
+          {
+            "prompt": "Gaunt (Unit 7: The Dying Detective)",
+            "answer": "Very thin and weak / emaciated"
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Picking a word that looks similar in spelling (e.g., \"contagious\" → \"continuous\").",
+            "right": "Focus on meaning: \"contagious\" means infectious / spread by contact."
+          },
+          {
+            "wrong": "Choosing an antonym by rushing in the exam hall.",
+            "right": "Re-read the question heading carefully to confirm whether it asks for Synonym or Antonym."
+          },
+          {
+            "wrong": "Ignoring the tense or word form (e.g., matching \"devour\" with \"eaten\").",
+            "right": "Match base form with base form: \"devour\" → \"consume / eat hungrily\"."
+          }
+        ],
+        "remember_points": [
+          "Prose Unit 1: brink = edge, whet = sharpen, ascending = rising, gnawed = chewed.",
+          "Prose Unit 2: gruffly = harshly, slammed = shut loudly, yanked = pulled sharply, hysterical = wildly emotional.",
+          "Prose Unit 4: bifurcated = divided into two branches, unperturbed = calm, ascertained = verified.",
+          "Prose Unit 6 & 7: dread = fear, reproach = blame, listless = lacking energy, reluctant = unwilling."
+        ],
+        "source_attribution": "Vocabulary drawn from Samacheer Kalvi 10th Standard English Prose Glossaries (Units 1–7) and clearly supplemented with standard exam-style practice sentences.",
+        "is_textbook_based": true
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Choose the synonym for the underlined word: The young seagull stood at the *brink* of the cliff.",
+          "options": [
+            "Centre",
+            "Edge",
+            "Bottom",
+            "Shadow"
+          ],
+          "correct_answer": "Edge",
+          "explanation": "In \"His First Flight\", \"brink\" means the extreme edge of land before a steep drop."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Choose the synonym for the underlined word: He could not *muster* up courage to fly.",
+          "options": [
+            "Lose",
+            "Gather",
+            "Hide",
+            "Borrow"
+          ],
+          "correct_answer": "Gather",
+          "explanation": "\"Muster\" means to gather or summon strength, courage, or people."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank with a one-word synonym of \"very wealthy\" (Unit 4 – The Attic): The family was rich and _______.",
+          "options": [
+            "affluent",
+            "gaunt",
+            "listless",
+            "reluctant"
+          ],
+          "correct_answer": "affluent",
+          "explanation": "\"Affluent\" means having plenty of wealth or money."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each textbook word with its correct synonym:",
+          "match_pairs": [
+            {
+              "left": "Hullabaloo",
+              "right": "Commotion"
+            },
+            {
+              "left": "Whet",
+              "right": "Sharpen"
+            },
+            {
+              "left": "Gaunt",
+              "right": "Thin and frail"
+            },
+            {
+              "left": "Dread",
+              "right": "Great fear"
+            }
+          ],
+          "correct_answer": "Hullabaloo → Commotion, Whet → Sharpen, Gaunt → Thin and frail, Dread → Great fear",
+          "explanation": "Each pair matches words from the Samacheer Kalvi 10th prose glossaries with their closest meanings."
+        },
+        {
+          "order_index": 5,
+          "question_type": "mcq",
+          "prompt": "Choose the synonym for the underlined word: The road *bifurcated* near the village temple.",
+          "options": [
+            "Ended",
+            "Divided into two",
+            "Widened",
+            "Disappeared"
+          ],
+          "correct_answer": "Divided into two",
+          "explanation": "\"Bifurcated\" comes from \"bi\" (two) and means split or divided into two branches."
+        },
+        {
+          "order_index": 6,
+          "question_type": "correction",
+          "prompt": "Correct the wrongly chosen synonym in this sentence: \"The police officer spoke gruffly — meaning politely.\"",
+          "options": [
+            "roughly",
+            "quietly",
+            "cheerfully",
+            "slowly"
+          ],
+          "correct_answer": "roughly",
+          "explanation": "\"Gruffly\" means speaking in a rough, harsh, or abrupt manner — not politely."
+        },
+        {
+          "order_index": 7,
+          "question_type": "mcq",
+          "prompt": "Choose the synonym for the underlined word: Modern tools have *empowered* differently-abled learners.",
+          "options": [
+            "Weakened",
+            "Enabled",
+            "Stopped",
+            "Confused"
+          ],
+          "correct_answer": "Enabled",
+          "explanation": "\"Empowered\" means given strength, authority, or capability (Unit 5: Tech Bloomers)."
+        },
+        {
+          "order_index": 8,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank with a synonym of \"hesitant / unwilling\": He was _______ to lend his notes.",
+          "options": [
+            "reluctant",
+            "eager",
+            "solemn",
+            "affluent"
+          ],
+          "correct_answer": "reluctant",
+          "explanation": "\"Reluctant\" describes someone who is unwilling or hesitant to do something."
+        },
+        {
+          "order_index": 9,
+          "question_type": "mcq",
+          "prompt": "Choose the synonym for the underlined word: The crew completed an inspiring sea *voyage*.",
+          "options": [
+            "Journey",
+            "Speech",
+            "Meeting",
+            "Painting"
+          ],
+          "correct_answer": "Journey",
+          "explanation": "\"Voyage\" refers to a long journey, usually by sea or in space (Unit 3)."
+        },
+        {
+          "order_index": 10,
+          "question_type": "correction",
+          "prompt": "Replace the wrong word with the correct synonym of \"ascertained\": \"The detective guessed the truth for certain.\"",
+          "options": [
+            "verified",
+            "ignored",
+            "forgot",
+            "doubted"
+          ],
+          "correct_answer": "verified",
+          "explanation": "\"Ascertained\" means found out for certain or verified (Unit 4: The Attic)."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Choose the correct synonym of \"devour\":",
+          "options": [
+            "Consume hungrily",
+            "Leave behind",
+            "Throw away",
+            "Cook slowly"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Devour\" means to eat quickly and hungrily."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "Choose the correct synonym of \"ascending\":",
+          "options": [
+            "Falling",
+            "Rising",
+            "Resting",
+            "Hiding"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Ascending\" means moving or climbing upward."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "Choose the correct synonym of \"shrilly\":",
+          "options": [
+            "Softly",
+            "Sweetly",
+            "Piercingly",
+            "Calmly"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Shrilly\" means making a sharp, high-pitched, piercing sound."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "medium",
+          "prompt": "Choose the correct synonym of \"gnawed\":",
+          "options": [
+            "Built",
+            "Chewed persistently",
+            "Painted",
+            "Lifted"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Gnawed\" means bit or chewed repeatedly."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "easy",
+          "prompt": "Choose the correct synonym of \"attic\":",
+          "options": [
+            "Basement",
+            "Loft under the roof",
+            "Garden",
+            "Balcony"
+          ],
+          "correct_option_index": 1,
+          "explanation": "An \"attic\" is a storage room or space just beneath the roof of a house."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "medium",
+          "prompt": "Choose the correct synonym of \"indignant\":",
+          "options": [
+            "Sleepy",
+            "Angry at unfairness",
+            "Proud",
+            "Amused"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Indignant\" means feeling anger or annoyance at something perceived as unfair."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "hard",
+          "prompt": "Choose the correct synonym of \"hysterical\":",
+          "options": [
+            "Peaceful",
+            "Wildly emotional",
+            "Logical",
+            "Ordinary"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Hysterical\" means affected by uncontrolled extreme emotion or panic."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "medium",
+          "prompt": "Choose the correct synonym of \"yanked\":",
+          "options": [
+            "Pushed softly",
+            "Pulled sharply",
+            "Dropped slowly",
+            "Wrapped neatly"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Yanked\" means pulled with a sudden sharp jerk."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "medium",
+          "prompt": "Choose the correct synonym of \"steadfast\":",
+          "options": [
+            "Unsteady",
+            "Firm and unwavering",
+            "Fearful",
+            "Lazy"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Steadfast\" means resolutely firm and loyal."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "hard",
+          "prompt": "Choose the correct synonym of \"unperturbed\":",
+          "options": [
+            "Disturbed",
+            "Calm and untroubled",
+            "Confused",
+            "Exhausted"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Unperturbed\" means remaining calm and not upset by trouble."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "medium",
+          "prompt": "Choose the correct synonym of \"contagious\":",
+          "options": [
+            "Harmless",
+            "Infectious",
+            "Permanent",
+            "Ancient"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Contagious\" means spread from one person to another by contact."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "medium",
+          "prompt": "Choose the correct synonym of \"listless\":",
+          "options": [
+            "Energetic",
+            "Lacking energy",
+            "Talkative",
+            "Strict"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Listless\" means sluggish or lacking energy and enthusiasm."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "easy",
+          "prompt": "Choose the correct synonym of \"reproach\":",
+          "options": [
+            "Praise",
+            "Blame",
+            "Celebrate",
+            "Forget"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Reproach\" means to express disapproval or blame."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "hard",
+          "prompt": "Choose the correct synonym of \"solemn\":",
+          "options": [
+            "Playful",
+            "Serious and formal",
+            "Noisy",
+            "Careless"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Solemn\" means grave, serious, and dignified."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "easy",
+          "prompt": "Choose the correct synonym of \"frantically\":",
+          "options": [
+            "Calmly",
+            "Desperately in a hurry",
+            "Silently",
+            "Lazily"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Frantically\" means acting in a hurried, anxious, desperate manner."
+        }
+      ]
+    },
+    "antonym": {
+      "learning": {
+        "introduction": "Antonyms test whether you truly understand a word’s meaning by asking for its exact opposite. They carry crucial 1-mark questions in the Tamil Nadu 10th Standard SSLC English Public Examination.",
+        "definition": "An antonym is a word that expresses the opposite meaning of another word (e.g., ascending × descending, affluent × poor).",
+        "rules": [
+          {
+            "title": "Use Opposite Prefixes Wisely",
+            "explanation": "Many English antonyms are formed using negative prefixes such as un-, in-, im-, il-, ir-, dis-, and non- (e.g., patient × impatient, voluntary × involuntary)."
+          },
+          {
+            "title": "Preserve the Tense and Part of Speech",
+            "explanation": "If the underlined word is an adverb like \"shrilly\", its antonym must also be an adverb like \"softly\"."
+          },
+          {
+            "title": "Watch Context-Dependent Opposites",
+            "explanation": "In \"The Dying Detective\", \"sinking\" means failing in health, so its opposite is \"recovering\" (not \"floating\")."
+          },
+          {
+            "title": "Never Pick a Synonym by Mistake",
+            "explanation": "Examiners always place a close synonym inside the four options. Double-check that you are picking the OPPOSITE word."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "Ascending × ?",
+            "answer": "Descending"
+          },
+          {
+            "prompt": "Courage × ?",
+            "answer": "Cowardice"
+          },
+          {
+            "prompt": "Gruffly × ?",
+            "answer": "Politely / Softly"
+          },
+          {
+            "prompt": "Affluent × ?",
+            "answer": "Poor / Impoverished"
+          },
+          {
+            "prompt": "Unperturbed × ?",
+            "answer": "Agitated / Disturbed"
+          },
+          {
+            "prompt": "Empower × ?",
+            "answer": "Weaken / Disempower"
+          },
+          {
+            "prompt": "Patience × ?",
+            "answer": "Impatience"
+          },
+          {
+            "prompt": "Contagious × ?",
+            "answer": "Non-contagious / Harmless"
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Selecting \"unpatient\" instead of \"impatient\".",
+            "right": "Words starting with \"p\", \"m\", or \"b\" usually take \"im-\" (impatient, impossible, imbalance)."
+          },
+          {
+            "wrong": "Choosing \"sad\" as the opposite of \"gaunt\".",
+            "right": "\"Gaunt\" refers to body appearance (very thin), so its antonym is \"plump / stout\"."
+          },
+          {
+            "wrong": "Ignoring context: matching \"sinking health\" with \"swimming\".",
+            "right": "In context of illness, \"sinking\" × \"recovering\"."
+          }
+        ],
+        "remember_points": [
+          "Unit 1: shrilly × softly, steep × flat, devour × nibble.",
+          "Unit 2: hysterical × calm, indignant × pleased, loud × quiet.",
+          "Unit 3: steadfast × wavering, apprehension × confidence, exemplary × poor.",
+          "Unit 6 & 7: dread × calm/confidence, reproach × praise, reluctant × eager."
+        ],
+        "source_attribution": "Antonym pairs are grounded in Samacheer Kalvi 10th Standard English Prose Glossaries (Units 1–7) and clearly supplemented with standard exam-style practice items.",
+        "is_textbook_based": true
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Choose the antonym of the underlined word: The bird began *ascending* into the sky.",
+          "options": [
+            "Rising",
+            "Descending",
+            "Climbing",
+            "Soaring"
+          ],
+          "correct_answer": "Descending",
+          "explanation": "\"Ascending\" means going up; its exact opposite is \"descending\" (going down)."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Choose the antonym of the underlined word: She stayed *unperturbed* during the storm.",
+          "options": [
+            "Calm",
+            "Agitated",
+            "Silent",
+            "Patient"
+          ],
+          "correct_answer": "Agitated",
+          "explanation": "\"Unperturbed\" means calm and undisturbed, so its antonym is \"agitated\"."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the opposite of \"affluent\": Despite losing his fortune, he remained cheerful even when he became _______.",
+          "options": [
+            "poor",
+            "wealthy",
+            "solemn",
+            "gruff"
+          ],
+          "correct_answer": "poor",
+          "explanation": "\"Affluent\" means wealthy; its opposite is \"poor\" (or impoverished)."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each word with its correct antonym:",
+          "match_pairs": [
+            {
+              "left": "Courage",
+              "right": "Cowardice"
+            },
+            {
+              "left": "Reproach",
+              "right": "Praise"
+            },
+            {
+              "left": "Reluctant",
+              "right": "Eager"
+            },
+            {
+              "left": "Hysterical",
+              "right": "Calm"
+            }
+          ],
+          "correct_answer": "Courage → Cowardice, Reproach → Praise, Reluctant → Eager, Hysterical → Calm",
+          "explanation": "Every pair connects a key textbook word with its direct opposite."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Fix the wrong prefix for the opposite of \"patience\": \"His unpatience cost him the match.\"",
+          "options": [
+            "impatience",
+            "dispatience",
+            "ilpatience",
+            "irpatience"
+          ],
+          "correct_answer": "impatience",
+          "explanation": "The correct negative prefix before \"p\" in \"patience\" is \"im-\"."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Choose the antonym of the underlined word: M. Hamel waited with great *dread* for the inspector.",
+          "options": [
+            "Terror",
+            "Confidence",
+            "Anger",
+            "Worry"
+          ],
+          "correct_answer": "Confidence",
+          "explanation": "\"Dread\" means intense fear; its opposite is \"confidence\" or calmness."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the opposite of \"listless\": After a good sleep, Ravi felt fresh and _______.",
+          "options": [
+            "energetic",
+            "tired",
+            "sluggish",
+            "gaunt"
+          ],
+          "correct_answer": "energetic",
+          "explanation": "\"Listless\" means lacking energy, so its antonym is \"energetic\"."
+        },
+        {
+          "order_index": 8,
+          "question_type": "mcq",
+          "prompt": "Choose the antonym of the underlined word: He answered the question *gruffly*.",
+          "options": [
+            "Harshly",
+            "Politely",
+            "Loudly",
+            "Roughly"
+          ],
+          "correct_answer": "Politely",
+          "explanation": "\"Gruffly\" means in a rough/harsh tone; its opposite is \"politely\"."
+        },
+        {
+          "order_index": 9,
+          "question_type": "correction",
+          "prompt": "Choose the correct opposite of \"gaunt\" (very thin): \"The healthy wrestler looked gaunt.\"",
+          "options": [
+            "plump",
+            "frail",
+            "weak",
+            "narrow"
+          ],
+          "correct_answer": "plump",
+          "explanation": "\"Gaunt\" describes someone painfully thin; the opposite is \"plump\" or stout."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "Choose the antonym of the underlined word: The crew showed *steadfast* determination.",
+          "options": [
+            "Firm",
+            "Loyal",
+            "Wavering",
+            "Strong"
+          ],
+          "correct_answer": "Wavering",
+          "explanation": "\"Steadfast\" means firm and unchanging; \"wavering\" means unsteady or hesitant."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Choose the antonym of \"inclusion\":",
+          "options": [
+            "Addition",
+            "Exclusion",
+            "Selection",
+            "Growth"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Inclusion\" means being included; its direct opposite is \"exclusion\"."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "Choose the antonym of \"artificial\":",
+          "options": [
+            "Synthetic",
+            "Natural",
+            "Modern",
+            "Complex"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Artificial\" means man-made; its opposite is \"natural\"."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "easy",
+          "prompt": "Choose the antonym of \"commence\":",
+          "options": [
+            "Begin",
+            "Start",
+            "Conclude",
+            "Launch"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Commence\" means to begin; its opposite is \"conclude\" (finish)."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "medium",
+          "prompt": "Choose the antonym of \"voluntary\":",
+          "options": [
+            "Willing",
+            "Optional",
+            "Compulsory",
+            "Free"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Voluntary\" means done by choice; \"compulsory\" means required by rule."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "Choose the antonym of \"indignant\":",
+          "options": [
+            "Furious",
+            "Pleased",
+            "Bitter",
+            "Upset"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Indignant\" means angry at unfairness; \"pleased\" means satisfied."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "medium",
+          "prompt": "Choose the antonym of \"shrilly\":",
+          "options": [
+            "Piercingly",
+            "Sharply",
+            "Softly",
+            "Loudly"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Shrilly\" describes a piercing high sound; \"softly\" is its opposite."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "medium",
+          "prompt": "Choose the antonym of \"dejected\":",
+          "options": [
+            "Depressed",
+            "Sad",
+            "Cheerful",
+            "Gloomy"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Dejected\" means sad and discouraged; \"cheerful\" means happy."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "hard",
+          "prompt": "Choose the antonym of \"mettle\" (courage):",
+          "options": [
+            "Spirit",
+            "Bravery",
+            "Cowardice",
+            "Strength"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Mettle\" means spirit and bravery; its opposite is \"cowardice\"."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "medium",
+          "prompt": "Choose the antonym of \"suppress\":",
+          "options": [
+            "Restrain",
+            "Curb",
+            "Encourage",
+            "Silence"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Suppress\" means to hold back; \"encourage\" means to support or let grow."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "hard",
+          "prompt": "Choose the antonym of \"apprehension\":",
+          "options": [
+            "Anxiety",
+            "Fear",
+            "Confidence",
+            "Doubt"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Apprehension\" means anxious fear; \"confidence\" is its opposite."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "easy",
+          "prompt": "Choose the antonym of \"ancestral\":",
+          "options": [
+            "Old",
+            "Inherited",
+            "Modern",
+            "Traditional"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Ancestral\" relates to past generations; \"modern\" relates to the present."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "medium",
+          "prompt": "Choose the antonym of \"contagious\":",
+          "options": [
+            "Infectious",
+            "Spreading",
+            "Non-contagious",
+            "Deadly"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Non-contagious\" means it cannot be transmitted by contact."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "easy",
+          "prompt": "Choose the antonym of \"assist\":",
+          "options": [
+            "Help",
+            "Support",
+            "Hinder",
+            "Aid"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Assist\" means to help; \"hinder\" means to obstruct or make harder."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "hard",
+          "prompt": "Choose the antonym of \"melancholy\":",
+          "options": [
+            "Sorrowful",
+            "Mournful",
+            "Joyful",
+            "Solemn"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Melancholy\" means deeply sad; \"joyful\" means full of happiness."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "easy",
+          "prompt": "Choose the antonym of \"frantically\":",
+          "options": [
+            "Wildly",
+            "Anxiously",
+            "Calmly",
+            "Hurriedly"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Frantically\" means wildly panicked; \"calmly\" is its opposite."
+        }
+      ]
+    },
+    "singular-plural": {
+      "learning": {
+        "introduction": "In the TN 10th Standard English exam, Singular – Plural questions often test foreign (Latin/Greek) endings, compound nouns, and irregular plurals rather than simple \"-s\" words.",
+        "definition": "A singular noun refers to one person, place, or thing, while a plural noun refers to more than one (e.g., datum → data, radius → radii).",
+        "rules": [
+          {
+            "title": "Words ending in -is → -es",
+            "explanation": "Greek-origin nouns ending in \"-is\" change to \"-es\" in the plural: analysis → analyses, basis → bases, crisis → crises, hypothesis → hypotheses."
+          },
+          {
+            "title": "Words ending in -um / -on → -a",
+            "explanation": "Latin/Greek nouns ending in \"-um\" or \"-on\" often take \"-a\": bacterium → bacteria, datum → data, medium → media, curriculum → curricula, criterion → criteria, phenomenon → phenomena."
+          },
+          {
+            "title": "Words ending in -us → -i",
+            "explanation": "Nouns like radius → radii, syllabus → syllabi (also syllabuses), alumnus → alumni, focus → foci change \"-us\" to \"-i\"."
+          },
+          {
+            "title": "Words ending in -f / -fe → -ves & Irregulars",
+            "explanation": "Knife → knives, leaf → leaves, wolf → wolves (exceptions: roof → roofs, chef → chefs). Irregulars: child → children, tooth → teeth, mouse → mice, ox → oxen."
+          },
+          {
+            "title": "Same Form & Compound Nouns",
+            "explanation": "Some nouns do not change: deer, sheep, aircraft, furniture, scenery. In compound nouns, pluralize the main noun: passer-by → passers-by, son-in-law → sons-in-law."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "Analysis",
+            "answer": "Analyses"
+          },
+          {
+            "prompt": "Crisis",
+            "answer": "Crises"
+          },
+          {
+            "prompt": "Radius",
+            "answer": "Radii"
+          },
+          {
+            "prompt": "Criterion",
+            "answer": "Criteria"
+          },
+          {
+            "prompt": "Bacterium",
+            "answer": "Bacteria"
+          },
+          {
+            "prompt": "Phenomenon",
+            "answer": "Phenomena"
+          },
+          {
+            "prompt": "Passer-by",
+            "answer": "Passers-by"
+          },
+          {
+            "prompt": "Sheep / Deer",
+            "answer": "Sheep / Deer (unchanged)"
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Writing \"datas\", \"informations\", or \"furnitures\".",
+            "right": "\"Data\" is already plural (singular: datum). \"Information\" and \"furniture\" are uncountable and never take -s."
+          },
+          {
+            "wrong": "Writing \"son-in-laws\" or \"passer-bys\".",
+            "right": "Add -s to the principal noun: \"sons-in-law\" and \"passers-by\"."
+          },
+          {
+            "wrong": "Writing \"sheeps\" or \"deers\".",
+            "right": "The plural of \"sheep\" and \"deer\" remains \"sheep\" and \"deer\"."
+          }
+        ],
+        "remember_points": [
+          "-is → -es (crisis → crises, oasis → oases, axis → axes).",
+          "-um → -a (medium → media, curriculum → curricula).",
+          "-us → -i (alumnus → alumni, fungus → fungi, radius → radii).",
+          "Formula → formulae / formulas; index → indices / indexes."
+        ],
+        "source_attribution": "Supplementary practice material aligned with the Tamil Nadu 10th Standard SSLC English grammar syllabus for Singular – Plural forms.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "What is the plural form of \"criterion\"?",
+          "options": [
+            "Criterions",
+            "Criteria",
+            "Criterias",
+            "Criterion"
+          ],
+          "correct_answer": "Criteria",
+          "explanation": "Greek nouns ending in \"-on\" change to \"-a\" in the plural: criterion → criteria."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "What is the plural form of \"analysis\"?",
+          "options": [
+            "Analysises",
+            "Analysi",
+            "Analyses",
+            "Analys"
+          ],
+          "correct_answer": "Analyses",
+          "explanation": "Nouns ending in \"-is\" take \"-es\": analysis → analyses."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank with the plural of \"radius\": Two _______ meet at the centre of the circle.",
+          "options": [
+            "radii",
+            "radiuses",
+            "radia",
+            "radi"
+          ],
+          "correct_answer": "radii",
+          "explanation": "The Latin plural of \"radius\" is \"radii\"."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each singular noun with its correct plural form:",
+          "match_pairs": [
+            {
+              "left": "Phenomenon",
+              "right": "Phenomena"
+            },
+            {
+              "left": "Bacterium",
+              "right": "Bacteria"
+            },
+            {
+              "left": "Crisis",
+              "right": "Crises"
+            },
+            {
+              "left": "Ox",
+              "right": "Oxen"
+            }
+          ],
+          "correct_answer": "Phenomenon → Phenomena, Bacterium → Bacteria, Crisis → Crises, Ox → Oxen",
+          "explanation": "Each follows a core foreign or irregular pluralization rule."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Correct the plural noun in the sentence: \"Three passer-bys helped the injured cyclist.\"",
+          "options": [
+            "passers-by",
+            "passer-bies",
+            "passers-bys",
+            "passer-by"
+          ],
+          "correct_answer": "passers-by",
+          "explanation": "In compound nouns, the head noun \"passer\" takes the plural \"-s\"."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "What is the plural form of \"alumnus\"?",
+          "options": [
+            "Alumnuses",
+            "Alumni",
+            "Alumna",
+            "Alumnis"
+          ],
+          "correct_answer": "Alumni",
+          "explanation": "Nouns ending in \"-us\" typically take \"-i\": alumnus → alumni."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank with the plural of \"deer\": We spotted five _______ near the river.",
+          "options": [
+            "deer",
+            "deers",
+            "deeres",
+            "deeri"
+          ],
+          "correct_answer": "deer",
+          "explanation": "\"Deer\" has the exact same singular and plural form."
+        },
+        {
+          "order_index": 8,
+          "question_type": "correction",
+          "prompt": "Correct the error: \"Please move the furnitures out of the hall.\"",
+          "options": [
+            "furniture",
+            "furnituries",
+            "furniturs",
+            "piece of furnitures"
+          ],
+          "correct_answer": "furniture",
+          "explanation": "\"Furniture\" is an uncountable noun and never adds \"-s\"."
+        },
+        {
+          "order_index": 9,
+          "question_type": "mcq",
+          "prompt": "What is the plural form of \"loaf\"?",
+          "options": [
+            "Loafs",
+            "Loaves",
+            "Loafes",
+            "Loavi"
+          ],
+          "correct_answer": "Loaves",
+          "explanation": "Many nouns ending in \"-f\" change to \"-ves\": loaf → loaves."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "What is the plural form of \"son-in-law\"?",
+          "options": [
+            "Son-in-laws",
+            "Sons-in-law",
+            "Sons-in-laws",
+            "Son-ins-law"
+          ],
+          "correct_answer": "Sons-in-law",
+          "explanation": "Pluralize the main noun \"son\", giving \"sons-in-law\"."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Choose the plural form of \"child\":",
+          "options": [
+            "Childs",
+            "Children",
+            "Childrens",
+            "Childes"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Child\" has the irregular plural \"children\"."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "medium",
+          "prompt": "Choose the plural form of \"datum\":",
+          "options": [
+            "Datums",
+            "Datas",
+            "Data",
+            "Date"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Datum\" changes from \"-um\" to \"-a\" → \"data\"."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "Choose the plural form of \"basis\":",
+          "options": [
+            "Basises",
+            "Bases",
+            "Basi",
+            "Basas"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Basis\" ends in \"-is\", so its plural is \"bases\"."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "hard",
+          "prompt": "Choose the plural form of \"hypothesis\":",
+          "options": [
+            "Hypothesises",
+            "Hypothesi",
+            "Hypotheses",
+            "Hypothesas"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"-is\" changes to \"-es\": hypothesis → hypotheses."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "Choose the plural form of \"curriculum\":",
+          "options": [
+            "Curriculums only",
+            "Curricula",
+            "Curriculi",
+            "Curricules"
+          ],
+          "correct_option_index": 1,
+          "explanation": "The Latin plural of \"curriculum\" is \"curricula\"."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "easy",
+          "prompt": "Choose the plural form of \"sheep\":",
+          "options": [
+            "Sheeps",
+            "Sheepes",
+            "Sheep",
+            "Sheepi"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Sheep\" stays identical in both singular and plural."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "medium",
+          "prompt": "Choose the plural form of \"medium\":",
+          "options": [
+            "Mediums",
+            "Media",
+            "Medias",
+            "Medi"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Medium\" becomes \"media\" in the plural."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "easy",
+          "prompt": "Choose the plural form of \"roof\":",
+          "options": [
+            "Rooves",
+            "Roofs",
+            "Roofes",
+            "Roofies"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Roof\" is an exception to the -f → -ves rule; its plural is \"roofs\"."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "medium",
+          "prompt": "Choose the plural form of \"fungus\":",
+          "options": [
+            "Funguses",
+            "Fungis",
+            "Fungi",
+            "Funga"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Fungus\" changes \"-us\" to \"-i\" → \"fungi\"."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "hard",
+          "prompt": "Choose the plural form of \"commander-in-chief\":",
+          "options": [
+            "Commander-in-chiefs",
+            "Commanders-in-chief",
+            "Commanders-in-chiefs",
+            "Commander-ins-chief"
+          ],
+          "correct_option_index": 1,
+          "explanation": "Pluralize the core noun \"commander\" → \"commanders-in-chief\"."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "easy",
+          "prompt": "Choose the plural form of \"tooth\":",
+          "options": [
+            "Tooths",
+            "Toothes",
+            "Teeth",
+            "Teeths"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Tooth\" undergoes an internal vowel change to \"teeth\"."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "medium",
+          "prompt": "Choose the plural form of \"oasis\":",
+          "options": [
+            "Oasises",
+            "Oases",
+            "Oasi",
+            "Oasas"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Oasis\" changes \"-is\" to \"-es\" → \"oases\"."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "hard",
+          "prompt": "Choose the plural form of \"stratum\":",
+          "options": [
+            "Stratums",
+            "Strati",
+            "Strata",
+            "Stratas"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Stratum\" ends in \"-um\", so its plural is \"strata\"."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "easy",
+          "prompt": "Choose the plural form of \"mouse\":",
+          "options": [
+            "Mouses",
+            "Mice",
+            "Mices",
+            "Mousies"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Mouse\" has the irregular plural \"mice\"."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "medium",
+          "prompt": "Choose the plural form of \"axis\":",
+          "options": [
+            "Axises",
+            "Axi",
+            "Axes",
+            "Axas"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Axis\" changes \"-is\" to \"-es\" → \"axes\"."
+        }
+      ]
+    },
+    "abbreviation": {
+      "learning": {
+        "introduction": "Abbreviations and acronyms appear frequently in the 1-mark vocabulary section of the Tamil Nadu 10th Standard SSLC English exam. Examiners test exact spellings and full expansions of national, scientific, technology, and banking terms.",
+        "definition": "An abbreviation is a shortened form of a word or phrase pronounced letter-by-letter (e.g., ATM, LED), while an acronym is formed from initial letters and pronounced as one word (e.g., ISRO, NASA, SIM).",
+        "rules": [
+          {
+            "title": "Abbreviation vs. Acronym",
+            "explanation": "If you spell out each letter (I-A-S, C-B-I, H-D-M-I), it is an abbreviation (initialism). If you pronounce it as a word (NASA, UNESCO, RAM, PAN), it is an acronym."
+          },
+          {
+            "title": "Check Every Single Word Carefully",
+            "explanation": "Exam distractors swap one tiny word, such as \"Organisation\" vs \"Office\", or \"Teller\" vs \"Transaction\". Memorize the exact full form word-for-word."
+          },
+          {
+            "title": "Watch Singular vs. Plural Words",
+            "explanation": "Pay attention to exact forms: \"World Health Organization\" (not \"Organizations\"), \"Automated Teller Machine\" (not \"Automatic\" or \"Machines\")."
+          },
+          {
+            "title": "Group Them by Theme for Faster Recall",
+            "explanation": "Group into Science & Space (ISRO, NASA, LED, GPS), Banking & Exams (ATM, PAN, IAS, UPSC), and Technology (RAM, ROM, SIM, HDMI, GIF)."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "IAS",
+            "answer": "Indian Administrative Service"
+          },
+          {
+            "prompt": "ISRO",
+            "answer": "Indian Space Research Organisation"
+          },
+          {
+            "prompt": "WHO",
+            "answer": "World Health Organization"
+          },
+          {
+            "prompt": "ATM",
+            "answer": "Automated Teller Machine"
+          },
+          {
+            "prompt": "PAN",
+            "answer": "Permanent Account Number"
+          },
+          {
+            "prompt": "SIM",
+            "answer": "Subscriber Identity Module"
+          },
+          {
+            "prompt": "HDMI",
+            "answer": "High-Definition Multimedia Interface"
+          },
+          {
+            "prompt": "UNESCO",
+            "answer": "United Nations Educational, Scientific and Cultural Organization"
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "ATM = Automatic Teller Machine.",
+            "right": "ATM = Automated Teller Machine."
+          },
+          {
+            "wrong": "SIM = Subscriber Identification Memory.",
+            "right": "SIM = Subscriber Identity Module."
+          },
+          {
+            "wrong": "LED = Light Energy Display.",
+            "right": "LED = Light Emitting Diode."
+          }
+        ],
+        "remember_points": [
+          "RAM = Random Access Memory; ROM = Read-Only Memory.",
+          "GIF = Graphics Interchange Format; GPS = Global Positioning System.",
+          "CBI = Central Bureau of Investigation; UPSC = Union Public Service Commission.",
+          "VAT = Value Added Tax; GST = Goods and Services Tax."
+        ],
+        "source_attribution": "Aligned with TN 10th Standard SSLC English syllabus; combines well-known exam-repeated abbreviations with supplementary practice terms.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Expand the abbreviation \"ATM\":",
+          "options": [
+            "Automatic Teller Machine",
+            "Automated Teller Machine",
+            "Automated Transfer Machine",
+            "Any Time Money"
+          ],
+          "correct_answer": "Automated Teller Machine",
+          "explanation": "The official expansion of ATM is \"Automated Teller Machine\"."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Expand the acronym \"ISRO\":",
+          "options": [
+            "Indian Scientific Research Office",
+            "Indian Space Research Organisation",
+            "International Space Research Organisation",
+            "Indian Satellite Rocket Office"
+          ],
+          "correct_answer": "Indian Space Research Organisation",
+          "explanation": "ISRO stands for India’s national space agency: Indian Space Research Organisation."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Complete the expansion of SIM: Subscriber _______ Module.",
+          "options": [
+            "Identity",
+            "Internet",
+            "Information",
+            "Internal"
+          ],
+          "correct_answer": "Identity",
+          "explanation": "SIM stands for Subscriber Identity Module."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each abbreviation/acronym with its correct expansion:",
+          "match_pairs": [
+            {
+              "left": "RAM",
+              "right": "Random Access Memory"
+            },
+            {
+              "left": "LED",
+              "right": "Light Emitting Diode"
+            },
+            {
+              "left": "PAN",
+              "right": "Permanent Account Number"
+            },
+            {
+              "left": "WHO",
+              "right": "World Health Organization"
+            }
+          ],
+          "correct_answer": "RAM → Random Access Memory, LED → Light Emitting Diode, PAN → Permanent Account Number, WHO → World Health Organization",
+          "explanation": "All four are high-frequency exam abbreviations/acronyms."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Fix the wrong word in this expansion of IAS: \"Indian Administration Service\".",
+          "options": [
+            "Administrative",
+            "Administrator",
+            "Advisory",
+            "Academy"
+          ],
+          "correct_answer": "Administrative",
+          "explanation": "The exact expansion of IAS is \"Indian Administrative Service\"."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Expand the abbreviation \"HDMI\":",
+          "options": [
+            "High-Data Media Input",
+            "High-Definition Multimedia Interface",
+            "High-Digital Monitor Interface",
+            "High-Device Media Index"
+          ],
+          "correct_answer": "High-Definition Multimedia Interface",
+          "explanation": "HDMI is a standard cable/port meaning High-Definition Multimedia Interface."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Complete the expansion of GIF: Graphics _______ Format.",
+          "options": [
+            "Interchange",
+            "Internet",
+            "Internal",
+            "Interactive"
+          ],
+          "correct_answer": "Interchange",
+          "explanation": "GIF stands for Graphics Interchange Format."
+        },
+        {
+          "order_index": 8,
+          "question_type": "mcq",
+          "prompt": "Which of these is pronounced as a word (an acronym)?",
+          "options": [
+            "CBI",
+            "UPSC",
+            "UNESCO",
+            "LED"
+          ],
+          "correct_answer": "UNESCO",
+          "explanation": "UNESCO is pronounced as a single word (\"you-nes-co\"), making it an acronym."
+        },
+        {
+          "order_index": 9,
+          "question_type": "correction",
+          "prompt": "Fix the wrong word in \"GPS = Global Position System\":",
+          "options": [
+            "Positioning",
+            "Postal",
+            "Portable",
+            "Power"
+          ],
+          "correct_answer": "Positioning",
+          "explanation": "GPS stands for \"Global Positioning System\"."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "Expand \"VAT\":",
+          "options": [
+            "Value Added Tax",
+            "Verified Account Tax",
+            "Value Assessment Tariff",
+            "Variable Asset Tax"
+          ],
+          "correct_answer": "Value Added Tax",
+          "explanation": "VAT expands to \"Value Added Tax\"."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Choose the correct expansion of \"WHO\":",
+          "options": [
+            "World Help Organisation",
+            "World Health Organization",
+            "World Human Office",
+            "Wide Health Organization"
+          ],
+          "correct_option_index": 1,
+          "explanation": "WHO is the World Health Organization."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "Choose the correct expansion of \"CBI\":",
+          "options": [
+            "Central Bank of India",
+            "Central Bureau of Investigation",
+            "Civil Board of India",
+            "Central Branch of Intelligence"
+          ],
+          "correct_option_index": 1,
+          "explanation": "In governance/exams, CBI commonly stands for Central Bureau of Investigation."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "Choose the correct expansion of \"UPSC\":",
+          "options": [
+            "United Public School Council",
+            "Union Public Service Commission",
+            "Union Police Selection Committee",
+            "United Peoples Service Council"
+          ],
+          "correct_option_index": 1,
+          "explanation": "UPSC is the Union Public Service Commission."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "easy",
+          "prompt": "Choose the correct expansion of \"ROM\":",
+          "options": [
+            "Read-Only Memory",
+            "Random Output Module",
+            "Rapid Operating Memory",
+            "Read-On Machine"
+          ],
+          "correct_option_index": 0,
+          "explanation": "ROM stands for Read-Only Memory."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "Choose the correct expansion of \"UNESCO\":",
+          "options": [
+            "United Nations Energy, Science and Culture Office",
+            "United Nations Educational, Scientific and Cultural Organization",
+            "United Nations Economic, Social and Cultural Organization",
+            "Universal Nations Educational School Council"
+          ],
+          "correct_option_index": 1,
+          "explanation": "UNESCO stands for United Nations Educational, Scientific and Cultural Organization."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "easy",
+          "prompt": "Choose the correct expansion of \"CPU\":",
+          "options": [
+            "Central Processing Unit",
+            "Computer Power Unit",
+            "Central Program Utility",
+            "Control Panel Unit"
+          ],
+          "correct_option_index": 0,
+          "explanation": "CPU is Central Processing Unit."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "medium",
+          "prompt": "Choose the correct expansion of \"NASA\":",
+          "options": [
+            "National Aeronautics and Space Administration",
+            "North American Science Agency",
+            "National Aerospace Security Association",
+            "New Aeronautics and Satellite Agency"
+          ],
+          "correct_option_index": 0,
+          "explanation": "NASA stands for National Aeronautics and Space Administration."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "medium",
+          "prompt": "Choose the correct expansion of \"CBSE\":",
+          "options": [
+            "Central Board of Secondary Education",
+            "Council of Basic School Education",
+            "Central Bureau of School Exams",
+            "Commission for Basic Secondary Education"
+          ],
+          "correct_option_index": 0,
+          "explanation": "CBSE stands for Central Board of Secondary Education."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "medium",
+          "prompt": "Choose the correct expansion of \"PDF\":",
+          "options": [
+            "Personal Data File",
+            "Portable Document Format",
+            "Printed Digital Form",
+            "Public Document File"
+          ],
+          "correct_option_index": 1,
+          "explanation": "PDF expands to Portable Document Format."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "hard",
+          "prompt": "Choose the correct expansion of \"MRI\":",
+          "options": [
+            "Medical Radiation Index",
+            "Magnetic Resonance Imaging",
+            "Micro Ray Inspection",
+            "Molecular Research Instrument"
+          ],
+          "correct_option_index": 1,
+          "explanation": "MRI stands for Magnetic Resonance Imaging."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "easy",
+          "prompt": "Choose the correct expansion of \"USB\":",
+          "options": [
+            "Universal Serial Bus",
+            "Unified System Board",
+            "Universal Storage Box",
+            "User Signal Bridge"
+          ],
+          "correct_option_index": 0,
+          "explanation": "USB stands for Universal Serial Bus."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "medium",
+          "prompt": "Choose the correct expansion of \"GST\":",
+          "options": [
+            "General Sales Tariff",
+            "Goods and Services Tax",
+            "Government Service Tax",
+            "Global Supply Tax"
+          ],
+          "correct_option_index": 1,
+          "explanation": "GST stands for Goods and Services Tax."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "medium",
+          "prompt": "Choose the correct expansion of \"UNICEF\":",
+          "options": [
+            "United Nations International Children’s Emergency Fund",
+            "United Nations Indian Cultural Education Fund",
+            "Universal Nations Child Education Foundation",
+            "United Nations Information Center for Education"
+          ],
+          "correct_option_index": 0,
+          "explanation": "UNICEF is known for United Nations International Children’s Emergency Fund."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "easy",
+          "prompt": "Choose the correct expansion of \"URL\":",
+          "options": [
+            "Universal Resource Link",
+            "Uniform Resource Locator",
+            "Unified Reference List",
+            "User Routing Location"
+          ],
+          "correct_option_index": 1,
+          "explanation": "URL stands for Uniform Resource Locator."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "hard",
+          "prompt": "Choose the correct expansion of \"RADAR\":",
+          "options": [
+            "Radio Detection and Ranging",
+            "Rapid Data and Recording",
+            "Remote Aerial Device and Receiver",
+            "Radio Direction and Relay"
+          ],
+          "correct_option_index": 0,
+          "explanation": "RADAR is an acronym for Radio Detection and Ranging."
+        }
+      ]
+    },
+    "prefix-suffix": {
+      "learning": {
+        "introduction": "Prefixes and suffixes (affixes) are powerful word-building blocks. In the TN 10th Standard English exam, you will be asked to attach the correct prefix or suffix to form a meaningful word, often matching a sentence context.",
+        "definition": "A prefix is added to the BEGINNING of a root word to change its meaning (e.g., un- + happy = unhappy). A suffix is added to the END of a root word to change its meaning or part of speech (e.g., care + -less = careless).",
+        "rules": [
+          {
+            "title": "Negative Prefixes Change Meaning to Opposite",
+            "explanation": "Common negative prefixes: un- (unfair, unkind), dis- (disagree, dishonest), in- (incorrect, invisible), im- before p/m/b (impolite, impossible), il- before l (illegal, illiterate), ir- before r (irregular, irresponsible)."
+          },
+          {
+            "title": "Other Useful Prefixes",
+            "explanation": "re- (again: rewrite), mis- (wrongly: misunderstand), pre- (before: preview), multi- (many: multinational), bi- (two: bicycle), sub- (under: submarine), anti- (against: antibiotic)."
+          },
+          {
+            "title": "Noun-Forming Suffixes",
+            "explanation": "Add -ness (kindness), -ment (development), -tion/-sion (education, decision), -ity (ability), -ship (friendship), -hood (childhood), -er/-or (teacher, actor)."
+          },
+          {
+            "title": "Adjective & Adverb Suffixes",
+            "explanation": "Adjectives: -ful (helpful), -less (fearless), -ous (dangerous), -able/-ible (readable, visible), -al (national). Adverbs: -ly (quickly, politely)."
+          },
+          {
+            "title": "Watch Minor Spelling Changes",
+            "explanation": "When adding a suffix, final \"y\" often becomes \"i\" (happy → happiness) and silent \"e\" drops before a vowel suffix (create → creation, care → caring)."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "Prefix for \"literate\" (opposite)",
+            "answer": "illiterate (il-)"
+          },
+          {
+            "prompt": "Prefix for \"regular\" (opposite)",
+            "answer": "irregular (ir-)"
+          },
+          {
+            "prompt": "Prefix for \"understand\" (wrongly)",
+            "answer": "misunderstand (mis-)"
+          },
+          {
+            "prompt": "Prefix for \"possible\" (opposite)",
+            "answer": "impossible (im-)"
+          },
+          {
+            "prompt": "Suffix for \"develop\" (noun)",
+            "answer": "development (-ment)"
+          },
+          {
+            "prompt": "Suffix for \"danger\" (adjective)",
+            "answer": "dangerous (-ous)"
+          },
+          {
+            "prompt": "Suffix for \"happy\" (noun)",
+            "answer": "happiness (-ness)"
+          },
+          {
+            "prompt": "Suffix for \"child\" (noun)",
+            "answer": "childhood (-hood)"
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Using \"un-\" everywhere (e.g., \"unlegal\", \"unregular\", \"unpossible\").",
+            "right": "Match starting consonants: illegal (il-), irregular (ir-), impossible (im-)."
+          },
+          {
+            "wrong": "Writing \"happyness\" or \"beautyful\".",
+            "right": "Change \"y\" to \"i\": happiness, beautiful."
+          },
+          {
+            "wrong": "Adding a suffix that creates the wrong part of speech.",
+            "right": "Check the sentence slot: \"Her _______ (kind) won hearts\" needs noun \"kindness\", not adjective \"kindly\"."
+          }
+        ],
+        "remember_points": [
+          "im- goes before m, p, b (immortal, impatient, imbalance).",
+          "il- goes before l (illegal, illogical).",
+          "ir- goes before r (irregular, irrelevant).",
+          "Suffix -ful has only ONE \"l\" (careful, useful, hopeful)."
+        ],
+        "source_attribution": "Supplementary practice material aligned with the Tamil Nadu 10th Standard SSLC English grammar syllabus for Prefixes and Suffixes.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Choose the correct prefix to make the opposite of \"legible\":",
+          "options": [
+            "un-",
+            "il-",
+            "ir-",
+            "dis-"
+          ],
+          "correct_answer": "il-",
+          "explanation": "Words starting with \"l\" take the negative prefix \"il-\" → illegible."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Choose the correct suffix to form a noun from \"announce\":",
+          "options": [
+            "-ness",
+            "-ment",
+            "-ful",
+            "-ous"
+          ],
+          "correct_answer": "-ment",
+          "explanation": "Adding \"-ment\" forms the noun \"announcement\"."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Attach the correct prefix to \"national\" to mean \"involving many nations\": _______national.",
+          "options": [
+            "multi",
+            "sub",
+            "dis",
+            "mis"
+          ],
+          "correct_answer": "multi",
+          "explanation": "\"Multi-\" means many, forming \"multinational\"."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each root word with its correct negative prefix:",
+          "match_pairs": [
+            {
+              "left": "Responsible",
+              "right": "ir-"
+            },
+            {
+              "left": "Polite",
+              "right": "im-"
+            },
+            {
+              "left": "Honest",
+              "right": "dis-"
+            },
+            {
+              "left": "Correct",
+              "right": "in-"
+            }
+          ],
+          "correct_answer": "Responsible → ir-, Polite → im-, Honest → dis-, Correct → in-",
+          "explanation": "These form irresponsible, impolite, dishonest, and incorrect."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Fix the misspelled suffixed word: \"The view from the hill was beautyful.\"",
+          "options": [
+            "beautiful",
+            "beautifull",
+            "beautyfull",
+            "beutiful"
+          ],
+          "correct_answer": "beautiful",
+          "explanation": "Change \"y\" to \"i\" and remember \"-ful\" ends with a single \"l\"."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Choose the right suffix for \"danger\" to fit: \"That cliff is very _______.\"",
+          "options": [
+            "-ment",
+            "-ous",
+            "-ness",
+            "-ship"
+          ],
+          "correct_answer": "-ous",
+          "explanation": "We need an adjective here: \"dangerous\"."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Complete the sentence with the right prefix: Please _______write the messy paragraph neatly.",
+          "options": [
+            "re",
+            "pre",
+            "anti",
+            "sub"
+          ],
+          "correct_answer": "re",
+          "explanation": "\"Re-\" means again, so \"rewrite\" means write again."
+        },
+        {
+          "order_index": 8,
+          "question_type": "correction",
+          "prompt": "Correct the prefix error: \"Parking on the footpath is unlegal.\"",
+          "options": [
+            "illegal",
+            "irlegal",
+            "inlegal",
+            "dislegal"
+          ],
+          "correct_answer": "illegal",
+          "explanation": "\"Legal\" begins with \"l\", so the correct negative prefix is \"il-\"."
+        },
+        {
+          "order_index": 9,
+          "question_type": "mcq",
+          "prompt": "Which suffix turns \"friend\" into an abstract noun meaning the bond between friends?",
+          "options": [
+            "-hood",
+            "-ship",
+            "-less",
+            "-ly"
+          ],
+          "correct_answer": "-ship",
+          "explanation": "\"Friend\" + \"-ship\" forms the abstract noun \"friendship\"."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "Choose the prefix that means \"wrongly\" for the verb \"behave\":",
+          "options": [
+            "mis-",
+            "re-",
+            "bi-",
+            "pre-"
+          ],
+          "correct_answer": "mis-",
+          "explanation": "\"Mis-\" means wrongly or badly, forming \"misbehave\"."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Choose the correct negative prefix for \"patient\":",
+          "options": [
+            "un-",
+            "im-",
+            "il-",
+            "ir-"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Patient\" starts with \"p\", so it takes \"im-\" → impatient."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "Choose the correct negative prefix for \"obey\":",
+          "options": [
+            "dis-",
+            "im-",
+            "ir-",
+            "il-"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Dis-\" + \"obey\" = \"disobey\"."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "Choose the correct negative prefix for \"relevant\":",
+          "options": [
+            "in-",
+            "un-",
+            "ir-",
+            "dis-"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Relevant\" begins with \"r\", so it takes \"ir-\" → irrelevant."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "easy",
+          "prompt": "Choose the suffix to form a noun from \"dark\":",
+          "options": [
+            "-ness",
+            "-ful",
+            "-ous",
+            "-able"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Dark\" + \"-ness\" = \"darkness\"."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "Choose the suffix to form an adjective from \"comfort\":",
+          "options": [
+            "-ment",
+            "-able",
+            "-ness",
+            "-tion"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Comfort\" + \"-able\" = \"comfortable\"."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "medium",
+          "prompt": "Which prefix means \"before\"?",
+          "options": [
+            "post-",
+            "pre-",
+            "sub-",
+            "anti-"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Pre-\" means before (e.g., preview, preheat)."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "easy",
+          "prompt": "Choose the correct suffix for \"educate\" to form a noun:",
+          "options": [
+            "-tion",
+            "-ness",
+            "-ly",
+            "-less"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Educate\" drops the final \"e\" and takes \"-ion/-tion\" → education."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "medium",
+          "prompt": "Which word uses the suffix meaning \"without\"?",
+          "options": [
+            "Hopeful",
+            "Hopeless",
+            "Hopping",
+            "Hoped"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"-less\" means without, so \"hopeless\" means without hope."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "hard",
+          "prompt": "Choose the correct prefix for \"biography\" meaning \"written by oneself\":",
+          "options": [
+            "bio-",
+            "auto-",
+            "tele-",
+            "mono-"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Auto-\" means self, forming \"autobiography\"."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "medium",
+          "prompt": "Which prefix means \"two\"?",
+          "options": [
+            "tri-",
+            "uni-",
+            "bi-",
+            "multi-"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Bi-\" means two (bicycle, bilingual)."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "easy",
+          "prompt": "Choose the correct suffix to make \"happy\" an adverb:",
+          "options": [
+            "-ness",
+            "-ly",
+            "-ment",
+            "-er"
+          ],
+          "correct_option_index": 1,
+          "explanation": "Change \"y\" to \"i\" and add \"-ly\" → happily."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "hard",
+          "prompt": "Choose the correct prefix for \"logical\" (opposite):",
+          "options": [
+            "un-",
+            "il-",
+            "in-",
+            "mis-"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Logical\" starts with \"l\", taking \"il-\" → illogical."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "medium",
+          "prompt": "Choose the noun formed from \"child\" using a suffix:",
+          "options": [
+            "Childish",
+            "Childly",
+            "Childhood",
+            "Childless"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Childhood\" is a noun representing the state/time of being a child."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "medium",
+          "prompt": "Choose the correct prefix for \"marine\" meaning \"under the sea\":",
+          "options": [
+            "super-",
+            "sub-",
+            "re-",
+            "co-"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Sub-\" means under, forming \"submarine\"."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "hard",
+          "prompt": "Which suffix forms the noun meaning \"capable of being decided\" — \"decide\" → noun?",
+          "options": [
+            "-sion",
+            "-ness",
+            "-ship",
+            "-hood"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Decide\" forms the noun \"decision\" using the \"-sion\" suffix."
+        }
+      ]
+    },
+    "tense": {
+      "learning": {
+        "introduction": "Tenses tell us WHEN an action takes place — in the past, present, or future — and whether it is simple, continuous, perfect, or perfect continuous. Time clue words make tense questions easy to solve!",
+        "definition": "Tense is the form taken by a verb to indicate the time and state of an action (Present, Past, or Future).",
+        "rules": [
+          {
+            "title": "Simple Present & Present Continuous",
+            "explanation": "Simple Present (V1 / V1+s/es) shows habits, daily routines, and universal truths (clues: always, daily, every day, usually). Present Continuous (am/is/are + V-ing) shows actions happening right now (clues: now, at present, look!)."
+          },
+          {
+            "title": "Present Perfect & Present Perfect Continuous",
+            "explanation": "Present Perfect (has/have + V3) links a past action to the present (clues: just, already, yet, ever, since, for). Perfect Continuous (has/have been + V-ing) stresses ongoing duration with \"since\" / \"for\"."
+          },
+          {
+            "title": "Simple Past & Past Continuous",
+            "explanation": "Simple Past (V2) shows finished past actions (clues: yesterday, last week, ago, in 2010). Past Continuous (was/were + V-ing) shows an ongoing action interrupted by a Simple Past event."
+          },
+          {
+            "title": "Past Perfect (The \"Earlier Past\")",
+            "explanation": "When two actions happened in the past, the EARLIER action takes Past Perfect (had + V3) and the later action takes Simple Past (V2): \"The train had left before we reached the station.\""
+          },
+          {
+            "title": "Future Tense Forms",
+            "explanation": "Simple Future (will/shall + V1) for tomorrow/next week. Future Continuous (will be + V-ing) for an action in progress at a future time. Future Perfect (will have + V3) with \"by tomorrow / by 2027\"."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "The sun _______ (rise) in the east.",
+            "answer": "rises (Universal truth → Simple Present)"
+          },
+          {
+            "prompt": "Listen! The baby _______ (cry).",
+            "answer": "is crying (Happening now → Present Continuous)"
+          },
+          {
+            "prompt": "She _______ (finish) her homework just now.",
+            "answer": "has finished (Clue: just now → Present Perfect)"
+          },
+          {
+            "prompt": "We _______ (live) here since 2018.",
+            "answer": "have been living (Clue: since 2018 → Present Perfect Continuous)"
+          },
+          {
+            "prompt": "When I arrived, he _______ (read) a novel.",
+            "answer": "was reading (Interrupted action → Past Continuous)"
+          },
+          {
+            "prompt": "The bell _______ (ring) before we entered the class.",
+            "answer": "had rung (Earlier past action → Past Perfect)"
+          },
+          {
+            "prompt": "By next month, they _______ (complete) the bridge.",
+            "answer": "will have completed (Clue: by next month → Future Perfect)"
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Using \"am living\" with \"since 2018\".",
+            "right": "Use Present Perfect Continuous: \"have been living since 2018\"."
+          },
+          {
+            "wrong": "Writing \"I didn’t went to school yesterday.\"",
+            "right": "After \"did/didn’t\", always use base verb V1: \"I didn’t go to school yesterday.\""
+          },
+          {
+            "wrong": "Forgetting \"s/es\" for third-person singular in Simple Present (\"He go to school\").",
+            "right": "Add -s/-es with he/she/it: \"He goes to school.\""
+          }
+        ],
+        "remember_points": [
+          "\"Since\" = starting point (since 2020, since Monday); \"For\" = duration (for 3 years, for two hours).",
+          "\"Ago / yesterday / last year\" always signal Simple Past (V2).",
+          "\"By + future time\" signals Future Perfect (will have + V3).",
+          "Two past actions with \"before/after\": earlier action = had + V3."
+        ],
+        "source_attribution": "Supplementary practice material aligned with the Tamil Nadu 10th Standard SSLC English grammar syllabus for Tenses.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Choose the correct verb form: Water _______ at 100 degrees Celsius.",
+          "options": [
+            "boil",
+            "boils",
+            "is boiling",
+            "boiled"
+          ],
+          "correct_answer": "boils",
+          "explanation": "Scientific facts use Simple Present tense; singular \"water\" takes \"boils\"."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Choose the correct verb form: The train _______ before we reached the platform.",
+          "options": [
+            "left",
+            "has left",
+            "had left",
+            "will leave"
+          ],
+          "correct_answer": "had left",
+          "explanation": "When two past actions occur, the earlier one takes Past Perfect (had + V3)."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank: I _______ (study) in this school for five years.",
+          "options": [
+            "have been studying",
+            "am studying",
+            "studied",
+            "will study"
+          ],
+          "correct_answer": "have been studying",
+          "explanation": "\"For five years\" indicates an ongoing duration from past to present → Present Perfect Continuous."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each time clue with the tense it usually signals:",
+          "match_pairs": [
+            {
+              "left": "Yesterday / ago",
+              "right": "Simple Past"
+            },
+            {
+              "left": "Every day / always",
+              "right": "Simple Present"
+            },
+            {
+              "left": "At this moment / now",
+              "right": "Present Continuous"
+            },
+            {
+              "left": "By next year",
+              "right": "Future Perfect"
+            }
+          ],
+          "correct_answer": "Yesterday / ago → Simple Past, Every day / always → Simple Present, At this moment / now → Present Continuous, By next year → Future Perfect",
+          "explanation": "Time marker words are the fastest clue for choosing the correct tense."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Correct the verb error: \"She did not wrote the test yesterday.\"",
+          "options": [
+            "write",
+            "written",
+            "writing",
+            "writes"
+          ],
+          "correct_answer": "write",
+          "explanation": "After \"did not\", always use the base verb (V1): \"write\"."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Choose the correct form: While I _______ TV, the lights went out.",
+          "options": [
+            "watch",
+            "was watching",
+            "have watched",
+            "will watch"
+          ],
+          "correct_answer": "was watching",
+          "explanation": "An ongoing past action interrupted by a Simple Past event uses Past Continuous."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank: Look! The boys _______ football in the rain.",
+          "options": [
+            "are playing",
+            "play",
+            "played",
+            "have played"
+          ],
+          "correct_answer": "are playing",
+          "explanation": "\"Look!\" tells us the action is happening right now → Present Continuous."
+        },
+        {
+          "order_index": 8,
+          "question_type": "correction",
+          "prompt": "Correct the error: \"He go to the library every evening.\"",
+          "options": [
+            "goes",
+            "going",
+            "gone",
+            "went"
+          ],
+          "correct_answer": "goes",
+          "explanation": "In Simple Present, third-person singular (\"he\") requires \"-s/-es\" → \"goes\"."
+        },
+        {
+          "order_index": 9,
+          "question_type": "mcq",
+          "prompt": "Choose the correct form: My uncle _______ from Mumbai tomorrow.",
+          "options": [
+            "arrived",
+            "will arrive",
+            "has arrived",
+            "had arrived"
+          ],
+          "correct_answer": "will arrive",
+          "explanation": "\"Tomorrow\" signals future time → Simple Future (\"will arrive\")."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "Choose the correct form: Kavya _______ already _______ her project.",
+          "options": [
+            "has / completed",
+            "have / completed",
+            "is / completing",
+            "did / completed"
+          ],
+          "correct_answer": "has / completed",
+          "explanation": "\"Already\" signals Present Perfect; singular \"Kavya\" takes \"has completed\"."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "She _______ to music every morning.",
+          "options": [
+            "listen",
+            "listens",
+            "listening",
+            "have listened"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Every morning\" = habitual action (Simple Present); singular \"she\" takes \"listens\"."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "We _______ a great film last Sunday.",
+          "options": [
+            "watch",
+            "watched",
+            "have watched",
+            "will watch"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Last Sunday\" indicates a finished past event → Simple Past."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "By 2028, engineers _______ the new metro line.",
+          "options": [
+            "complete",
+            "completed",
+            "will have completed",
+            "are completing"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"By + future time\" signals Future Perfect (will have + V3)."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "medium",
+          "prompt": "It _______ heavily since 6 a.m.",
+          "options": [
+            "rains",
+            "is raining",
+            "has been raining",
+            "rained"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Since 6 a.m.\" signals ongoing duration → Present Perfect Continuous."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "After he _______ his dinner, he went for a walk.",
+          "options": [
+            "eats",
+            "had eaten",
+            "is eating",
+            "will eat"
+          ],
+          "correct_option_index": 1,
+          "explanation": "Earlier of two past actions takes Past Perfect (\"had eaten\")."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "easy",
+          "prompt": "Right now, the students _______ for the quiz.",
+          "options": [
+            "prepare",
+            "are preparing",
+            "prepared",
+            "had prepared"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Right now\" signals Present Continuous (\"are preparing\")."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "medium",
+          "prompt": "They _______ in Chennai for ten years before moving to Madurai.",
+          "options": [
+            "live",
+            "have lived",
+            "had lived",
+            "will live"
+          ],
+          "correct_option_index": 2,
+          "explanation": "Duration completed before another past action takes Past Perfect."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "easy",
+          "prompt": "I _______ my keys; I cannot open the door.",
+          "options": [
+            "lost",
+            "have lost",
+            "had lost",
+            "will lose"
+          ],
+          "correct_option_index": 1,
+          "explanation": "Past event with a present result (\"cannot open the door\") takes Present Perfect."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "medium",
+          "prompt": "At 8 p.m. tomorrow, we _______ dinner with our cousins.",
+          "options": [
+            "have",
+            "will be having",
+            "had",
+            "have had"
+          ],
+          "correct_option_index": 1,
+          "explanation": "Action in progress at a specific future time takes Future Continuous."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "hard",
+          "prompt": "Hardly had I stepped out when it _______ to pour.",
+          "options": [
+            "begins",
+            "began",
+            "has begun",
+            "had begun"
+          ],
+          "correct_option_index": 1,
+          "explanation": "In \"Hardly had + V3 ... when + V2\", the second clause uses Simple Past."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "easy",
+          "prompt": "When I saw Priya, she _______ a letter.",
+          "options": [
+            "writes",
+            "was writing",
+            "has written",
+            "will write"
+          ],
+          "correct_option_index": 1,
+          "explanation": "Action ongoing at the moment of another past event → Past Continuous."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "medium",
+          "prompt": "Have you ever _______ to Kanyakumari?",
+          "options": [
+            "go",
+            "went",
+            "been",
+            "going"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Have you ever\" requires the past participle V3: \"been\"."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "easy",
+          "prompt": "Two and two _______ four.",
+          "options": [
+            "make",
+            "makes",
+            "made",
+            "making"
+          ],
+          "correct_option_index": 0,
+          "explanation": "Universal mathematical truth; plural subject takes \"make\" in Simple Present."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "medium",
+          "prompt": "She _______ her assignment yet.",
+          "options": [
+            "didn’t finish",
+            "hasn’t finished",
+            "doesn’t finish",
+            "won’t finish"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Yet\" in a negative sentence signals Present Perfect (\"hasn’t finished\")."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "hard",
+          "prompt": "Before the doctor arrived, the patient _______ quietly.",
+          "options": [
+            "sleeps",
+            "slept",
+            "had slept",
+            "had fallen asleep"
+          ],
+          "correct_option_index": 3,
+          "explanation": "The earlier completed past action uses Past Perfect (\"had fallen asleep\")."
+        }
+      ]
+    },
+    "compound-words": {
+      "learning": {
+        "introduction": "Compound words are tested in two ways in the TN 10th Standard SSLC English exam: (1) combining two words to form a meaningful compound word, and (2) identifying the grammatical pattern (e.g., Noun + Noun, Gerund + Noun).",
+        "definition": "A compound word is formed when two or more words join together to create a single new word or phrase with a distinct meaning (e.g., sun + flower = sunflower, waiting + room = waiting room).",
+        "rules": [
+          {
+            "title": "Noun + Noun",
+            "explanation": "Examples: sunflower, moonlight, bus stand, football, textbook, rainbow."
+          },
+          {
+            "title": "Gerund (V-ing) + Noun",
+            "explanation": "Examples: waiting room, drawing room, walking stick, swimming pool, washing machine."
+          },
+          {
+            "title": "Adjective + Noun",
+            "explanation": "Examples: blackboard, green house, safeguard, red tape, gentleman, whitewash."
+          },
+          {
+            "title": "Noun + Verb / Verb + Noun",
+            "explanation": "Noun + Verb: snowfall, rainfall, sunrise, sunset. Verb + Noun: spendthrift, pickpocket, breakwater, wristwatch (Noun + Noun — be careful!)."
+          },
+          {
+            "title": "Preposition / Adverb Combinations",
+            "explanation": "Preposition + Noun: underground, outpatient, overtime. Preposition + Verb: undergo, overload, overtake. Adverb + Verb: outrun, upstart."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "Snow + fall",
+            "answer": "Snowfall (Noun + Verb)"
+          },
+          {
+            "prompt": "Waiting + room",
+            "answer": "Waiting room (Gerund + Noun)"
+          },
+          {
+            "prompt": "Under + ground",
+            "answer": "Underground (Preposition + Noun)"
+          },
+          {
+            "prompt": "Black + board",
+            "answer": "Blackboard (Adjective + Noun)"
+          },
+          {
+            "prompt": "Sun + light",
+            "answer": "Sunlight (Noun + Noun)"
+          },
+          {
+            "prompt": "Over + load",
+            "answer": "Overload (Preposition + Verb)"
+          },
+          {
+            "prompt": "Washing + machine",
+            "answer": "Washing machine (Gerund + Noun)"
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Confusing \"Gerund + Noun\" (walking stick) with \"Noun + Verb\".",
+            "right": "If the first word ends in \"-ing\" describing a purpose (\"stick for walking\"), it is Gerund + Noun."
+          },
+          {
+            "wrong": "Pairing unrelated words in exams (e.g., \"moon + stand\").",
+            "right": "Test whether the combined phrase is a real, standard English term (\"moonlight\", \"bus stand\")."
+          },
+          {
+            "wrong": "Mixing up \"overcoat\" (Preposition + Noun) with \"overtake\" (Preposition + Verb).",
+            "right": "Check the part of speech of the second word: \"coat\" = noun, \"take\" = verb."
+          }
+        ],
+        "remember_points": [
+          "Three forms exist: closed (sunflower), hyphenated (well-known), and open (bus stand).",
+          "Gerunds end in \"-ing\" and act as noun modifiers (dining table, reading room).",
+          "Ask: \"What part of speech is word 1? What is word 2?\" before picking the pattern."
+        ],
+        "source_attribution": "Aligned with TN 10th Standard SSLC English syllabus; includes standard compound patterns and supplementary practice items.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Choose the right word to form a compound word with \"traffic\":",
+          "options": [
+            "jam",
+            "book",
+            "stick",
+            "ball"
+          ],
+          "correct_answer": "jam",
+          "explanation": "\"Traffic jam\" is a standard Noun + Noun compound word."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Identify the grammatical pattern of \"swimming pool\":",
+          "options": [
+            "Noun + Noun",
+            "Gerund + Noun",
+            "Adjective + Noun",
+            "Verb + Adverb"
+          ],
+          "correct_answer": "Gerund + Noun",
+          "explanation": "\"Swimming\" is a gerund (V-ing) and \"pool\" is a noun."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank to form a compound word: Please take your _______stick when you climb the hill.",
+          "options": [
+            "walking",
+            "sleep",
+            "black",
+            "over"
+          ],
+          "correct_answer": "walking",
+          "explanation": "\"Walking stick\" is a Gerund + Noun compound word."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each compound word with its pattern:",
+          "match_pairs": [
+            {
+              "left": "Blackboard",
+              "right": "Adjective + Noun"
+            },
+            {
+              "left": "Snowfall",
+              "right": "Noun + Verb"
+            },
+            {
+              "left": "Underground",
+              "right": "Preposition + Noun"
+            },
+            {
+              "left": "Drawing room",
+              "right": "Gerund + Noun"
+            }
+          ],
+          "correct_answer": "Blackboard → Adjective + Noun, Snowfall → Noun + Verb, Underground → Preposition + Noun, Drawing room → Gerund + Noun",
+          "explanation": "Identify the word class of each half to match cleanly."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Fix the mismatched compound word: \"He waited in the sleep room at the railway station.\"",
+          "options": [
+            "waiting room",
+            "walking room",
+            "black room",
+            "down room"
+          ],
+          "correct_answer": "waiting room",
+          "explanation": "The correct compound term for a station lounge is \"waiting room\"."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Which word combines with \"alarm\" to form a meaningful compound word?",
+          "options": [
+            "clock",
+            "leaf",
+            "gate",
+            "spoon"
+          ],
+          "correct_answer": "clock",
+          "explanation": "\"Alarm clock\" is a standard Noun + Noun compound."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Complete the compound word: Wear a warm _______coat in winter.",
+          "options": [
+            "over",
+            "under",
+            "sun",
+            "wash"
+          ],
+          "correct_answer": "over",
+          "explanation": "\"Overcoat\" is a Preposition + Noun compound word."
+        },
+        {
+          "order_index": 8,
+          "question_type": "mcq",
+          "prompt": "What is the pattern of \"pickpocket\"?",
+          "options": [
+            "Noun + Noun",
+            "Verb + Noun",
+            "Adjective + Verb",
+            "Preposition + Noun"
+          ],
+          "correct_answer": "Verb + Noun",
+          "explanation": "\"Pick\" (verb) + \"pocket\" (noun) = \"pickpocket\"."
+        },
+        {
+          "order_index": 9,
+          "question_type": "correction",
+          "prompt": "Replace the wrong pattern label: \"Sunlight is Adjective + Noun.\"",
+          "options": [
+            "Noun + Noun",
+            "Gerund + Noun",
+            "Verb + Noun",
+            "Preposition + Verb"
+          ],
+          "correct_answer": "Noun + Noun",
+          "explanation": "Both \"sun\" and \"light\" are nouns → Noun + Noun."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "Choose the word that pairs with \"sea\" to form a compound word:",
+          "options": [
+            "shore",
+            "clock",
+            "room",
+            "jam"
+          ],
+          "correct_answer": "shore",
+          "explanation": "\"Seashore\" is a closed Noun + Noun compound word."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Choose the word that combines with \"sun\" to form a compound word:",
+          "options": [
+            "flower",
+            "stand",
+            "stick",
+            "desk"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Sunflower\" is a classic Noun + Noun compound word."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "Choose the pattern for \"washing machine\":",
+          "options": [
+            "Noun + Noun",
+            "Gerund + Noun",
+            "Adjective + Noun",
+            "Verb + Adverb"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Washing\" is a gerund + \"machine\" (noun)."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "Choose the pattern for \"outpatient\":",
+          "options": [
+            "Preposition + Noun",
+            "Noun + Verb",
+            "Gerund + Noun",
+            "Verb + Noun"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Out\" (preposition/adverb) + \"patient\" (noun)."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "easy",
+          "prompt": "Which word goes before \"fall\" to mean rain?",
+          "options": [
+            "Sun",
+            "Rain",
+            "Moon",
+            "Star"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Rainfall\" is a Noun + Verb compound word."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "Choose the pattern for \"overtake\":",
+          "options": [
+            "Noun + Verb",
+            "Preposition + Verb",
+            "Adjective + Noun",
+            "Verb + Noun"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Over\" (preposition) + \"take\" (verb)."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "medium",
+          "prompt": "Choose the word that combines with \"soft\" to form a tech compound word:",
+          "options": [
+            "ware",
+            "ball",
+            "coat",
+            "line"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Software\" = Adjective + Noun compound."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "easy",
+          "prompt": "Choose the pattern for \"greenhouse\":",
+          "options": [
+            "Noun + Noun",
+            "Adjective + Noun",
+            "Gerund + Noun",
+            "Verb + Noun"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Green\" (adjective) + \"house\" (noun)."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "medium",
+          "prompt": "Which word pairs with \"wind\" to form a compound word?",
+          "options": [
+            "mill",
+            "clock",
+            "jam",
+            "table"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Windmill\" is a Noun + Noun compound word."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "hard",
+          "prompt": "Choose the pattern for \"spendthrift\":",
+          "options": [
+            "Noun + Noun",
+            "Verb + Noun",
+            "Adjective + Noun",
+            "Preposition + Noun"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Spend\" (verb) + \"thrift\" (noun) = someone who spends carelessly."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "easy",
+          "prompt": "Choose the word that pairs with \"bus\":",
+          "options": [
+            "stand",
+            "flower",
+            "pool",
+            "light"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Bus stand\" is an open Noun + Noun compound."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "medium",
+          "prompt": "Choose the pattern for \"dining table\":",
+          "options": [
+            "Noun + Noun",
+            "Adjective + Noun",
+            "Gerund + Noun",
+            "Preposition + Noun"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Dining\" is a gerund + \"table\" (noun)."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "medium",
+          "prompt": "Which word pairs with \"head\" to form a compound word meaning leader of a school?",
+          "options": [
+            "master",
+            "clock",
+            "ball",
+            "fall"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Headmaster\" is a closed Noun + Noun compound word."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "hard",
+          "prompt": "Choose the pattern for \"sunrise\":",
+          "options": [
+            "Adjective + Noun",
+            "Noun + Verb",
+            "Gerund + Noun",
+            "Preposition + Verb"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Sun\" (noun) + \"rise\" (verb)."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "easy",
+          "prompt": "Choose the word that pairs with \"play\" to make a place for sports:",
+          "options": [
+            "ground",
+            "coat",
+            "jam",
+            "stick"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Playground\" is a closed compound word."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "medium",
+          "prompt": "Choose the pattern for \"safeguard\":",
+          "options": [
+            "Adjective + Noun",
+            "Gerund + Noun",
+            "Preposition + Noun",
+            "Verb + Adverb"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Safe\" (adjective) + \"guard\" (noun) = \"safeguard\"."
+        }
+      ]
+    },
+    "phrasal-verbs": {
+      "learning": {
+        "introduction": "A phrasal verb gets a brand-new idiomatic meaning when a small preposition or adverb attaches to a verb. Tamil Nadu 10th SSLC exams often ask you to replace an underlined word with a matching phrasal verb — or vice versa!",
+        "definition": "A phrasal verb is a combination of a main verb and a preposition or adverb (or both) that acts as a single unit with an idiomatic meaning (e.g., give up = stop trying / surrender, call off = cancel).",
+        "rules": [
+          {
+            "title": "Do NOT Translate Word by Word",
+            "explanation": "\"Look after\" does not mean looking behind someone — it means \"take care of\". \"Run out of\" means \"have no more left\"."
+          },
+          {
+            "title": "Keep the Tense on the Main Verb",
+            "explanation": "Only the main verb changes tense: \"They called off the match\" (past), \"She gives up easily\" (present). The particle (off, up) stays unchanged."
+          },
+          {
+            "title": "Learn Common Exam Pairs",
+            "explanation": "Focus on high-frequency verbs: put (put on, put off, put out), turn (turn down, turn up), call (call off, call on), get (get through, get up), give (give up, give in)."
+          },
+          {
+            "title": "Replace the Exact Meaning in Context",
+            "explanation": "Read the full sentence before picking: \"He put on his coat\" (wore), whereas \"He put off the meeting\" (postponed)."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "Make out",
+            "answer": "Understand / read with difficulty"
+          },
+          {
+            "prompt": "Put on",
+            "answer": "Wear (clothes / shoes)"
+          },
+          {
+            "prompt": "Put off",
+            "answer": "Postpone / delay"
+          },
+          {
+            "prompt": "Call off",
+            "answer": "Cancel"
+          },
+          {
+            "prompt": "Turn down",
+            "answer": "Reject / refuse"
+          },
+          {
+            "prompt": "Get through",
+            "answer": "Succeed / pass an exam"
+          },
+          {
+            "prompt": "Give up",
+            "answer": "Stop trying / surrender"
+          },
+          {
+            "prompt": "Take care of / Look after",
+            "answer": "Safeguard / care for"
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Mixing up \"put on\" (wear), \"put off\" (postpone), and \"put out\" (extinguish fire).",
+            "right": "Memorize each particle distinctly: on = wear, off = postpone, out = extinguish."
+          },
+          {
+            "wrong": "Forgetting to change the verb tense (\"Yesterday she call off the trip\").",
+            "right": "Conjugate the verb: \"Yesterday she called off the trip.\""
+          },
+          {
+            "wrong": "Confusing \"look after\" (take care of) with \"look for\" (search for).",
+            "right": "After = care for; for = search for; into = investigate."
+          }
+        ],
+        "remember_points": [
+          "Pull together = work harmoniously / cooperate.",
+          "Tell upon = harm / ruin (e.g., overwork tells upon health).",
+          "Call on = visit someone; Call off = cancel an event.",
+          "Break down = stop working (for machines / vehicles)."
+        ],
+        "source_attribution": "Aligned with TN 10th Standard SSLC English syllabus; blends widely taught book-back phrasal verbs with supplementary practice items.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Replace the underlined word with a phrasal verb: They had to *cancel* the match due to rain.",
+          "options": [
+            "call on",
+            "call off",
+            "call out",
+            "call in"
+          ],
+          "correct_answer": "call off",
+          "explanation": "\"Call off\" means to cancel a planned event."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "What does the phrasal verb \"turn down\" mean?",
+          "options": [
+            "Accept eagerly",
+            "Reject / refuse",
+            "Increase volume",
+            "Start quickly"
+          ],
+          "correct_answer": "Reject / refuse",
+          "explanation": "\"Turn down\" means to refuse or reject an offer/request."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank: I cannot _______ what is written on the faded signboard.",
+          "options": [
+            "make out",
+            "put off",
+            "give up",
+            "run into"
+          ],
+          "correct_answer": "make out",
+          "explanation": "\"Make out\" means to understand or decipher something with difficulty."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each phrasal verb with its correct meaning:",
+          "match_pairs": [
+            {
+              "left": "Put on",
+              "right": "Wear"
+            },
+            {
+              "left": "Get through",
+              "right": "Succeed / pass"
+            },
+            {
+              "left": "Give up",
+              "right": "Surrender"
+            },
+            {
+              "left": "Put out",
+              "right": "Extinguish"
+            }
+          ],
+          "correct_answer": "Put on → Wear, Get through → Succeed / pass, Give up → Surrender, Put out → Extinguish",
+          "explanation": "Every pair uses a high-frequency SSLC phrasal verb."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Fix the wrong phrasal verb: \"Please put off your raincoat before going into the rain.\"",
+          "options": [
+            "put on",
+            "put out",
+            "put away",
+            "put down"
+          ],
+          "correct_answer": "put on",
+          "explanation": "\"Put on\" means to wear clothes; \"put off\" means postpone."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Choose the right phrasal verb: The firefighters quickly _______ the blaze.",
+          "options": [
+            "put on",
+            "put out",
+            "put off",
+            "put up"
+          ],
+          "correct_answer": "put out",
+          "explanation": "\"Put out\" means to extinguish a fire."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the blank: Never _______ when you face a tough chapter.",
+          "options": [
+            "give up",
+            "look after",
+            "call off",
+            "break down"
+          ],
+          "correct_answer": "give up",
+          "explanation": "\"Give up\" means to stop trying or quit."
+        },
+        {
+          "order_index": 8,
+          "question_type": "correction",
+          "prompt": "Correct the tense of the phrasal verb: \"The bus break down on the highway yesterday.\"",
+          "options": [
+            "broke down",
+            "breaking down",
+            "broken down",
+            "breaks down"
+          ],
+          "correct_answer": "broke down",
+          "explanation": "Past clue \"yesterday\" requires the past tense \"broke down\"."
+        },
+        {
+          "order_index": 9,
+          "question_type": "mcq",
+          "prompt": "Choose the meaning of \"pull together\":",
+          "options": [
+            "Argue loudly",
+            "Work harmoniously",
+            "Run away",
+            "Separate quickly"
+          ],
+          "correct_answer": "Work harmoniously",
+          "explanation": "\"Pull together\" means to cooperate and work as a team."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "What does \"look after\" mean?",
+          "options": [
+            "Search for",
+            "Take care of",
+            "Ignore",
+            "Chase"
+          ],
+          "correct_answer": "Take care of",
+          "explanation": "\"Look after\" means to care for or protect someone/something."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "What does \"put off\" mean?",
+          "options": [
+            "Wear",
+            "Postpone",
+            "Extinguish",
+            "Repair"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Put off\" means to postpone or delay."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "What does \"get through\" mean?",
+          "options": [
+            "Fail badly",
+            "Pass / succeed",
+            "Sleep late",
+            "Escape silently"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Get through\" means to succeed or pass an exam/challenge."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "Choose the right phrasal verb: Lack of sleep will _______ your health.",
+          "options": [
+            "put on",
+            "tell upon",
+            "make out",
+            "look up"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Tell upon\" means to adversely affect or harm."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "easy",
+          "prompt": "Choose the phrasal verb meaning \"search for\":",
+          "options": [
+            "look for",
+            "look after",
+            "look out",
+            "look down"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Look for\" means to search for something lost or needed."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "The police promised to _______ the robbery carefully.",
+          "options": [
+            "look into",
+            "look after",
+            "give in",
+            "call off"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Look into\" means to investigate."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "medium",
+          "prompt": "Choose the meaning of \"call on\":",
+          "options": [
+            "Cancel",
+            "Visit someone",
+            "Shout",
+            "Forget"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Call on\" means to visit someone formally or briefly."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "easy",
+          "prompt": "Choose the phrasal verb meaning \"stop working\" (for a car/machine):",
+          "options": [
+            "break down",
+            "turn up",
+            "take off",
+            "carry on"
+          ],
+          "correct_option_index": 0,
+          "explanation": "Vehicles and machines \"break down\" when they stop working."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "medium",
+          "prompt": "What does \"carry on\" mean?",
+          "options": [
+            "Stop immediately",
+            "Continue",
+            "Cancel",
+            "Return"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Carry on\" means to continue doing something."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "easy",
+          "prompt": "What does \"take off\" mean when referring to an aeroplane?",
+          "options": [
+            "Land safely",
+            "Leave the ground and fly",
+            "Turn around",
+            "Stop suddenly"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Take off\" means to become airborne / depart."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "medium",
+          "prompt": "She _______ her old grandmother every weekend.",
+          "options": [
+            "looks after",
+            "puts off",
+            "calls off",
+            "runs out"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Looks after\" means takes care of."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "hard",
+          "prompt": "We have _______ sugar; let’s buy some.",
+          "options": [
+            "run out of",
+            "given up on",
+            "put up with",
+            "looked up to"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Run out of\" means to have none left."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "hard",
+          "prompt": "It is hard to _______ such constant noise.",
+          "options": [
+            "put up with",
+            "put out",
+            "make out",
+            "turn down"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Put up with\" means to tolerate patiently."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "medium",
+          "prompt": "Students should _______ good dictionaries when unsure of spelling.",
+          "options": [
+            "give in",
+            "look up",
+            "break out",
+            "call off"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Look up\" means to search for information in a reference book or online."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "medium",
+          "prompt": "What does \"turn up\" mean in \"He turned up late to the party\"?",
+          "options": [
+            "Arrived / appeared",
+            "Refused",
+            "Cancelled",
+            "Fainted"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Turn up\" means to arrive or appear."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "hard",
+          "prompt": "Choose the meaning of \"set out\":",
+          "options": [
+            "Begin a journey",
+            "Close a shop",
+            "Clean a room",
+            "Refuse help"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Set out\" means to start a journey or mission."
+        }
+      ]
+    },
+    "simple-compound-complex": {
+      "learning": {
+        "introduction": "Transforming sentences between Simple, Compound, and Complex is a signature 2-mark grammar area in the Tamil Nadu 10th Standard SSLC English exam. Once you memorize the connector chart, transformations become mechanical and fun!",
+        "definition": "A Simple sentence has 1 main clause (only 1 finite verb). A Compound sentence has 2 or more main clauses joined by coordinating conjunctions (FANBOYS). A Complex sentence has 1 main clause + 1 or more subordinate clauses joined by subordinating conjunctions.",
+        "rules": [
+          {
+            "title": "Simple Sentence Clues (1 Finite Verb)",
+            "explanation": "Uses phrases instead of extra clauses: In spite of / Despite, Due to / Owing to, On + V-ing, Too...to, Being + adjective, In order to + V1, Besides + V-ing."
+          },
+          {
+            "title": "Compound Sentence Clues (Main + Main)",
+            "explanation": "Uses coordinating conjunctions: and, but, yet, or, so, therefore, otherwise, else, and so, not only...but also."
+          },
+          {
+            "title": "Complex Sentence Clues (Main + Subordinate)",
+            "explanation": "Uses subordinating conjunctions: Though / Although / Even though, As / Since / Because, When / As soon as, If / Unless, So...that...not, Who / Which / That."
+          },
+          {
+            "title": "Golden Conversion Pairs",
+            "explanation": "Contrast: In spite of (Simple) ↔ but/yet (Compound) ↔ Though/Although (Complex). Reason: Owing to/Being (Simple) ↔ and so/therefore (Compound) ↔ As/Since/Because (Complex)."
+          },
+          {
+            "title": "Check the Finite Verb Count",
+            "explanation": "Count verbs showing tense: 1 finite verb = Simple; 2 independent clauses = Compound; 1 dependent clause = Complex."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "Simple: In spite of his poverty, he is honest.",
+            "answer": "Compound: He is poor, yet he is honest. | Complex: Although he is poor, he is honest."
+          },
+          {
+            "prompt": "Simple: Being tired, she rested.",
+            "answer": "Compound: She was tired and so she rested. | Complex: As she was tired, she rested."
+          },
+          {
+            "prompt": "Simple: He is too weak to walk.",
+            "answer": "Compound: He is very weak and so he cannot walk. | Complex: He is so weak that he cannot walk."
+          },
+          {
+            "prompt": "Simple: On seeing the lion, he ran away.",
+            "answer": "Compound: He saw the lion and immediately he ran away. | Complex: When he saw the lion, he ran away."
+          },
+          {
+            "prompt": "Simple: Work hard to pass.",
+            "answer": "Compound: Work hard and you will pass. | Complex: If you work hard, you will pass."
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Using BOTH \"Although\" and \"but\" together: \"Although he worked hard, but he failed.\"",
+            "right": "Never double up! Use either \"Although he worked hard, he failed.\" OR \"He worked hard, but he failed.\""
+          },
+          {
+            "wrong": "Writing \"Despite of the rain, we played.\"",
+            "right": "\"Despite\" NEVER takes \"of\". Say \"Despite the rain\" OR \"In spite of the rain\"."
+          },
+          {
+            "wrong": "Keeping two finite verbs inside a supposedly Simple sentence.",
+            "right": "Convert the extra verb into a participle/gerund/infinitive (\"Being tired...\", \"On seeing...\", \"to pass\")."
+          }
+        ],
+        "remember_points": [
+          "Simple ↔ Complex ↔ Compound is all about preserving exact meaning.",
+          "FANBOYS: For, And, Nor, But, Or, Yet, So = Compound connectors.",
+          "If...not = Unless (Complex) ↔ or/else/otherwise (Compound) ↔ In case of not / without (Simple).",
+          "Never write \"Despite of\" or \"Although...but\"."
+        ],
+        "source_attribution": "Supplementary practice material aligned with the Tamil Nadu 10th Standard SSLC English grammar syllabus for Simple, Compound, and Complex Sentences.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Identify the sentence type: \"Although it rained heavily, the match continued.\"",
+          "options": [
+            "Simple",
+            "Compound",
+            "Complex",
+            "Imperative"
+          ],
+          "correct_answer": "Complex",
+          "explanation": "\"Although\" introduces a subordinate clause, making it a Complex sentence."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Identify the sentence type: \"He ran fast, yet he missed the bus.\"",
+          "options": [
+            "Simple",
+            "Compound",
+            "Complex",
+            "Exclamatory"
+          ],
+          "correct_answer": "Compound",
+          "explanation": "\"Yet\" is a coordinating conjunction joining two independent main clauses."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Convert to Simple: \"As he was ill, he stayed home.\" → \"_______ ill, he stayed home.\"",
+          "options": [
+            "Being",
+            "Though",
+            "So",
+            "Because"
+          ],
+          "correct_answer": "Being",
+          "explanation": "Use the participle \"Being\" to replace the subordinate clause and keep only one finite verb."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each connector with its sentence type:",
+          "match_pairs": [
+            {
+              "left": "In spite of",
+              "right": "Simple"
+            },
+            {
+              "left": "and so / yet",
+              "right": "Compound"
+            },
+            {
+              "left": "Although / Unless",
+              "right": "Complex"
+            },
+            {
+              "left": "Too ... to",
+              "right": "Simple"
+            }
+          ],
+          "correct_answer": "In spite of → Simple, and so / yet → Compound, Although / Unless → Complex, Too ... to → Simple",
+          "explanation": "Knowing the connector chart lets you identify or transform sentences in seconds."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Fix the double-connector error: \"Although she is young, but she is very wise.\"",
+          "options": [
+            "Although she is young, she is very wise.",
+            "Although she is young yet she is very wise.",
+            "Despite of she is young, she is very wise.",
+            "Because she is young, but she is wise."
+          ],
+          "correct_answer": "Although she is young, she is very wise.",
+          "explanation": "Never use \"Although\" and \"but\" in the same sentence."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Convert to Complex: \"The box is too heavy to lift.\"",
+          "options": [
+            "The box is very heavy and cannot be lifted.",
+            "The box is so heavy that we cannot lift it.",
+            "In spite of being heavy, lift the box.",
+            "The heavy box cannot be lifted."
+          ],
+          "correct_answer": "The box is so heavy that we cannot lift it.",
+          "explanation": "\"Too...to\" (Simple) transforms to \"so...that...cannot\" (Complex)."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Convert to Compound: \"If you do not hurry, you will miss the train.\" → \"Hurry up, _______ you will miss the train.\"",
+          "options": [
+            "otherwise",
+            "although",
+            "since",
+            "despite"
+          ],
+          "correct_answer": "otherwise",
+          "explanation": "Negative conditional \"If...not\" converts to Compound using \"otherwise / or / else\"."
+        },
+        {
+          "order_index": 8,
+          "question_type": "correction",
+          "prompt": "Fix the grammar error: \"Despite of his injury, he scored a century.\"",
+          "options": [
+            "Despite his injury, he scored a century.",
+            "Despite from his injury, he scored a century.",
+            "Despite by his injury, he scored a century.",
+            "Although of his injury, he scored a century."
+          ],
+          "correct_answer": "Despite his injury, he scored a century.",
+          "explanation": "Use either \"Despite\" (without \"of\") or \"In spite of\"."
+        },
+        {
+          "order_index": 9,
+          "question_type": "mcq",
+          "prompt": "Identify the sentence type: \"On hearing the bell, the students left the hall.\"",
+          "options": [
+            "Simple",
+            "Compound",
+            "Complex",
+            "None"
+          ],
+          "correct_answer": "Simple",
+          "explanation": "\"On hearing\" is a prepositional gerund phrase, leaving only one finite verb (\"left\")."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "Convert to Simple: \"He worked hard so that he might succeed.\"",
+          "options": [
+            "He worked hard and he succeeded.",
+            "He worked hard in order to succeed.",
+            "Because he worked hard, he succeeded.",
+            "He worked hard, yet he succeeded."
+          ],
+          "correct_answer": "He worked hard in order to succeed.",
+          "explanation": "\"So that + subject + might\" converts to Simple using the infinitive \"in order to / to\"."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Identify: \"In spite of the cold, they went swimming.\"",
+          "options": [
+            "Simple",
+            "Compound",
+            "Complex",
+            "Negative"
+          ],
+          "correct_option_index": 0,
+          "explanation": "Only one finite verb (\"went\") with the phrase \"In spite of\"."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "Identify: \"She studied well, so she got first rank.\"",
+          "options": [
+            "Simple",
+            "Compound",
+            "Complex",
+            "Interrogative"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"So\" joins two independent main clauses → Compound."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "easy",
+          "prompt": "Identify: \"Unless you practise daily, you cannot win.\"",
+          "options": [
+            "Simple",
+            "Compound",
+            "Complex",
+            "Imperative"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Unless\" introduces a dependent conditional clause → Complex."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "medium",
+          "prompt": "Choose the Simple form of \"When the sun set, we returned home.\"",
+          "options": [
+            "The sun set and we returned home.",
+            "At sunset, we returned home.",
+            "Because the sun set, we returned home.",
+            "The sun set, so we returned home."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"At sunset\" replaces the subordinate clause, leaving one finite verb (\"returned\")."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "Choose the Compound form of \"Owing to heavy traffic, I arrived late.\"",
+          "options": [
+            "Because traffic was heavy, I arrived late.",
+            "Traffic was heavy and so I arrived late.",
+            "Despite heavy traffic, I arrived late.",
+            "Traffic being heavy, I arrived late."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"And so\" joins two main clauses with a cause-effect relationship."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "medium",
+          "prompt": "Choose the Complex form of \"He is poor, yet he is generous.\"",
+          "options": [
+            "In spite of his poverty, he is generous.",
+            "Though he is poor, he is generous.",
+            "He is poor and generous.",
+            "Being poor, he is generous."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Though\" transforms contrast into a Complex sentence."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "medium",
+          "prompt": "Which of these belongs to FANBOYS (coordinating conjunctions)?",
+          "options": [
+            "Because",
+            "Although",
+            "Yet",
+            "Unless"
+          ],
+          "correct_option_index": 2,
+          "explanation": "FANBOYS = For, And, Nor, But, Or, Yet, So."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "hard",
+          "prompt": "Choose the Simple form of \"Not only did he sing, but he also danced.\"",
+          "options": [
+            "He sang and danced.",
+            "Besides singing, he danced.",
+            "When he sang, he danced.",
+            "As he sang, he danced."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Not only...but also\" converts to Simple using \"Besides + V-ing\"."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "medium",
+          "prompt": "Choose the Complex form of \"I saw a wounded bird.\"",
+          "options": [
+            "I saw a bird and it was wounded.",
+            "I saw a bird which was wounded.",
+            "On seeing a bird, it was wounded.",
+            "Being wounded, I saw a bird."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Adding the relative clause \"which was wounded\" makes it Complex."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "easy",
+          "prompt": "Which sentence is grammatically CORRECT?",
+          "options": [
+            "Though he is rich, but he is humble.",
+            "Despite of his age, he runs fast.",
+            "Although he is rich, he is humble.",
+            "In spite his age, he runs fast."
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Although\" without \"but\" is the grammatically correct contrast structure."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "medium",
+          "prompt": "Identify: \"He came early so that he could get a front seat.\"",
+          "options": [
+            "Simple",
+            "Compound",
+            "Complex",
+            "Exclamatory"
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"So that\" introduces a subordinate clause of purpose → Complex."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "hard",
+          "prompt": "Choose the Compound form of \"As soon as the whistle blew, the race started.\"",
+          "options": [
+            "On blowing the whistle, the race started.",
+            "The whistle blew and at once the race started.",
+            "When the whistle blew, the race started.",
+            "Being blown, the race started."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"And at once\" joins two independent clauses into a Compound sentence."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "easy",
+          "prompt": "Convert \"Walk fast or you will be late\" to Complex:",
+          "options": [
+            "Unless you walk fast, you will be late.",
+            "Walking fast, you will be late.",
+            "In spite of walking fast, you will be late.",
+            "You walked fast and were not late."
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Or\" (warning) converts cleanly to \"Unless\" (Complex)."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "hard",
+          "prompt": "Identify: \"Having finished his lunch, Arun resumed his study.\"",
+          "options": [
+            "Simple",
+            "Compound",
+            "Complex",
+            "Passive"
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Having finished\" is a perfect participle phrase; the only finite verb is \"resumed\"."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "medium",
+          "prompt": "Choose the Compound form of \"Besides being a singer, she is a painter.\"",
+          "options": [
+            "Though she is a singer, she is a painter.",
+            "She is not only a singer but also a painter.",
+            "As she is a singer, she is a painter.",
+            "In spite of singing, she paints."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Besides + V-ing\" (Simple) converts to \"not only...but also\" (Compound)."
+        }
+      ]
+    },
+    "reported-speech": {
+      "learning": {
+        "introduction": "Reported Speech (Direct to Indirect Speech) tests your command over pronouns, verb tenses, time words, and sentence types (statements, questions, commands, exclamations).",
+        "definition": "Direct Speech quotes the speaker’s exact words inside quotation marks (\"...\"). Indirect (Reported) Speech conveys the message without quotation marks, adjusting pronouns, tenses, and time expressions.",
+        "rules": [
+          {
+            "title": "Reporting Verbs & Connectors",
+            "explanation": "Statement: said/told + \"that\". Yes/No Question: asked + \"if / whether\". Wh-Question: asked + same Wh-word (no \"that\"). Command/Request: ordered/requested/advised + \"to / not to\" + V1. Exclamation: exclaimed with joy/sorrow + \"that\"."
+          },
+          {
+            "title": "Backshift Tenses (when reporting verb is in past tense)",
+            "explanation": "Simple Present → Simple Past; Present Continuous → Past Continuous; Present Perfect → Past Perfect; Simple Past → Past Perfect; will → would; can → could; may → might."
+          },
+          {
+            "title": "Exception: Universal Truths Do NOT Shift",
+            "explanation": "If the quoted speech states a universal truth or scientific fact, keep the verb in Simple Present: The teacher said that the earth moves around the sun."
+          },
+          {
+            "title": "Change Time & Place Words",
+            "explanation": "now → then, today → that day, yesterday → the previous day, tomorrow → the next day, this → that, these → those, here → there, ago → before."
+          },
+          {
+            "title": "Question Word Order Rule",
+            "explanation": "In Indirect questions, switch from question order to statement order (Subject BEFORE Verb) and replace \"?\" with a full stop \".\"!"
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "He said, \"I am tired.\"",
+            "answer": "He said that he was tired."
+          },
+          {
+            "prompt": "She said to me, \"Do you like tea?\"",
+            "answer": "She asked me if I liked tea."
+          },
+          {
+            "prompt": "Ravi asked, \"Where do you live?\"",
+            "answer": "Ravi asked where I lived."
+          },
+          {
+            "prompt": "Mother said, \"Don’t touch the iron.\"",
+            "answer": "Mother warned me not to touch the iron."
+          },
+          {
+            "prompt": "Teacher said, \"Honesty is the best policy.\"",
+            "answer": "The teacher said that honesty is the best policy. (No backshift!)"
+          },
+          {
+            "prompt": "Anu said, \"Hurrah! We won the match!\"",
+            "answer": "Anu exclaimed with joy that they had won the match."
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Using \"told\" without a listener (\"He told that he was busy\").",
+            "right": "\"Told\" requires an object (\"He told me that...\"). Without an object, use \"said\"."
+          },
+          {
+            "wrong": "Keeping question order in Indirect Speech (\"He asked where did I go?\").",
+            "right": "Use statement order and a full stop: \"He asked where I had gone.\""
+          },
+          {
+            "wrong": "Putting \"that\" before a Wh-word (\"She asked that what I wanted\").",
+            "right": "Do NOT use \"that\" with questions: \"She asked what I wanted.\""
+          }
+        ],
+        "remember_points": [
+          "said to → told (for statements); said to → asked (for questions).",
+          "Universal truths keep Simple Present even after \"said\".",
+          "Yesterday → the previous day; tomorrow → the next day / the following day.",
+          "Always remove quotation marks and end Indirect questions with a period (.)."
+        ],
+        "source_attribution": "Supplementary practice material aligned with the Tamil Nadu 10th Standard SSLC English grammar syllabus for Direct and Indirect (Reported) Speech.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Change into Indirect Speech: Ram said, \"I play cricket every day.\"",
+          "options": [
+            "Ram said that he played cricket every day.",
+            "Ram said that I played cricket every day.",
+            "Ram told that he plays cricket every day.",
+            "Ram said he is playing cricket every day."
+          ],
+          "correct_answer": "Ram said that he played cricket every day.",
+          "explanation": "Pronoun \"I\" becomes \"he\" and Simple Present \"play\" shifts to Simple Past \"played\"."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Change into Indirect Speech: She asked me, \"Are you ready?\"",
+          "options": [
+            "She asked me that I was ready.",
+            "She asked me if I was ready.",
+            "She asked me if was I ready?",
+            "She asked me whether am I ready."
+          ],
+          "correct_answer": "She asked me if I was ready.",
+          "explanation": "Yes/No questions use \"if/whether\" + statement order (Subject before Verb)."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the time word: \"I will visit you tomorrow.\" → He said he would visit me _______.",
+          "options": [
+            "the next day",
+            "yesterday",
+            "that day",
+            "the previous day"
+          ],
+          "correct_answer": "the next day",
+          "explanation": "In Indirect Speech, \"tomorrow\" changes to \"the next day\" or \"the following day\"."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each Direct Speech word with its Indirect Speech change:",
+          "match_pairs": [
+            {
+              "left": "now",
+              "right": "then"
+            },
+            {
+              "left": "yesterday",
+              "right": "the previous day"
+            },
+            {
+              "left": "can",
+              "right": "could"
+            },
+            {
+              "left": "this",
+              "right": "that"
+            }
+          ],
+          "correct_answer": "now → then, yesterday → the previous day, can → could, this → that",
+          "explanation": "All four follow standard backshift rules when the reporting verb is past tense."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Fix the Indirect question: \"He asked me that where was I going?\"",
+          "options": [
+            "He asked me where I was going.",
+            "He asked me where was I going.",
+            "He asked me that where I was going.",
+            "He asked me if where I was going."
+          ],
+          "correct_answer": "He asked me where I was going.",
+          "explanation": "Remove \"that\", put Subject (\"I\") before Verb (\"was going\"), and end with a full stop."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Change into Indirect Speech: The teacher said, \"The sun rises in the east.\"",
+          "options": [
+            "The teacher said that the sun rose in the east.",
+            "The teacher said that the sun rises in the east.",
+            "The teacher asked if the sun rises in the east.",
+            "The teacher told that the sun rose in the east."
+          ],
+          "correct_answer": "The teacher said that the sun rises in the east.",
+          "explanation": "Universal truths do NOT change tense in Indirect Speech."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Complete the command: The doctor said to him, \"Don’t smoke.\" → The doctor advised him _______ smoke.",
+          "options": [
+            "not to",
+            "to not",
+            "that not",
+            "do not"
+          ],
+          "correct_answer": "not to",
+          "explanation": "Negative imperatives become \"not to + base verb\"."
+        },
+        {
+          "order_index": 8,
+          "question_type": "correction",
+          "prompt": "Fix the reporting verb error: \"Priya told that she had finished her work.\"",
+          "options": [
+            "Priya said that she had finished her work.",
+            "Priya told that she finished her work.",
+            "Priya asked that she had finished her work.",
+            "Priya said to that she finished her work."
+          ],
+          "correct_answer": "Priya said that she had finished her work.",
+          "explanation": "Use \"said\" when there is no listener/object after the verb."
+        },
+        {
+          "order_index": 9,
+          "question_type": "mcq",
+          "prompt": "Change into Indirect Speech: He said, \"I have bought a bike.\"",
+          "options": [
+            "He said that he has bought a bike.",
+            "He said that he had bought a bike.",
+            "He said that he bought a bike.",
+            "He said that he will buy a bike."
+          ],
+          "correct_answer": "He said that he had bought a bike.",
+          "explanation": "Present Perfect (\"have bought\") shifts back to Past Perfect (\"had bought\")."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "Change into Indirect Speech: Meena said, \"What a beautiful painting!\"",
+          "options": [
+            "Meena asked what a beautiful painting it was.",
+            "Meena exclaimed that it was a very beautiful painting.",
+            "Meena told that it is a beautiful painting.",
+            "Meena said what beautiful painting."
+          ],
+          "correct_answer": "Meena exclaimed that it was a very beautiful painting.",
+          "explanation": "Exclamations use \"exclaimed (with joy/wonder) that...\" and become normal statements."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Convert: Sita said, \"I am reading a novel.\"",
+          "options": [
+            "Sita said that she is reading a novel.",
+            "Sita said that she was reading a novel.",
+            "Sita told that she was reading a novel.",
+            "Sita said she read a novel."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Am reading\" (Present Continuous) shifts to \"was reading\" (Past Continuous)."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "In Indirect Speech, \"today\" changes to:",
+          "options": [
+            "yesterday",
+            "that day",
+            "the next day",
+            "then"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Today\" becomes \"that day\"."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "Convert: \"Will you help me?\" he asked.",
+          "options": [
+            "He asked if I will help him.",
+            "He asked if I would help him.",
+            "He asked that I would help him.",
+            "He asked would I help him."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Yes/No question uses \"if\", \"will\" shifts to \"would\", and word order becomes statement form."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "medium",
+          "prompt": "Convert: \"Please open the window,\" she said to Ravi.",
+          "options": [
+            "She ordered Ravi open the window.",
+            "She requested Ravi to open the window.",
+            "She asked Ravi that open the window.",
+            "She said Ravi to open the window."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Please\" indicates a polite request → \"requested + object + to + V1\"."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "medium",
+          "prompt": "Convert: \"Where is my pen?\" asked Kiran.",
+          "options": [
+            "Kiran asked where was his pen.",
+            "Kiran asked where his pen was.",
+            "Kiran asked that where his pen was.",
+            "Kiran asked where is his pen?"
+          ],
+          "correct_option_index": 1,
+          "explanation": "Use statement order: Subject (\"his pen\") before Verb (\"was\")."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "easy",
+          "prompt": "In Indirect Speech, \"yesterday\" changes to:",
+          "options": [
+            "that day",
+            "the previous day",
+            "the next day",
+            "before day"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Yesterday\" becomes \"the previous day\" (or \"the day before\")."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "medium",
+          "prompt": "Convert: \"I may attend the meeting,\" said Arun.",
+          "options": [
+            "Arun said that he may attend the meeting.",
+            "Arun said that he might attend the meeting.",
+            "Arun said that he would attend the meeting.",
+            "Arun told that he might attend the meeting."
+          ],
+          "correct_option_index": 1,
+          "explanation": "The modal \"may\" shifts to \"might\"."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "hard",
+          "prompt": "Convert: \"I met him two days ago,\" she said.",
+          "options": [
+            "She said that she had met him two days before.",
+            "She said that she met him two days ago.",
+            "She said that she has met him two days before.",
+            "She said that she meets him two days before."
+          ],
+          "correct_option_index": 0,
+          "explanation": "Simple Past shifts to Past Perfect (\"had met\"), and \"ago\" becomes \"before\"."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "easy",
+          "prompt": "Convert: He says, \"I love coffee.\" (Reporting verb in Present!)",
+          "options": [
+            "He says that he loved coffee.",
+            "He says that he loves coffee.",
+            "He said that he loved coffee.",
+            "He tells that he loves coffee."
+          ],
+          "correct_option_index": 1,
+          "explanation": "When the reporting verb is in the Present (\"says\"), do NOT backshift the verb tense."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "medium",
+          "prompt": "Convert: \"Alas! We lost the game,\" the players cried.",
+          "options": [
+            "The players exclaimed with sorrow that they had lost the game.",
+            "The players exclaimed with joy that they had lost the game.",
+            "The players asked that they lost the game.",
+            "The players warned that they lost the game."
+          ],
+          "correct_option_index": 0,
+          "explanation": "\"Alas!\" expresses grief/sorrow; Simple Past \"lost\" shifts to Past Perfect \"had lost\"."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "easy",
+          "prompt": "In Indirect Speech, \"here\" changes to:",
+          "options": [
+            "near",
+            "there",
+            "that",
+            "then"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Here\" shifts to \"there\"."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "medium",
+          "prompt": "Convert: The captain said to the team, \"Practise hard.\"",
+          "options": [
+            "The captain advised the team to practise hard.",
+            "The captain advised the team that practise hard.",
+            "The captain asked the team if practise hard.",
+            "The captain told the team practise hard."
+          ],
+          "correct_option_index": 0,
+          "explanation": "Commands/advice use \"advised/ordered + object + to + V1\"."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "hard",
+          "prompt": "Convert: \"Did you see my sister?\" she asked him.",
+          "options": [
+            "She asked him if he saw her sister.",
+            "She asked him if he had seen her sister.",
+            "She asked him did he see her sister.",
+            "She asked him whether he sees her sister."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Simple Past question (\"Did you see\") shifts to Past Perfect (\"had seen\")."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "medium",
+          "prompt": "Convert: \"I cannot solve this puzzle,\" said Anitha.",
+          "options": [
+            "Anitha said that she cannot solve that puzzle.",
+            "Anitha said that she could not solve that puzzle.",
+            "Anitha said that she could not solve this puzzle.",
+            "Anitha told that she could not solve that puzzle."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Cannot\" → \"could not\", and \"this\" → \"that\"."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "medium",
+          "prompt": "Convert: Teacher said, \"Water boils at 100°C.\"",
+          "options": [
+            "The teacher said that water boiled at 100°C.",
+            "The teacher said that water boils at 100°C.",
+            "The teacher asked that water boils at 100°C.",
+            "The teacher warned that water boils at 100°C."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Scientific facts stay in Simple Present (\"boils\")."
+        }
+      ]
+    },
+    "active-passive-voice": {
+      "learning": {
+        "introduction": "Active and Passive Voice questions appear regularly in the TN 10th Standard SSLC English exam. The key rule is simple: swap Subject and Object, add the right form of \"be\" + V3 (past participle), and keep the exact same tense!",
+        "definition": "In Active Voice, the subject performs the action (\"Priya wrote a poem\"). In Passive Voice, the subject receives the action (\"A poem was written by Priya\").",
+        "rules": [
+          {
+            "title": "5-Step Swap Formula",
+            "explanation": "1) Move Object → Subject. 2) Match tense with the right \"be\" verb. 3) Change main verb to V3 (Past Participle). 4) Add \"by\" + Subject (turned into object pronoun: I→me, he→him, she→her, they→them, we→us). 5) Keep tense identical!"
+          },
+          {
+            "title": "Tense Conversion Table",
+            "explanation": "Simple Present: am/is/are + V3. Present Continuous: am/is/are + being + V3. Present Perfect: has/have + been + V3. Simple Past: was/were + V3. Past Continuous: was/were + being + V3. Past Perfect: had + been + V3."
+          },
+          {
+            "title": "Modals & Simple Future",
+            "explanation": "will/shall/can/may/must/should + V1 → modal + BE + V3 (e.g., \"She will help you\" → \"You will be helped by her\")."
+          },
+          {
+            "title": "Imperative Sentences (Commands)",
+            "explanation": "Use \"Let + object + be + V3\": \"Open the door\" → \"Let the door be opened.\" For polite requests (\"Please...\"), use \"You are requested to + V1\"."
+          },
+          {
+            "title": "Only Transitive Verbs Can Be Passive",
+            "explanation": "Sentences with an object can become passive. Verbs without an object (intransitive like \"Birds fly\", \"He sleeps\") have NO passive form."
+          }
+        ],
+        "examples": [
+          {
+            "prompt": "Active: She sings a song.",
+            "answer": "Passive: A song is sung by her."
+          },
+          {
+            "prompt": "Active: They are painting the wall.",
+            "answer": "Passive: The wall is being painted by them."
+          },
+          {
+            "prompt": "Active: Ravi has finished the work.",
+            "answer": "Passive: The work has been finished by Ravi."
+          },
+          {
+            "prompt": "Active: The cat chased the mouse.",
+            "answer": "Passive: The mouse was chased by the cat."
+          },
+          {
+            "prompt": "Active: We must obey the rules.",
+            "answer": "Passive: The rules must be obeyed by us."
+          },
+          {
+            "prompt": "Active: Close the gate.",
+            "answer": "Passive: Let the gate be closed."
+          }
+        ],
+        "common_mistakes": [
+          {
+            "wrong": "Using V2 instead of V3 (\"The cake was ate by him\").",
+            "right": "Passive ALWAYS uses V3: \"The cake was eaten by him.\""
+          },
+          {
+            "wrong": "Forgetting \"being\" in Continuous tenses (\"The wall is painted by them\" for \"are painting\").",
+            "right": "Keep continuous aspect with \"being\": \"The wall is being painted by them.\""
+          },
+          {
+            "wrong": "Changing the tense (\"She writes a letter\" → \"A letter was written by her\").",
+            "right": "Keep the tense unchanged: \"A letter is written by her.\""
+          }
+        ],
+        "remember_points": [
+          "Simple = be + V3 | Continuous = be + being + V3 | Perfect = have/has/had + been + V3.",
+          "Pronoun changes: I→me, we→us, he→him, she→her, they→them.",
+          "With \"Who\" questions: \"Who wrote this?\" → \"By whom was this written?\"",
+          "Commands start with \"Let ... be + V3\"."
+        ],
+        "source_attribution": "Supplementary practice material aligned with the Tamil Nadu 10th Standard SSLC English grammar syllabus for Active and Passive Voice.",
+        "is_textbook_based": false
+      },
+      "practice": [
+        {
+          "order_index": 1,
+          "question_type": "mcq",
+          "prompt": "Change into Passive Voice: \"The chef cooks delicious food.\"",
+          "options": [
+            "Delicious food was cooked by the chef.",
+            "Delicious food is cooked by the chef.",
+            "Delicious food is being cooked by the chef.",
+            "Delicious food cooked the chef."
+          ],
+          "correct_answer": "Delicious food is cooked by the chef.",
+          "explanation": "Simple Present (\"cooks\") → is + V3 (\"is cooked\")."
+        },
+        {
+          "order_index": 2,
+          "question_type": "mcq",
+          "prompt": "Change into Passive Voice: \"They are building a bridge.\"",
+          "options": [
+            "A bridge is built by them.",
+            "A bridge is being built by them.",
+            "A bridge was being built by them.",
+            "A bridge has been built by them."
+          ],
+          "correct_answer": "A bridge is being built by them.",
+          "explanation": "Present Continuous keeps the continuous aspect using \"being\" + V3."
+        },
+        {
+          "order_index": 3,
+          "question_type": "fill_blank",
+          "prompt": "Fill in the missing words: \"She has written a poem.\" → A poem _______ written by her.",
+          "options": [
+            "has been",
+            "is being",
+            "was",
+            "have been"
+          ],
+          "correct_answer": "has been",
+          "explanation": "Present Perfect singular takes \"has been\" + V3."
+        },
+        {
+          "order_index": 4,
+          "question_type": "match",
+          "prompt": "Match each Active tense with its Passive helper formula:",
+          "match_pairs": [
+            {
+              "left": "Simple Past (V2)",
+              "right": "was / were + V3"
+            },
+            {
+              "left": "Present Continuous",
+              "right": "am / is / are + being + V3"
+            },
+            {
+              "left": "Modal + V1",
+              "right": "modal + be + V3"
+            },
+            {
+              "left": "Past Perfect",
+              "right": "had + been + V3"
+            }
+          ],
+          "correct_answer": "Simple Past (V2) → was / were + V3, Present Continuous → am / is / are + being + V3, Modal + V1 → modal + be + V3, Past Perfect → had + been + V3",
+          "explanation": "Using the right \"be\" helper preserves tense accurately."
+        },
+        {
+          "order_index": 5,
+          "question_type": "correction",
+          "prompt": "Fix the verb form in this passive sentence: \"The glass was broke by the ball.\"",
+          "options": [
+            "broken",
+            "breaking",
+            "break",
+            "breaks"
+          ],
+          "correct_answer": "broken",
+          "explanation": "Passive voice always requires the past participle V3: \"broken\"."
+        },
+        {
+          "order_index": 6,
+          "question_type": "mcq",
+          "prompt": "Change into Passive Voice: \"Open the book.\"",
+          "options": [
+            "The book opened.",
+            "Let the book be opened.",
+            "Let the book opened.",
+            "You opened the book."
+          ],
+          "correct_answer": "Let the book be opened.",
+          "explanation": "Imperative commands convert to Passive using \"Let + object + be + V3\"."
+        },
+        {
+          "order_index": 7,
+          "question_type": "fill_blank",
+          "prompt": "Complete the Passive form: \"Who painted this?\" → _______ was this painted?",
+          "options": [
+            "By whom",
+            "By who",
+            "Whom by",
+            "For who"
+          ],
+          "correct_answer": "By whom",
+          "explanation": "\"Who\" becomes \"By whom\" at the start of a passive question."
+        },
+        {
+          "order_index": 8,
+          "question_type": "correction",
+          "prompt": "Fix the tense mismatch: Active \"He writes stories.\" → Passive \"Stories were written by him.\"",
+          "options": [
+            "are written",
+            "is written",
+            "were being written",
+            "have been written"
+          ],
+          "correct_answer": "are written",
+          "explanation": "Keep Simple Present tense and match plural \"Stories\" → \"are written\"."
+        },
+        {
+          "order_index": 9,
+          "question_type": "mcq",
+          "prompt": "Change into Active Voice: \"The match was won by our team.\"",
+          "options": [
+            "Our team wins the match.",
+            "Our team won the match.",
+            "Our team has won the match.",
+            "Our team will win the match."
+          ],
+          "correct_answer": "Our team won the match.",
+          "explanation": "\"Was won\" (Simple Past passive) converts back to Simple Past active \"won\"."
+        },
+        {
+          "order_index": 10,
+          "question_type": "mcq",
+          "prompt": "Change into Passive Voice: \"Please help the poor.\"",
+          "options": [
+            "Let the poor helped.",
+            "You are requested to help the poor.",
+            "The poor is helped by you.",
+            "You requested help the poor."
+          ],
+          "correct_answer": "You are requested to help the poor.",
+          "explanation": "Polite requests with \"Please\" use \"You are requested to + V1\"."
+        }
+      ],
+      "quiz": [
+        {
+          "order_index": 1,
+          "difficulty": "easy",
+          "prompt": "Passive of \"Ravi kicked the ball\":",
+          "options": [
+            "The ball is kicked by Ravi.",
+            "The ball was kicked by Ravi.",
+            "The ball kicked by Ravi.",
+            "The ball was being kicked by Ravi."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Simple Past (\"kicked\") → \"was kicked\"."
+        },
+        {
+          "order_index": 2,
+          "difficulty": "easy",
+          "prompt": "Passive of \"She will sing a song\":",
+          "options": [
+            "A song will sung by her.",
+            "A song will be sung by her.",
+            "A song is sung by her.",
+            "A song was sung by her."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Modal/future \"will + V1\" → \"will be + V3\"."
+        },
+        {
+          "order_index": 3,
+          "difficulty": "medium",
+          "prompt": "Passive of \"The boys were playing chess\":",
+          "options": [
+            "Chess was played by the boys.",
+            "Chess was being played by the boys.",
+            "Chess is being played by the boys.",
+            "Chess had been played by the boys."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Past Continuous → \"was/were + being + V3\"."
+        },
+        {
+          "order_index": 4,
+          "difficulty": "medium",
+          "prompt": "Passive of \"He had locked the door\":",
+          "options": [
+            "The door was locked by him.",
+            "The door had been locked by him.",
+            "The door has been locked by him.",
+            "The door is locked by him."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Past Perfect → \"had been + V3\"."
+        },
+        {
+          "order_index": 5,
+          "difficulty": "easy",
+          "prompt": "Passive of \"We respect our teachers\":",
+          "options": [
+            "Our teachers are respected by us.",
+            "Our teachers were respected by us.",
+            "Our teachers is respected by us.",
+            "Our teachers have been respected by us."
+          ],
+          "correct_option_index": 0,
+          "explanation": "Plural \"teachers\" in Simple Present takes \"are respected\"."
+        },
+        {
+          "order_index": 6,
+          "difficulty": "medium",
+          "prompt": "Passive of \"Switch off the fan\":",
+          "options": [
+            "Let the fan be switched off.",
+            "The fan switched off.",
+            "Let the fan switched off.",
+            "The fan is being switched off."
+          ],
+          "correct_option_index": 0,
+          "explanation": "Command → \"Let + object + be + V3\"."
+        },
+        {
+          "order_index": 7,
+          "difficulty": "medium",
+          "prompt": "Passive of \"Who broke the vase?\":",
+          "options": [
+            "Who was broken the vase?",
+            "By whom was the vase broken?",
+            "By who was the vase broke?",
+            "Whom broke the vase?"
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Who\" shifts to \"By whom\" + past passive \"was ... broken\"."
+        },
+        {
+          "order_index": 8,
+          "difficulty": "easy",
+          "prompt": "Active of \"A letter is being written by Meera\":",
+          "options": [
+            "Meera writes a letter.",
+            "Meera is writing a letter.",
+            "Meera wrote a letter.",
+            "Meera has written a letter."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Is being written\" converts back to Present Continuous \"is writing\"."
+        },
+        {
+          "order_index": 9,
+          "difficulty": "medium",
+          "prompt": "Passive of \"You must complete the task\":",
+          "options": [
+            "The task must completed by you.",
+            "The task must be completed by you.",
+            "The task is completed by you.",
+            "The task must have completed by you."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Modal \"must\" takes \"be + V3\" → \"must be completed\"."
+        },
+        {
+          "order_index": 10,
+          "difficulty": "easy",
+          "prompt": "Which pronoun replaces \"They\" after \"by\" in Passive Voice?",
+          "options": [
+            "they",
+            "their",
+            "them",
+            "theirs"
+          ],
+          "correct_option_index": 2,
+          "explanation": "Object pronoun form of \"they\" is \"them\"."
+        },
+        {
+          "order_index": 11,
+          "difficulty": "hard",
+          "prompt": "Which sentence CANNOT be changed into Passive Voice?",
+          "options": [
+            "She ate an apple.",
+            "He reads a book.",
+            "The baby slept peacefully.",
+            "We cleaned the room."
+          ],
+          "correct_option_index": 2,
+          "explanation": "\"Slept\" is an intransitive verb with no object, so it cannot be passive."
+        },
+        {
+          "order_index": 12,
+          "difficulty": "medium",
+          "prompt": "Passive of \"Did she invite you?\":",
+          "options": [
+            "Were you invited by her?",
+            "Are you invited by her?",
+            "Was you invited by her?",
+            "Had you invited by her?"
+          ],
+          "correct_option_index": 0,
+          "explanation": "Simple Past question with \"you\" uses \"Were you + V3\"."
+        },
+        {
+          "order_index": 13,
+          "difficulty": "hard",
+          "prompt": "Passive of \"The manager has given them a bonus\":",
+          "options": [
+            "They have been given a bonus by the manager.",
+            "They has been given a bonus by the manager.",
+            "They were given a bonus by the manager.",
+            "A bonus was given to them."
+          ],
+          "correct_option_index": 0,
+          "explanation": "Present Perfect with plural subject \"They\" takes \"have been given\"."
+        },
+        {
+          "order_index": 14,
+          "difficulty": "easy",
+          "prompt": "Passive of \"Please keep silence\":",
+          "options": [
+            "Let silence kept.",
+            "You are requested to keep silence.",
+            "Silence kept by you.",
+            "You ordered to keep silence."
+          ],
+          "correct_option_index": 1,
+          "explanation": "Polite request with \"Please\" → \"You are requested to + V1\"."
+        },
+        {
+          "order_index": 15,
+          "difficulty": "medium",
+          "prompt": "Active of \"The stolen jewels were recovered by the police\":",
+          "options": [
+            "The police recover the stolen jewels.",
+            "The police recovered the stolen jewels.",
+            "The police have recovered the stolen jewels.",
+            "The police are recovering the stolen jewels."
+          ],
+          "correct_option_index": 1,
+          "explanation": "\"Were recovered\" is Simple Past passive → Simple Past active \"recovered\"."
+        }
+      ]
+    }
+  }
+}

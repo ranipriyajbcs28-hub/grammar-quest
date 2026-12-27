@@ -1,0 +1,9 @@
+{
+  "model_name": "TF-IDF + LogisticRegression",
+  "total_samples": 569,
+  "num_topics": 11,
+  "logistic_regression_cv_acc": 0.9437,
+  "logistic_regression_holdout_acc": 0.9561,
+  "multinomial_nb_cv_acc": 0.9261,
+  "multinomial_nb_holdout_acc": 0.9386
+}

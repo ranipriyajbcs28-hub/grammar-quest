@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}My Progress – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <span class="pill pill-cyan mb-1">📈 My Progress Report</span>
+  <h1 style="margin:4px 0 0;font-size:2rem">Topic Mastery &amp; Quiz Attempts</h1>
+</div>
+
+<div class="glass-strong p-3 mb-3">
+  <h2 style="margin-top:0">11 Topics Breakdown</h2>
+  <div style="display:grid;gap:12px">
+    {% for t in all_topics %}
+    {% set p = prog_map.get(t.id | int, {}) %}
+    {% set b = bests.get(t.id | int) %}
+    {% set acc = (b.best_accuracy_percent if b else 0) | round(0) %}
+    <div class="glass p-2">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+        <div>
+          <strong style="font-size:1rem">{{ t.name }}</strong>
+          <div class="text-dim" style="font-size:0.76rem;font-weight:700">
+            Learn {{ '✅' if p.get('learn_completed') else '○' }} •
+            Practice {{ ('✅ (' + p.get('practice_best_correct',0)|string + '/10)') if p.get('practice_completed') else '○' }} •
+            Quiz {{ (b.best_score_points|string + '/150 pts (#' + b.rank|string + ')') if b else '○' }}
+          </div>
+        </div>
+        <a href="{{ url_for('topic_learn', slug=t.slug) }}" class="text-cyan" style="font-size:0.82rem;font-weight:800">{{ 'Replay →' if b else 'Continue →' }}</a>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:{{ acc }}%;background:{{ t.color }}"></div></div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="glass-strong p-3 table-wrap">
+  <h2 style="margin-top:0">Recent Valid Quiz Attempts</h2>
+  {% if attempts %}
+  <table>
+    <thead><tr><th>Topic</th><th>Score</th><th>Correct</th><th>Accuracy</th><th>Time</th><th>Best?</th></tr></thead>
+    <tbody>
+      {% for a in attempts %}
+      {% set tp = topics_by_id.get(a.topic_id | int) %}
+      <tr>
+        <td><strong>{{ tp.name if tp else a.topic_id }}</strong></td>
+        <td class="text-gold font-display">{{ a.score_points }}</td>
+        <td class="text-mint">{{ a.correct_answers }}/{{ a.total_questions }}</td>
+        <td class="text-cyan">{{ a.accuracy_percent | round(0) }}%</td>
+        <td>{{ a.time_taken_seconds | duration }}</td>
+        <td>{% if a.is_best_score %}<span class="pill pill-mint">Best</span>{% else %}Retry{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="text-dim text-center">No quiz attempts yet — spin the wheel to start!</p>
+  {% endif %}
+</div>
+{% endblock %}

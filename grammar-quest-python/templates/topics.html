@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}All 11 Topics – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <h1 style="margin:0 0 6px;font-size:2.1rem">All 11 Grammar Topics</h1>
+  <p class="text-muted" style="margin:0">Complete each topic step-by-step: <strong>1. Learn → 2. Practice → 3. Final Quiz</strong>!</p>
+</div>
+<div class="grid-3">
+  {% for t in all_topics %}
+  {% set p = prog_map.get(t.id | int, {}) %}
+  {% set b = topic_bests.get(t.id | int) %}
+  <div class="glass-strong p-3" style="border-top:5px solid {{ t.color }}">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="pill" style="background:{{ t.color }}33;border-color:{{ t.color }};color:#fff">Topic #{{ t.wheelOrder }}</span>
+      <span class="pill {{ 'pill-mint' if t.isTextbookBased else 'pill-cyan' }}">
+        {{ 'Textbook Glossary' if t.isTextbookBased else 'SSLC Syllabus' }}
+      </span>
+    </div>
+    <h2 style="margin:4px 0 6px;font-size:1.25rem">{{ t.name }}</h2>
+    <p class="text-muted" style="font-size:0.84rem;margin:0 0 14px">{{ t.description }}</p>
+    <div style="display:grid;gap:8px;margin-bottom:12px">
+      <a href="{{ url_for('topic_learn', slug=t.slug) }}" class="glass" style="padding:10px 12px;display:flex;justify-content:space-between;font-weight:800;font-size:0.84rem">
+        <span>1. 📖 Learn Dashboard</span><span>{{ '✅' if p.get('learn_completed') else '→' }}</span>
+      </a>
+      <a href="{{ url_for('topic_practice', slug=t.slug) }}" class="glass" style="padding:10px 12px;display:flex;justify-content:space-between;font-weight:800;font-size:0.84rem">
+        <span>2. 🎯 Practice (10 Qs)</span><span>{{ '✅' if p.get('practice_completed') else ('→' if p.get('learn_completed') else '🔒') }}</span>
+      </a>
+      <a href="{{ url_for('topic_quiz', slug=t.slug) }}" class="glass" style="padding:10px 12px;display:flex;justify-content:space-between;font-weight:800;font-size:0.84rem">
+        <span>3. 🏆 Final Quiz (15 Qs)</span><span>{{ (b.best_score_points | string + ' pts') if b else ('→' if p.get('practice_completed') else '🔒') }}</span>
+      </a>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:800;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px">
+      <a href="{{ url_for('topic_leaderboard', slug=t.slug) }}" class="text-gold">Leaderboard →</a>
+      <span class="text-dim">{{ ('Rank #' + b.rank | string) if b else 'Unranked' }}</span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

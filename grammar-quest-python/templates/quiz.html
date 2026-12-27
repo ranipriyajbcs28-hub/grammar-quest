@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Final Quiz: {{ topic.name }} – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+  <a href="{{ url_for('dashboard') }}" class="text-muted" style="font-weight:800;font-size:0.9rem">← Dashboard</a>
+  <div style="display:flex;gap:8px;font-size:0.75rem;font-weight:800">
+    <span class="pill pill-mint">1. Learn ✓</span>
+    <span class="pill pill-mint">2. Practice ✓</span>
+    <span class="pill" style="background:#facc15;color:#1e1b4b">3. Final Quiz</span>
+  </div>
+</div>
+
+<div id="quiz-box" class="glass-strong p-4 text-center">
+  <div style="font-size:3.2rem">🏆</div>
+  <div class="pill mb-1">Dashboard 3 – Final Round Challenge</div>
+  <h1 style="margin:6px 0 10px;font-size:2.1rem">{{ topic.name }}</h1>
+  <p class="text-muted" style="max-width:520px;margin:0 auto 22px">
+    Answer <strong>{{ questions | length }} timed MCQs</strong> (<strong>1 minute / 60s</strong> each). Every correct answer gives <strong>+10 points</strong>! Only your highest valid score counts toward the leaderboard.
+  </p>
+  <button id="start-quiz-btn" class="btn btn-gold" style="font-size:1.1rem;padding:15px 34px">🚀 Begin Final Round!</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const QUESTIONS = {{ questions | tojson }};
+  const SLUG = {{ topic.slug | tojson }};
+  const TOPIC_NAME = {{ topic.name | tojson }};
+  const box = document.getElementById('quiz-box');
+
+  let idx = 0, answers = [], timerId = null, timeLeft = 60, quizStart = 0, qStart = 0;
+
+  function fmtPrompt(s) { return String(s).replace(/\*([^*]+)\*/g, '<span class="hl-word">$1</span>'); }
+  function fmtTime(sec) { const m = Math.floor(sec / 60), s = sec % 60; return m ? `${m}m ${String(s).padStart(2,'0')}s` : `${s}s`; }
+
+  async function submitAll() {
+    clearInterval(timerId);
+    const totalSec = Math.max(5, Math.round((Date.now() - quizStart) / 1000));
+    box.innerHTML = `<div class="p-4"><h2>Grading &amp; updating leaderboard... ⏳</h2></div>`;
+    const res = await fetch(`/api/topic/${SLUG}/quiz/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answers, time_taken_seconds: totalSec })
+    });
+    const data = await res.json();
+    const r = data.result;
+    window.GQSound.fanfare();
+    const msg = r.accuracy_percent >= 80 ? 'Grammar Superstar! 🌟' : r.accuracy_percent >= 60 ? 'Great Job, Explorer! 🚀' : 'Keep Learning & Retrying! 💪';
+    window.EmojiGuide.say('trophy', `${msg} You scored ${r.score_points} pts and ranked #${r.new_topic_rank || 1} in ${TOPIC_NAME}! Check the Leaderboard!`);
+
+    const reviewsHtml = r.review.map((rv, i) => `
+      <div class="glass p-2 mb-1" style="text-align:left;border-left:4px solid ${rv.is_correct ? '#10b981' : '#f43f5e'}">
+        <div style="font-weight:800;font-size:0.9rem">${rv.is_correct ? '✅' : '❌'} Q${i + 1}. ${fmtPrompt(rv.prompt)}</div>
+        <div style="font-size:0.8rem;margin-top:4px" class="text-mint">Answer: <strong>${rv.options[rv.correct_option_index]}</strong></div>
+        <div style="font-size:0.78rem;margin-top:2px" class="text-muted">${rv.explanation}</div>
+      </div>
+    `).join('');
+
+    box.innerHTML = `
+      <div style="font-size:3.5rem">🏆</div>
+      <div class="pill mb-1">${TOPIC_NAME} • Final Results</div>
+      <h1 class="grad-text" style="margin:6px 0">${msg}</h1>
+      <p class="text-muted">${r.is_new_best ? '★ New personal best recorded!' : 'Best score kept at ' + r.best_score_points + ' pts (no artificial stacking).'}</p>
+      <div class="grid-3 mt-2 mb-3">
+        <div class="glass p-2"><div class="label">Score</div><div class="font-display text-gold" style="font-size:2rem">+${r.score_points}</div></div>
+        <div class="glass p-2"><div class="label">Correct / Wrong</div><div class="font-display" style="font-size:1.7rem"><span class="text-mint">${r.correct_answers}</span> / <span class="text-rose">${r.wrong_answers}</span></div></div>
+        <div class="glass p-2"><div class="label">Accuracy • Time</div><div class="font-display text-cyan" style="font-size:1.5rem">${Math.round(r.accuracy_percent)}% • ${fmtTime(r.time_taken_seconds)}</div></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px">
+        <a href="/leaderboard/topic/${SLUG}" class="btn btn-gold">🥇 View Topic Leaderboard</a>
+        <a href="/leaderboard/overall" class="btn btn-primary">👑 Overall Leaderboard</a>
+        <button id="retry-quiz-btn" class="btn btn-ghost">↻ Retry Quiz</button>
+      </div>
+      <div style="text-align:left">
+        <h3>Question Review</h3>
+        ${reviewsHtml}
+      </div>
+    `;
+    document.getElementById('retry-quiz-btn').onclick = startQuiz;
+  }
+
+  function showQuestion() {
+    clearInterval(timerId);
+    const q = QUESTIONS[idx];
+    timeLeft = q.time_limit_seconds || 60;
+    qStart = Date.now();
+    let selected = null;
+    const letters = ['A', 'B', 'C', 'D'];
+    const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+
+    box.innerHTML = `
+      <div style="text-align:left">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:800">
+          <span>Question <span class="text-gold">${idx + 1}</span> / ${QUESTIONS.length}</span>
+          <span id="q-timer" class="pill pill-cyan">⏱️ ${timeLeft}s</span>
+        </div>
+        <div class="progress-track mb-3"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <h2 style="font-size:1.3rem;line-height:1.45;margin:0 0 20px">${fmtPrompt(q.prompt)}</h2>
+        <div class="grid-2">
+          ${q.options.map((o, i) => `<button type="button" class="opt-btn q-opt" data-idx="${i}"><strong>${letters[i]}.</strong> ${o}</button>`).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px">
+          <span class="text-dim" style="font-size:0.82rem;font-weight:700">+10 pts correct • 0 wrong</span>
+          <button id="q-next" class="btn btn-gold" disabled>${idx < QUESTIONS.length - 1 ? 'Lock &amp; Next →' : 'Submit Final Quiz →'}</button>
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll('.q-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.GQSound.click();
+        document.querySelectorAll('.q-opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selected = Number(btn.dataset.idx);
+        document.getElementById('q-next').disabled = false;
+      });
+    });
+
+    function commitAndMove() {
+      clearInterval(timerId);
+      answers.push({
+        question_id: q.id,
+        selected_option_index: selected,
+        time_spent_seconds: Math.max(1, Math.round((Date.now() - qStart) / 1000))
+      });
+      if (idx < QUESTIONS.length - 1) { idx++; showQuestion(); }
+      else { submitAll(); }
+    }
+
+    document.getElementById('q-next').onclick = commitAndMove;
+    timerId = setInterval(() => {
+      timeLeft--;
+      const tEl = document.getElementById('q-timer');
+      if (tEl) {
+        tEl.textContent = `⏱️ ${timeLeft}s`;
+        if (timeLeft <= 10) tEl.className = 'pill pill-rose';
+      }
+      if (timeLeft <= 0) commitAndMove();
+    }, 1000);
+  }
+
+  function startQuiz() {
+    idx = 0; answers = []; quizStart = Date.now();
+    window.GQSound.spinStart();
+    showQuestion();
+  }
+
+  document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+</script>
+{% endblock %}

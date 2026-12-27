@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <span class="pill mb-1">🛡️ Protected Admin Dashboard</span>
+  <h1 style="margin:4px 0 0;font-size:2rem">Control Center</h1>
+  <p class="text-dim" style="font-size:0.84rem;margin:4px 0 0">Authorized strictly for <strong>{{ admin_email }}</strong> • Leaderboard alerts sent here only.</p>
+</div>
+
+<div class="grid-4 mb-3">
+  <div class="glass p-2"><div class="label">Students</div><div class="font-display" style="font-size:2rem">{{ overview.students | length }}</div></div>
+  <div class="glass p-2"><div class="label">Quiz Attempts</div><div class="font-display text-cyan" style="font-size:2rem">{{ overview.attempts | length }}</div></div>
+  <div class="glass p-2"><div class="label">Rank Alert Logs</div><div class="font-display text-gold" style="font-size:2rem">{{ overview.email_logs | length }}</div></div>
+  <div class="glass p-2"><div class="label">ML Model CV Acc</div><div class="font-display text-mint" style="font-size:2rem">{{ (model_metrics.get('logistic_regression_cv_acc',0)*100) | round(1) }}%</div></div>
+</div>
+
+<!-- Registered Students -->
+<div class="glass-strong p-3 mb-3 table-wrap">
+  <h2 style="margin-top:0">Registered Students</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Class / School</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for s in overview.students %}
+      <tr>
+        <td><strong>{{ s.full_name }}</strong></td>
+        <td class="text-muted">{{ s.email }}</td>
+        <td class="text-dim">{{ s.student_class }} {{ ('• ' + s.school_name) if s.school_name else '' }}</td>
+        <td><span class="pill {{ 'pill-mint' if s.is_active else 'pill-rose' }}">{{ 'Active' if s.is_active else 'Disabled' }}</span></td>
+        <td>
+          <form method="POST" action="{{ url_for('admin_toggle_student', student_id=s.id) }}">
+            <input type="hidden" name="active" value="{{ '0' if s.is_active else '1' }}" />
+            <button type="submit" class="btn btn-ghost btn-sm">{{ 'Disable' if s.is_active else 'Enable' }}</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-dim">No students registered yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Add Custom Quiz Question -->
+<div class="glass-strong p-3 mb-3">
+  <h2 style="margin-top:0">Add Quiz Question</h2>
+  <form method="POST" action="{{ url_for('admin_add_question') }}">
+    <div class="grid-2 mb-2">
+      <div>
+        <label class="label">Topic</label>
+        <select name="topic_id" class="input">
+          {% for t in all_topics %}<option value="{{ t.id }}">#{{ t.wheelOrder }} {{ t.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="label">Difficulty</label>
+        <select name="difficulty" class="input"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+      </div>
+    </div>
+    <div class="mb-2"><label class="label">Question Prompt</label><input class="input" name="prompt" required /></div>
+    <div class="grid-2 mb-2">
+      <input class="input" name="opt0" placeholder="Option 1" required />
+      <input class="input" name="opt1" placeholder="Option 2" required />
+      <input class="input" name="opt2" placeholder="Option 3" required />
+      <input class="input" name="opt3" placeholder="Option 4" required />
+    </div>
+    <div class="grid-2 mb-2">
+      <div>
+        <label class="label">Correct Option</label>
+        <select name="correct_option_index" class="input">
+          <option value="0">Option 1</option><option value="1">Option 2</option><option value="2">Option 3</option><option value="3">Option 4</option>
+        </select>
+      </div>
+      <div>
+        <label class="label">Explanation</label>
+        <input class="input" name="explanation" required />
+      </div>
+    </div>
+    <button type="submit" class="btn btn-mint btn-sm">➕ Add Question</button>
+  </form>
+</div>
+
+<!-- Email Alert Logs -->
+<div class="glass-strong p-3 table-wrap">
+  <h2 style="margin-top:0">Leaderboard Email Notification Logs</h2>
+  <table>
+    <thead><tr><th>Event</th><th>Student</th><th>Board</th><th>Rank Change</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for l in overview.email_logs %}
+      <tr>
+        <td><strong>{{ l.event_type }}</strong></td>
+        <td>{{ l.student_name }}</td>
+        <td>{{ l.topic_name }}</td>
+        <td class="text-gold">{{ ('#' + l.previous_rank|string) if l.previous_rank else 'New' }} → #{{ l.new_rank }}</td>
+        <td><span class="pill {{ 'pill-mint' if l.status == 'sent' else 'pill-cyan' }}">{{ l.status }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-dim">No leaderboard alert events yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

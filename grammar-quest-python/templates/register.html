@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% set guide_mood = 'excited' %}
+{% set guide_message = "Yay! Fill in your name, email & password to join Grammar Quest! Then I'll take you straight to the Spinning Wheel! 🎡" %}
+{% block title %}Student Registration – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div style="max-width:500px;margin:18px auto">
+  <div class="glass-strong p-4">
+    <div class="text-center mb-3">
+      <div style="font-size:2.8rem;margin-bottom:4px">✨</div>
+      <h1 style="margin:0;font-size:1.9rem">Create Student Account</h1>
+      <p class="text-muted" style="font-size:0.9rem;margin:6px 0 0">Tamil Nadu 10th Standard State Board English</p>
+    </div>
+
+    <form method="POST">
+      <div class="mb-2">
+        <label class="label">Student Name *</label>
+        <input class="input" type="text" name="full_name" value="{{ form.get('full_name','') }}" placeholder="e.g., Priya Dharshini" required />
+      </div>
+      <div class="mb-2">
+        <label class="label">Email Address *</label>
+        <input class="input" type="email" name="email" value="{{ form.get('email','') }}" placeholder="student@example.com" required autocomplete="email" />
+      </div>
+      <div class="grid-2 mb-2">
+        <div>
+          <label class="label">Password *</label>
+          <input class="input" type="password" name="password" minlength="6" placeholder="Min. 6 characters" required autocomplete="new-password" />
+        </div>
+        <div>
+          <label class="label">Confirm Password *</label>
+          <input class="input" type="password" name="confirm_password" minlength="6" placeholder="Repeat password" required autocomplete="new-password" />
+        </div>
+      </div>
+      <div class="grid-2 mb-2">
+        <div>
+          <label class="label">Class</label>
+          <input class="input" type="text" name="student_class" value="{{ form.get('student_class','10th Standard') }}" />
+        </div>
+        <div>
+          <label class="label">School Name (Optional)</label>
+          <input class="input" type="text" name="school_name" value="{{ form.get('school_name','') }}" placeholder="Your school" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">🎉 Register &amp; Start Playing</button>
+    </form>
+
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,0.12);margin:20px 0" />
+    <p class="text-center text-muted" style="font-size:0.9rem;margin:0">
+      Already registered? <a href="{{ url_for('login') }}" class="text-cyan" style="font-weight:800">Log in here →</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

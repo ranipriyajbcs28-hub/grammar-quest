@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}My Profile – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div style="max-width:600px;margin:0 auto" class="glass-strong p-4">
+  <div style="display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:20px">
+    <div class="avatar-circle" style="width:68px;height:68px;font-size:1.6rem;background:{{ student.avatar_color or '#8b5cf6' }}">
+      {{ student.full_name | initials }}
+    </div>
+    <div>
+      <h1 style="margin:0;font-size:1.7rem">{{ student.full_name }}</h1>
+      <div class="text-muted" style="font-size:0.9rem">{{ student.email }}</div>
+      {% if student.is_admin %}<span class="pill mt-1">Verified Admin</span>{% endif %}
+    </div>
+  </div>
+
+  <form method="POST">
+    <div class="mb-2">
+      <label class="label">Avatar Color</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        {% for c in ['#8b5cf6','#ec4899','#ef4444','#f97316','#10b981','#06b6d4','#3b82f6','#d946ef'] %}
+        <label style="cursor:pointer">
+          <input type="radio" name="avatar_color" value="{{ c }}" {% if student.avatar_color == c %}checked{% endif %} style="display:none" />
+          <span style="display:inline-block;width:32px;height:32px;border-radius:10px;background:{{ c }};border:2px solid {{ '#fff' if student.avatar_color == c else 'transparent' }}"></span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="mb-2">
+      <label class="label">Student Name</label>
+      <input class="input" type="text" name="full_name" value="{{ student.full_name }}" required />
+    </div>
+    <div class="grid-2 mb-2">
+      <div>
+        <label class="label">Class</label>
+        <input class="input" type="text" name="student_class" value="{{ student.student_class }}" />
+      </div>
+      <div>
+        <label class="label">School Name</label>
+        <input class="input" type="text" name="school_name" value="{{ student.school_name or '' }}" placeholder="Optional" />
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">💾 Save Profile</button>
+  </form>
+</div>
+{% endblock %}

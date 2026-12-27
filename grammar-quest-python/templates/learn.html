@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Learn: {{ topic.name }} – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+  <a href="{{ url_for('dashboard') }}" class="text-muted" style="font-weight:800;font-size:0.9rem">← Back to Dashboard</a>
+  <div style="display:flex;gap:8px;font-size:0.75rem;font-weight:800">
+    <span class="pill" style="background:#7c3aed;color:#fff;border-color:#c4b5fd">1. Learn</span>
+    <a href="{{ url_for('topic_practice', slug=topic.slug) }}" class="pill {{ 'pill-mint' if learn_completed else '' }}">2. Practice</a>
+    <span class="pill" style="opacity:0.5">3. Final Quiz</span>
+  </div>
+</div>
+
+<div class="glass-strong p-3 mb-3" style="background:linear-gradient(135deg, {{ topic.color }}BB, #1e1b4bEE)">
+  <div class="pill mb-1">Dashboard 1 – Learn • Topic #{{ topic.wheelOrder }}</div>
+  <h1 style="margin:4px 0 0;font-size:clamp(1.6rem,3.4vw,2.3rem)">{{ topic.name }}</h1>
+</div>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="step-tabs">
+  <button class="btn btn-primary btn-sm" data-step="0">📖 Intro &amp; Definition</button>
+  <button class="btn btn-ghost btn-sm" data-step="1">💡 Grammar Rules</button>
+  <button class="btn btn-ghost btn-sm" data-step="2">⭐ Examples</button>
+  <button class="btn btn-ghost btn-sm" data-step="3">⚠️ Common Mistakes</button>
+  <button class="btn btn-ghost btn-sm" data-step="4">🎯 Points to Remember</button>
+</div>
+
+<div class="glass-strong p-4" style="min-height:280px">
+  <section class="learn-step" data-idx="0">
+    <h2 class="text-gold" style="margin-top:0">Topic Introduction</h2>
+    <p style="line-height:1.7;font-size:1.02rem">{{ learning.introduction }}</p>
+    <div class="glass p-3 mt-2" style="border-color:rgba(139,92,246,0.45)">
+      <div class="label text-cyan">Simple Definition</div>
+      <div style="font-size:1.1rem;font-weight:800">{{ learning.definition }}</div>
+    </div>
+    <p class="text-dim mt-2" style="font-size:0.8rem">
+      <strong>{{ 'Textbook Reference Note: ' if learning.is_textbook_based else 'Syllabus Attribution: ' }}</strong>{{ learning.source_attribution }}
+    </p>
+  </section>
+
+  <section class="learn-step" data-idx="1" style="display:none">
+    <h2 class="text-gold" style="margin-top:0">Important Grammar Rules</h2>
+    <div style="display:grid;gap:12px">
+      {% for r in learning.rules %}
+      <div class="glass p-2">
+        <div style="font-weight:800;font-size:1rem;color:#fef08a">{{ loop.index }}. {{ r.title }}</div>
+        <div class="text-muted" style="font-size:0.94rem;margin-top:4px;line-height:1.55">{{ r.explanation }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="learn-step" data-idx="2" style="display:none">
+    <h2 class="text-gold" style="margin-top:0">Solved Examples</h2>
+    <div class="grid-2">
+      {% for ex in learning.examples %}
+      <div class="glass p-2">
+        <div style="font-weight:800;font-size:0.94rem;margin-bottom:8px">{{ ex.prompt }}</div>
+        <div style="background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.35);padding:8px 12px;border-radius:12px;font-weight:800;color:#a7f3d0;font-size:0.88rem">
+          {{ ex.answer }}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="learn-step" data-idx="3" style="display:none">
+    <h2 class="text-rose" style="margin-top:0">Common Mistakes to Avoid</h2>
+    <div style="display:grid;gap:12px">
+      {% for m in learning.common_mistakes %}
+      <div class="glass p-2">
+        <div style="color:#fecdd3;margin-bottom:6px"><strong>✗ Wrong:</strong> {{ m.wrong }}</div>
+        <div style="color:#a7f3d0"><strong>✓ Right:</strong> {{ m.right }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="learn-step" data-idx="4" style="display:none">
+    <h2 class="text-gold" style="margin-top:0">Important Points to Remember</h2>
+    <div style="display:grid;gap:10px;margin-bottom:22px">
+      {% for pt in learning.remember_points %}
+      <div class="glass p-2" style="border-left:4px solid #fde047">⭐ {{ pt }}</div>
+      {% endfor %}
+    </div>
+    <div class="glass p-3" style="border-color:rgba(16,185,129,0.45);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <div class="font-display" style="font-size:1.2rem;font-weight:700">Ready for Dashboard 2 – Practice?</div>
+        <div class="text-mint" style="font-size:0.85rem">Click below to unlock your 10 Practice questions!</div>
+      </div>
+      <button id="complete-learn-btn" type="button" class="btn btn-mint">
+        {{ 'Go to Practice Session →' if learn_completed else '✅ Mark as Completed & Practice →' }}
+      </button>
+    </div>
+  </section>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px">
+  <button id="prev-step" type="button" class="btn btn-ghost">← Previous</button>
+  <span id="step-indicator" class="text-dim" style="font-weight:800;font-size:0.85rem">Section 1 of 5</span>
+  <button id="next-step" type="button" class="btn btn-primary">Next →</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const steps = [...document.querySelectorAll('.learn-step')];
+  const tabs = [...document.querySelectorAll('#step-tabs button')];
+  const prev = document.getElementById('prev-step');
+  const next = document.getElementById('next-step');
+  const ind = document.getElementById('step-indicator');
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, idx) => s.style.display = idx === cur ? 'block' : 'none');
+    tabs.forEach((b, idx) => b.className = idx === cur ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm');
+    prev.disabled = cur === 0;
+    next.style.visibility = cur === steps.length - 1 ? 'hidden' : 'visible';
+    ind.textContent = `Section ${cur + 1} of ${steps.length}`;
+  }
+
+  tabs.forEach((b) => b.addEventListener('click', () => { window.GQSound.click(); show(Number(b.dataset.step)); }));
+  prev.addEventListener('click', () => { window.GQSound.click(); show(cur - 1); });
+  next.addEventListener('click', () => { window.GQSound.click(); show(cur + 1); });
+
+  document.getElementById('complete-learn-btn').addEventListener('click', async () => {
+    window.GQSound.win();
+    const res = await fetch('/api/topic/{{ topic.slug }}/learn/complete', { method: 'POST' });
+    const data = await res.json();
+    if (data.next_url) window.location.href = data.next_url;
+  });
+
+  show(0);
+</script>
+{% endblock %}

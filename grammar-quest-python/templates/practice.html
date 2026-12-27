@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Practice: {{ topic.name }} – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+  <a href="{{ url_for('topic_learn', slug=topic.slug) }}" class="text-muted" style="font-weight:800;font-size:0.9rem">← Back to Learn</a>
+  <div style="display:flex;gap:8px;font-size:0.75rem;font-weight:800">
+    <span class="pill pill-mint">1. Learn ✓</span>
+    <span class="pill pill-cyan" style="background:#0891b2;color:#fff">2. Practice</span>
+    <span class="pill" style="opacity:0.5">3. Final Quiz</span>
+  </div>
+</div>
+
+<div class="glass-strong p-3 mb-3" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+  <div>
+    <div class="pill pill-cyan mb-1">Dashboard 2 – Practice Session</div>
+    <h1 style="margin:4px 0 0;font-size:1.7rem">{{ topic.name }} (10 Questions)</h1>
+  </div>
+  <div style="display:flex;gap:10px;font-weight:800;font-size:0.86rem">
+    <span class="pill pill-mint">✓ <span id="p-correct">0</span> Correct</span>
+    <span class="pill pill-rose">✗ <span id="p-wrong">0</span> Wrong</span>
+  </div>
+</div>
+
+<div id="practice-card" class="glass-strong p-4"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const QUESTIONS = {{ questions | tojson }};
+  const SLUG = {{ topic.slug | tojson }};
+  const TYPE_LABELS = { mcq: 'Multiple Choice', fill_blank: 'Fill in the Blank', match: 'Match the Following', correction: 'Sentence Correction' };
+  const card = document.getElementById('practice-card');
+  const cEl = document.getElementById('p-correct');
+  const wEl = document.getElementById('p-wrong');
+
+  let idx = 0, correctCount = 0, wrongCount = 0;
+
+  function formatPrompt(text) {
+    return String(text).replace(/\*([^*]+)\*/g, '<span class="hl-word">$1</span>');
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function render() {
+    if (idx >= QUESTIONS.length) {
+      window.GQSound.fanfare();
+      window.EmojiGuide.say('cheer', `Woohoo! You scored ${correctCount}/${QUESTIONS.length} in Practice! Now click Start Final Round Quiz to compete for Rank #1! 🏆`);
+      card.innerHTML = `
+        <div class="text-center">
+          <div style="font-size:3.5rem">🎉</div>
+          <h2 style="font-size:2rem;margin:6px 0">Practice Complete!</h2>
+          <p class="text-muted">You answered <strong class="text-mint">${correctCount} / ${QUESTIONS.length}</strong> correctly. Final Round Quiz is unlocked!</p>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px">
+            <button id="retry-prac" class="btn btn-ghost">↻ Retry Practice</button>
+            <button id="go-quiz" class="btn btn-gold">🏆 Unlock &amp; Start Final Quiz →</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('retry-prac').onclick = () => { idx = 0; correctCount = 0; wrongCount = 0; cEl.textContent = 0; wEl.textContent = 0; render(); };
+      document.getElementById('go-quiz').onclick = async () => {
+        const res = await fetch(`/api/topic/${SLUG}/practice/complete`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ correct_count: correctCount })
+        });
+        const data = await res.json();
+        window.location.href = data.next_url;
+      };
+      return;
+    }
+
+    const q = QUESTIONS[idx];
+    const pct = Math.round(((idx) / QUESTIONS.length) * 100);
+    let bodyHtml = '';
+    if (q.question_type === 'match') {
+      const rightOpts = shuffle(q.match_pairs.map(p => p.right));
+      bodyHtml = q.match_pairs.map((p, i) => `
+        <div class="glass p-2 mb-1" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center">
+          <strong class="text-gold">${p.left}</strong>
+          <select class="input match-sel" data-left="${p.left}">
+            <option value="">-- Select match --</option>
+            ${rightOpts.map(o => `<option value="${o}">${o}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+    } else {
+      bodyHtml = `<div class="grid-2">${q.options.map(o => `<button type="button" class="opt-btn p-opt" data-opt="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;
+    }
+
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.82rem;font-weight:800">
+        <span>Question ${idx + 1} of ${QUESTIONS.length}</span>
+        <span class="pill pill-cyan">${TYPE_LABELS[q.question_type] || q.question_type}</span>
+      </div>
+      <div class="progress-track mb-3"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <h2 style="font-size:1.25rem;line-height:1.45;margin:0 0 18px">${formatPrompt(q.prompt)}</h2>
+      ${bodyHtml}
+      <div id="p-feedback" style="display:none;margin-top:16px"></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
+        <button id="check-btn" class="btn btn-primary" ${q.question_type === 'match' ? '' : 'disabled'}>Check Answer</button>
+        <button id="next-btn" class="btn btn-gold" style="display:none">${idx < QUESTIONS.length - 1 ? 'Next Question →' : 'Finish Practice →'}</button>
+      </div>
+    `;
+
+    let selected = null;
+    if (q.question_type !== 'match') {
+      document.querySelectorAll('.p-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.GQSound.click();
+          document.querySelectorAll('.p-opt').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selected = btn.dataset.opt;
+          document.getElementById('check-btn').disabled = false;
+        });
+      });
+    }
+
+    document.getElementById('check-btn').onclick = () => {
+      let ok = false;
+      if (q.question_type === 'match') {
+        const sels = [...document.querySelectorAll('.match-sel')];
+        if (sels.some(s => !s.value)) { alert('Please select a match for every item!'); return; }
+        ok = q.match_pairs.every(p => sels.find(s => s.dataset.left === p.left)?.value === p.right);
+        sels.forEach(s => s.disabled = true);
+      } else {
+        ok = selected.trim().toLowerCase() === q.correct_answer.trim().toLowerCase();
+        document.querySelectorAll('.p-opt').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.opt.trim().toLowerCase() === q.correct_answer.trim().toLowerCase()) b.classList.add('correct');
+          else if (b.dataset.opt === selected) b.classList.add('wrong');
+        });
+      }
+
+      if (ok) {
+        correctCount++; cEl.textContent = correctCount; window.GQSound.correct();
+        window.EmojiGuide.say('cheer', 'Spot on! 🌟 Great grammar skills!');
+      } else {
+        wrongCount++; wEl.textContent = wrongCount; window.GQSound.wrong();
+        window.EmojiGuide.say('oops', `No worries! Check the explanation — every mistake helps you learn! 💡`);
+      }
+
+      const fb = document.getElementById('p-feedback');
+      fb.style.display = 'block';
+      fb.className = `flash ${ok ? 'flash-success' : 'flash-error'}`;
+      fb.innerHTML = `<div>${ok ? '✅ Correct!' : '❌ Correct Answer: ' + q.correct_answer}</div><div style="font-weight:600;margin-top:4px">${q.explanation}</div>`;
+      document.getElementById('check-btn').style.display = 'none';
+      document.getElementById('next-btn').style.display = 'inline-flex';
+    };
+
+    document.getElementById('next-btn').onclick = () => { idx++; render(); };
+  }
+
+  render();
+</script>
+{% endblock %}

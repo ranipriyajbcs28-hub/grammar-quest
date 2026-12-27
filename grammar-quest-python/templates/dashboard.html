@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – GRAMMAR QUEST{% endblock %}
+{% block content %}
+<section class="glass-strong p-3 mb-3" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+  <div>
+    <span class="pill mb-1">✨ {{ student.student_class or '10th Standard' }} • Student Dashboard</span>
+    <h1 style="margin:6px 0;font-size:clamp(1.7rem,3.6vw,2.5rem)">
+      Welcome back, <span class="grad-text">{{ student.full_name }}!</span>
+    </h1>
+    <p class="text-muted" style="margin:0;font-size:0.94rem">
+      Spin the wheel below to pick your grammar quest, or ask <strong>Grammy Owl 🦉</strong> in the corner for instant help!
+    </p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="#wheel-section" class="btn btn-gold">🎡 Start Playing</a>
+    <a href="{{ url_for('overall_leaderboard') }}" class="btn btn-ghost">🏆 Rankings</a>
+  </div>
+</section>
+
+<!-- 4 Stat Cards -->
+<section class="grid-4 mb-3">
+  <div class="glass p-2">
+    <div class="label">Total Points</div>
+    <div class="font-display text-gold" style="font-size:2rem;font-weight:700">{{ total_points }}</div>
+    <div class="text-dim" style="font-size:0.78rem">Best scores across 11 topics</div>
+  </div>
+  <div class="glass p-2">
+    <div class="label">Topics Completed</div>
+    <div class="font-display text-mint" style="font-size:2rem;font-weight:700">{{ topics_completed }} / 11</div>
+    <div class="text-dim" style="font-size:0.78rem">{{ progress_pct }}% mastery</div>
+  </div>
+  <div class="glass p-2">
+    <div class="label">Overall Accuracy</div>
+    <div class="font-display text-cyan" style="font-size:2rem;font-weight:700">{{ avg_accuracy }}%</div>
+    <div class="text-dim" style="font-size:0.78rem">Avg final quiz performance</div>
+  </div>
+  <div class="glass p-2">
+    <div class="label">Leaderboard Rank</div>
+    <div class="font-display" style="font-size:2rem;font-weight:700;color:#f0abfc">{{ current_rank }}</div>
+    <a href="{{ url_for('overall_leaderboard') }}" class="text-cyan" style="font-size:0.78rem;font-weight:700">View Overall →</a>
+  </div>
+</section>
+
+<!-- Spinning Wheel + Sidebar -->
+<section id="wheel-section" class="dash-split mb-3">
+  <div class="glass-strong p-3 text-center">
+    <span class="pill mb-1">🎡 11-Topic Lucky Grammar Wheel</span>
+    <h2 style="margin:6px 0 18px">Spin to Unlock Your Next Challenge!</h2>
+
+    <div class="wheel-stage">
+      <div id="gq-pointer" class="wheel-pointer">🔻</div>
+      <div class="wheel-rim">
+        <div class="wheel-inner">
+          <svg id="gq-wheel-svg" viewBox="0 0 500 500" style="width:100%;height:100%"></svg>
+          <button id="gq-spin-btn" type="button" class="wheel-spin-btn">SPIN</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <button id="gq-spin-btn-2" type="button" class="btn btn-gold" style="font-size:1.05rem;padding:13px 30px">✨ SPIN THE WHEEL</button>
+    </div>
+
+    <div id="gq-wheel-result" class="glass p-3 mt-2" style="display:none;max-width:440px;margin-left:auto;margin-right:auto;border-width:2px"></div>
+  </div>
+
+  <div style="display:grid;gap:16px">
+    <!-- Smart ML Guide Recommendation -->
+    <div class="glass-strong p-3" style="border-color:rgba(6,182,212,0.45)">
+      <div class="pill pill-cyan mb-1">🦉 Grammy Owl Recommends</div>
+      <h3 style="margin:6px 0">{{ rec.topic.name }}</h3>
+      <p class="text-muted" style="font-size:0.86rem;margin:0 0 12px">{{ rec.reason }}</p>
+      <a href="{{ url_for('topic_learn', slug=rec.topic.slug) }}" class="btn btn-primary btn-sm">Open Recommended Topic →</a>
+    </div>
+
+    <!-- My Progress Bar -->
+    <div class="glass-strong p-3">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0">My Progress</h3>
+        <strong class="text-gold">{{ progress_pct }}%</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width: {{ progress_pct }}%"></div></div>
+      <p class="text-dim" style="font-size:0.8rem;margin:10px 0 0">Earn up to <strong>1,650 total points</strong> across all 11 topics!</p>
+    </div>
+
+    <!-- Recent Spins -->
+    <div class="glass-strong p-3">
+      <h3 style="margin:0 0 10px">🕓 Recent Spins</h3>
+      {% if spins %}
+      <div id="recent-spins-list" style="display:grid;gap:8px">
+        {% for s in spins %}
+        {% set st = topics_by_id.get(s.topic_id | int) %}
+        {% if st %}
+        <a href="{{ url_for('topic_learn', slug=st.slug) }}" class="glass" style="padding:9px 12px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid {{ st.color }}">
+          <span style="font-weight:800;font-size:0.86rem">{{ st.name }}</span>
+          <span class="text-cyan" style="font-size:0.8rem">→</span>
+        </a>
+        {% endif %}
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-dim" style="font-size:0.85rem;margin:0">No spins yet — click <strong>SPIN</strong> to save your first topic!</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Topic-Wise Performance Grid -->
+<section>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+    <h2 style="margin:0">Topic-Wise Performance</h2>
+    <a href="{{ url_for('topics') }}" class="text-cyan" style="font-weight:800;font-size:0.9rem">View All Topics →</a>
+  </div>
+  <div class="grid-4">
+    {% for t in all_topics %}
+    {% set p = prog_map.get(t.id | int, {}) %}
+    {% set b = topic_bests.get(t.id | int) %}
+    <a href="{{ url_for('topic_learn', slug=t.slug) }}" class="glass p-2" style="border-top:4px solid {{ t.color }};display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="text-dim" style="font-size:0.72rem;font-weight:800">#{{ t.wheelOrder }}</span>
+          {% if b %}<span class="pill pill-mint">Rank #{{ b.rank }}</span>{% endif %}
+        </div>
+        <div class="font-display" style="font-weight:700;font-size:1rem;margin-bottom:8px">{{ t.name }}</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;font-size:0.68rem;font-weight:800">
+          <span style="padding:3px 7px;border-radius:8px;background:{{ 'rgba(16,185,129,0.22)' if p.get('learn_completed') else 'rgba(255,255,255,0.08)' }}">1. Learn {{ '✓' if p.get('learn_completed') else '' }}</span>
+          <span style="padding:3px 7px;border-radius:8px;background:{{ 'rgba(16,185,129,0.22)' if p.get('practice_completed') else 'rgba(255,255,255,0.08)' }}">2. Prac {{ '✓' if p.get('practice_completed') else '' }}</span>
+          <span style="padding:3px 7px;border-radius:8px;background:{{ 'rgba(250,204,21,0.22)' if b else 'rgba(255,255,255,0.08)' }}">3. Quiz</span>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;font-size:0.78rem;font-weight:800">
+        <span class="text-muted">{{ (b.best_score_points | string + ' / 150 pts') if b else 'Not attempted' }}</span>
+        <span class="text-cyan">{{ 'Replay →' if b else 'Start →' }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/wheel.js') }}"></script>
+<script>
+  window.initGrammarWheel({
+    topics: {{ all_topics | tojson }},
+    completedIds: {{ completed_ids | tojson }},
+    onSelect: async (winner, angle) => {
+      try {
+        await fetch('/api/spin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic_id: winner.id, angle })
+        });
+      } catch {}
+    }
+  });
+</script>
+{% endblock %}
