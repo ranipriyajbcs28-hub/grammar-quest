@@ -16,10 +16,23 @@ class Config:
     ADMIN_EMAIL = (os.getenv("ADMIN_EMAIL") or "rekhaganesh2008@gmail.com").strip().lower()
     RESEND_API_KEY = os.getenv("RESEND_API_KEY") or ""
     RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL") or "Grammar Quest <onboarding@resend.dev>"
+    SMTP_HOST = os.getenv("SMTP_HOST") or "smtp.gmail.com"
+    SMTP_PORT = int(os.getenv("SMTP_PORT") or "465")
+    SMTP_USER = (os.getenv("SMTP_USER") or "").strip()
+    SMTP_APP_PASSWORD = (os.getenv("SMTP_APP_PASSWORD") or "").replace(" ", "")
+    SMTP_FROM_EMAIL = os.getenv("SMTP_FROM_EMAIL") or SMTP_USER
     SQLITE_PATH = BASE_DIR / "data" / "grammar_quest.db"
     CONTENT_PATH = BASE_DIR / "data" / "content.json"
     MODEL_PATH = BASE_DIR / "models" / "grammar_model.pkl"
     METRICS_PATH = BASE_DIR / "models" / "metrics.json"
+
+    @classmethod
+    def email_provider(cls) -> str:
+        if cls.RESEND_API_KEY:
+            return "resend"
+        if cls.SMTP_USER and cls.SMTP_APP_PASSWORD:
+            return "smtp"
+        return "none"
 
     @classmethod
     def supabase_enabled(cls) -> bool:

@@ -81,9 +81,23 @@
 
 <!-- Email Alert Logs -->
 <div class="glass-strong p-3 table-wrap">
-  <h2 style="margin-top:0">Leaderboard Email Notification Logs</h2>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+    <div>
+      <h2 style="margin:0">Leaderboard Email Notification Logs</h2>
+      <p class="text-dim" style="font-size:0.8rem;margin:4px 0 0">
+        Recipient: <strong>{{ admin_email }}</strong> •
+        Provider:
+        {% if email_provider == 'resend' %}<span class="pill pill-mint">Resend Connected</span>
+        {% elif email_provider == 'smtp' %}<span class="pill pill-mint">Gmail / SMTP Connected</span>
+        {% else %}<span class="pill pill-rose">Not Configured (set RESEND_API_KEY or SMTP_USER + SMTP_APP_PASSWORD)</span>{% endif %}
+      </p>
+    </div>
+    <form method="POST" action="{{ url_for('admin_test_email') }}">
+      <button type="submit" class="btn btn-gold btn-sm">📧 Send Test Email</button>
+    </form>
+  </div>
   <table>
-    <thead><tr><th>Event</th><th>Student</th><th>Board</th><th>Rank Change</th><th>Status</th></tr></thead>
+    <thead><tr><th>Event</th><th>Student</th><th>Board</th><th>Rank Change</th><th>Status</th><th>Details / Error</th></tr></thead>
     <tbody>
       {% for l in overview.email_logs %}
       <tr>
@@ -91,10 +105,11 @@
         <td>{{ l.student_name }}</td>
         <td>{{ l.topic_name }}</td>
         <td class="text-gold">{{ ('#' + l.previous_rank|string) if l.previous_rank else 'New' }} → #{{ l.new_rank }}</td>
-        <td><span class="pill {{ 'pill-mint' if l.status == 'sent' else 'pill-cyan' }}">{{ l.status }}</span></td>
+        <td><span class="pill {{ 'pill-mint' if l.status == 'sent' else 'pill-rose' if l.status == 'failed' else 'pill-cyan' }}">{{ l.status }}</span></td>
+        <td class="text-dim" style="font-size:0.78rem">{{ l.error_message or 'Delivered' }}</td>
       </tr>
       {% else %}
-      <tr><td colspan="5" class="text-center text-dim">No leaderboard alert events yet.</td></tr>
+      <tr><td colspan="6" class="text-center text-dim">No leaderboard alert events yet.</td></tr>
       {% endfor %}
     </tbody>
   </table>

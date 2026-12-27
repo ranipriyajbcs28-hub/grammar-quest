@@ -1,15 +1,19 @@
 """
-Leaderboard Email Notification Dispatcher using Resend (stdlib HTTP).
+Leaderboard Email Notification Dispatcher (Resend HTTP API or Gmail/SMTP fallback).
 Sends an email to ADMIN_EMAIL (rekhaganesh2008@gmail.com) EVERY TIME the
 leaderboard is updated, including the updated Topic and Overall standings tables.
-Never breaks quiz submissions if RESEND_API_KEY is missing or delivery fails.
+Never breaks quiz submissions if email credentials are missing or delivery fails.
 """
 
 from __future__ import annotations
 
 import html
 import json
+import smtplib
+import ssl
+import urllib.error
 import urllib.request
+from email.message import EmailMessage
 
 from config import Config
 import db
@@ -95,6 +99,93 @@ def _render_standings_table(rows: list[dict], score_key: str, time_key: str, max
     )
 
 
+def _send_via_resend(subject: str, body_html: str) -> tuple[str, str | None]:
+    req = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(
+            {
+                "from": Config.RESEND_FROM_EMAIL,
+                "to": [Config.ADMIN_EMAIL],
+                "subject": subject,
+                "html": body_html,
+            }
+        ).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {Config.RESEND_API_KEY}",
+            "Content-Type": "application/json",
+            "User-Agent": "GrammarQuest/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            if resp.status < 300:
+                return "sent", None
+            return "failed", f"Resend HTTP {resp.status}"
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="ignore").strip()
+        return "failed", f"Resend HTTP {exc.code}: {detail or exc.reason}"
+    except Exception as exc:
+        return "failed", f"Resend error: {exc}"
+
+
+def _send_via_smtp(subject: str, body_html: str) -> tuple[str, str | None]:
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = Config.SMTP_FROM_EMAIL or Config.SMTP_USER
+    msg["To"] = Config.ADMIN_EMAIL
+    msg.set_content("Your email client does not support HTML. Please view this Grammar Quest leaderboard update in HTML mode.")
+    msg.add_alternative(body_html, subtype="html")
+
+    ctx = ssl.create_default_context()
+    try:
+        if Config.SMTP_PORT == 465:
+            with smtplib.SMTP_SSL(Config.SMTP_HOST, Config.SMTP_PORT, timeout=15, context=ctx) as server:
+                server.login(Config.SMTP_USER, Config.SMTP_APP_PASSWORD)
+                server.send_message(msg)
+        else:
+            with smtplib.SMTP(Config.SMTP_HOST, Config.SMTP_PORT, timeout=15) as server:
+                server.starttls(context=ctx)
+                server.login(Config.SMTP_USER, Config.SMTP_APP_PASSWORD)
+                server.send_message(msg)
+        return "sent", None
+    except Exception as exc:
+        return "failed", f"SMTP error: {exc}"
+
+
+def _deliver_email(subject: str, body_html: str) -> tuple[str, str | None]:
+    provider = Config.email_provider()
+    if provider == "resend":
+        return _send_via_resend(subject, body_html)
+    if provider == "smtp":
+        return _send_via_smtp(subject, body_html)
+    return (
+        "skipped",
+        "No email provider configured. Set RESEND_API_KEY (Resend) or SMTP_USER + SMTP_APP_PASSWORD (Gmail SMTP) in environment variables.",
+    )
+
+
+def send_test_email() -> dict:
+    """Sends a diagnostic test email to ADMIN_EMAIL to verify live email configuration."""
+    subject = "[Grammar Quest] Test Leaderboard Email Notification"
+    body_html = (
+        "<div style='font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:0 auto;"
+        "background:#0f172a;color:#f8fafc;border-radius:14px;padding:22px;border:1px solid #334155'>"
+        "<h2 style='color:#fde047;margin:0 0 8px'>✅ Grammar Quest Email Test Passed!</h2>"
+        f"<p style='color:#e2e8f0;font-size:14px'>Your <b>{html.escape(Config.email_provider().upper())}</b> email integration "
+        f"is working and delivering leaderboard notifications to <b>{html.escape(Config.ADMIN_EMAIL)}</b>.</p>"
+        "</div>"
+    )
+    status, error_msg = _deliver_email(subject, body_html)
+    print(f"[EMAIL][test] provider={Config.email_provider()} to={Config.ADMIN_EMAIL} status={status} err={error_msg}", flush=True)
+    return {
+        "status": status,
+        "provider": Config.email_provider(),
+        "recipient": Config.ADMIN_EMAIL,
+        "error": error_msg,
+    }
+
+
 def dispatch_leaderboard_emails(result: dict, access_token: str | None = None) -> list[dict]:
     events = detect_leaderboard_events(result)
     if not events:
@@ -105,66 +196,47 @@ def dispatch_leaderboard_emails(result: dict, access_token: str | None = None) -
     try:
         topic_rows = db.get_topic_leaderboard(int(result["topic_id"]), access_token)
         overall_rows = db.get_overall_leaderboard(access_token)
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[EMAIL] Failed to load standings snapshot: {exc}", flush=True)
 
     topic_table_html = _render_standings_table(topic_rows, "best_score_points", "best_time_seconds")
     overall_table_html = _render_standings_table(overall_rows, "total_points", "total_best_time_seconds")
 
     outcomes = []
     for ev in events:
-        status = "skipped"
-        error_msg = None
-        if not Config.RESEND_API_KEY:
-            error_msg = "RESEND_API_KEY not set in environment"
-        else:
-            prev_text = f"#{ev['previous_rank']}" if ev["previous_rank"] else "New Entry"
-            overall_rank_text = f"#{result['new_overall_rank']}" if result.get("new_overall_rank") else "—"
-            body_html = (
-                "<div style='font-family:Segoe UI,Arial,sans-serif;max-width:640px;margin:0 auto;"
-                "background:#0f172a;color:#f8fafc;border-radius:14px;overflow:hidden;border:1px solid #334155'>"
-                "<div style='background:linear-gradient(135deg,#7c3aed,#ec4899);padding:20px 24px'>"
-                "<div style='font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:0.9'>"
-                "GRAMMAR QUEST – Updated Leaderboard</div>"
-                f"<h2 style='margin:6px 0 0;color:#ffffff'>🏆 {html.escape(ev['headline'])}</h2></div>"
-                "<div style='padding:20px 24px'>"
-                f"<p style='color:#e2e8f0;font-size:14px;line-height:1.6'>"
-                f"<b>Student:</b> {html.escape(result['student_name'])} ({html.escape(result['student_email'])})<br>"
-                f"<b>Topic:</b> {html.escape(result['topic_name'])}<br>"
-                f"<b>Topic Rank:</b> {html.escape(prev_text)} → <b>#{ev['new_rank']}</b><br>"
-                f"<b>Overall Rank:</b> {html.escape(overall_rank_text)} ({ev['overall_points']} total pts)<br>"
-                f"<b>Quiz Score:</b> {result['score_points']} pts • <b>Accuracy:</b> {result.get('accuracy_percent', 0)}% • "
-                f"<b>Time:</b> {result.get('time_taken_seconds', 0)}s</p>"
-                f"<h3 style='color:#fde047;margin:18px 0 6px'>Updated {html.escape(ev['topic_name'])}</h3>"
-                f"{topic_table_html}"
-                "<h3 style='color:#67e8f9;margin:18px 0 6px'>Updated Overall Leaderboard</h3>"
-                f"{overall_table_html}"
-                "<p style='color:#64748b;font-size:12px;margin-top:16px'>"
-                "Sent automatically on every Grammar Quest leaderboard update.</p>"
-                "</div></div>"
-            )
-            req = urllib.request.Request(
-                "https://api.resend.com/emails",
-                data=json.dumps(
-                    {
-                        "from": Config.RESEND_FROM_EMAIL,
-                        "to": [Config.ADMIN_EMAIL],
-                        "subject": f"[Grammar Quest] {ev['headline']} - {result['student_name']}",
-                        "html": body_html,
-                    }
-                ).encode("utf-8"),
-                headers={
-                    "Authorization": f"Bearer {Config.RESEND_API_KEY}",
-                    "Content-Type": "application/json",
-                },
-                method="POST",
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=10) as resp:
-                    status = "sent" if resp.status < 300 else "failed"
-            except Exception as exc:
-                status = "failed"
-                error_msg = str(exc)
+        prev_text = f"#{ev['previous_rank']}" if ev["previous_rank"] else "New Entry"
+        overall_rank_text = f"#{result['new_overall_rank']}" if result.get("new_overall_rank") else "—"
+        subject = f"[Grammar Quest] {ev['headline']} - {result['student_name']}"
+        body_html = (
+            "<div style='font-family:Segoe UI,Arial,sans-serif;max-width:640px;margin:0 auto;"
+            "background:#0f172a;color:#f8fafc;border-radius:14px;overflow:hidden;border:1px solid #334155'>"
+            "<div style='background:linear-gradient(135deg,#7c3aed,#ec4899);padding:20px 24px'>"
+            "<div style='font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:0.9'>"
+            "GRAMMAR QUEST – Updated Leaderboard</div>"
+            f"<h2 style='margin:6px 0 0;color:#ffffff'>🏆 {html.escape(ev['headline'])}</h2></div>"
+            "<div style='padding:20px 24px'>"
+            f"<p style='color:#e2e8f0;font-size:14px;line-height:1.6'>"
+            f"<b>Student:</b> {html.escape(result['student_name'])} ({html.escape(result['student_email'])})<br>"
+            f"<b>Topic:</b> {html.escape(result['topic_name'])}<br>"
+            f"<b>Topic Rank:</b> {html.escape(prev_text)} → <b>#{ev['new_rank']}</b><br>"
+            f"<b>Overall Rank:</b> {html.escape(overall_rank_text)} ({ev['overall_points']} total pts)<br>"
+            f"<b>Quiz Score:</b> {result['score_points']} pts • <b>Accuracy:</b> {result.get('accuracy_percent', 0)}% • "
+            f"<b>Time:</b> {result.get('time_taken_seconds', 0)}s</p>"
+            f"<h3 style='color:#fde047;margin:18px 0 6px'>Updated {html.escape(ev['topic_name'])}</h3>"
+            f"{topic_table_html}"
+            "<h3 style='color:#67e8f9;margin:18px 0 6px'>Updated Overall Leaderboard</h3>"
+            f"{overall_table_html}"
+            "<p style='color:#64748b;font-size:12px;margin-top:16px'>"
+            "Sent automatically on every Grammar Quest leaderboard update.</p>"
+            "</div></div>"
+        )
+
+        status, error_msg = _deliver_email(subject, body_html)
+        print(
+            f"[EMAIL][{ev['event_type']}] provider={Config.email_provider()} to={Config.ADMIN_EMAIL} "
+            f"student={result['student_email']} status={status} err={error_msg}",
+            flush=True,
+        )
 
         db.log_email_event(
             {
@@ -181,6 +253,6 @@ def dispatch_leaderboard_emails(result: dict, access_token: str | None = None) -
                 "error_message": error_msg,
             }
         )
-        outcomes.append({"event": ev["event_type"], "status": status})
+        outcomes.append({"event": ev["event_type"], "status": status, "error": error_msg})
 
     return outcomes

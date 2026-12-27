@@ -401,8 +401,8 @@ def api_quiz_submit(slug: str):
     notifications = []
     try:
         notifications = emailer.dispatch_leaderboard_emails(result, stu.get("access_token"))
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[EMAIL] Unexpected error dispatching leaderboard email: {exc}", flush=True)
     return jsonify({"ok": True, "result": result, "notifications": notifications})
 
 
@@ -499,9 +499,21 @@ def admin_dashboard():
         "admin.html",
         overview=overview,
         topics_by_id=TOPICS_BY_ID,
+        email_provider=Config.email_provider(),
         guide_mood="happy",
         guide_message="Welcome Admin! Manage students, inspect rankings, add questions, and review leaderboard alert logs here. 🛡️",
     )
+
+
+@app.route("/admin/email/test", methods=["POST"])
+@admin_required
+def admin_test_email():
+    res = emailer.send_test_email()
+    if res["status"] == "sent":
+        flash(f"Test email sent successfully to {res['recipient']} via {res['provider'].upper()}! ✅", "success")
+    else:
+        flash(f"Test email {res['status']} ({res['provider']}): {res['error']}", "error")
+    return redirect(url_for("admin_dashboard"))
 
 
 @app.route("/admin/student/<student_id>/toggle", methods=["POST"])
@@ -627,6 +639,7 @@ def api_health():
             "ok": True,
             "backend": "python-flask",
             "mode": "supabase" if Config.supabase_enabled() else "local-sqlite",
+            "email_provider": Config.email_provider(),
             "model_loaded": MODEL_BUNDLE is not None,
             "model_metrics": MODEL_METRICS,
             "topics_count": len(TOPICS),

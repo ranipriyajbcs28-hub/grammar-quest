@@ -79,6 +79,8 @@ ans = [{"question_id": q["id"], "selected_option_index": q["correct_option_index
 sub = client.post("/api/topic/synonym/quiz/submit", json={"answers": ans, "time_taken_seconds": 55}).get_json()
 assert sub["result"]["score_points"] == 150 and sub["result"]["is_new_best"] is True
 assert len(sub["notifications"]) == 1, "Expected leaderboard email notification on every update"
+assert sub["notifications"][0]["error"] is not None, "Unconfigured provider should explain why email was skipped"
+assert "email_provider" in h, "Health endpoint should report email provider status"
 
 # Worse retry must NOT lower best score
 bad_ans = [{"question_id": q["id"], "selected_option_index": (q["correct_option_index"] + 1) % 4} for q in qs]
