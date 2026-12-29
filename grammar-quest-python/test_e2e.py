@@ -18,7 +18,10 @@ print("Health OK:", h["mode"], "| CV acc:", h["model_metrics"]["logistic_regress
 # 2. Protected route redirects, back buttons, no mode-badge, clean admin login
 assert client.get("/dashboard").status_code == 302 and "/login" in client.get("/dashboard").headers["Location"]
 assert client.get("/admin").status_code == 302 and "/admin/login" in client.get("/admin").headers["Location"]
-assert client.get("/does-not-exist-404").status_code == 302
+assert client.get("/favicon.ico").status_code == 204
+assert client.get("/does-not-exist-404", headers={"Accept": "text/html"}).status_code == 302
+assert client.get("/apple-touch-icon.png").status_code == 404
+assert "That page was not found" not in client.get("/register").data.decode("utf-8")
 
 landing_html = client.get("/").data.decode("utf-8")
 assert 'id="guide-bubble" class="guide-bubble" style="display:none"' in landing_html
@@ -131,7 +134,7 @@ by_school = client.get("/admin?search_by=school&q=Apex").data.decode("utf-8")
 assert "Test Student" in by_school.split('id="students-table"')[1].split("</table>")[0]
 
 # Admin test email route removed
-assert client.post("/admin/email/test").status_code == 302  # handled by 404 redirect
+assert client.post("/admin/email/test").status_code == 404
 
 # Student detail, edit, CSV export, reset & delete
 conn = db._get_conn()

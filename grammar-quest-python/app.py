@@ -109,9 +109,20 @@ def admin_required(fn):
     return wrapper
 
 
+@app.route("/favicon.ico")
+def favicon():
+    return ("", 204)
+
+
 @app.errorhandler(404)
 def handle_not_found(_err):
-    flash("That page was not found — redirected you safely.", "info")
+    path = (request.path or "").lower()
+    if (
+        path.startswith(("/static/", "/api/", "/.well-known/"))
+        or path.endswith((".ico", ".png", ".jpg", ".jpeg", ".svg", ".css", ".js", ".map", ".txt", ".json"))
+        or "text/html" not in (request.headers.get("Accept") or "")
+    ):
+        return ("Not Found", 404)
     return redirect(url_for("dashboard" if current_student() else "landing"))
 
 
