@@ -197,12 +197,33 @@ tr.me-row { background: rgba(139, 92, 246, 0.25); font-weight: 800; }
   font-size: 0.86rem; line-height: 1.45; color: #f8fafc;
 }
 .guide-avatar {
+  position: relative;
   width: 68px; height: 68px; border-radius: 50%; border: 3px solid #fde047;
   background: linear-gradient(135deg, #7c3aed, #ec4899);
   font-size: 2.25rem; cursor: pointer; display: grid; place-items: center;
   box-shadow: 0 10px 30px rgba(236, 72, 153, 0.5);
   animation: floatOwl 3.2s ease-in-out infinite;
 }
+.guide-dot {
+  position: absolute; top: 2px; right: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #fde047; border: 2px solid #1e1b4b;
+  box-shadow: 0 0 10px #fde047;
+}
+.back-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 12px;
+  background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+  color: #e2e8f0; font-family: "Fredoka", sans-serif; font-size: 0.86rem; font-weight: 600;
+  cursor: pointer; transition: 0.15s ease;
+}
+.back-btn:hover { background: rgba(139,92,246,0.35); color: #fff; transform: translateX(-2px); }
+.search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.search-row .input { flex: 1; min-width: 220px; }
 .guide-avatar:hover { transform: scale(1.08); }
 @keyframes floatOwl {
   0%, 100% { transform: translateY(0); }

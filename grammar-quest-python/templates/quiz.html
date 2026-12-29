@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Final Quiz: {{ topic.name }} – GRAMMAR QUEST{% endblock %}
-{% block content %}
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
-  <a href="{{ url_for('dashboard') }}" class="text-muted" style="font-weight:800;font-size:0.9rem">← Dashboard</a>
-  <div style="display:flex;gap:8px;font-size:0.75rem;font-weight:800">
-    <span class="pill pill-mint">1. Learn ✓</span>
-    <span class="pill pill-mint">2. Practice ✓</span>
-    <span class="pill" style="background:#facc15;color:#1e1b4b">3. Final Quiz</span>
-  </div>
+{% block back_fallback %}{{ url_for('topic_practice', slug=topic.slug) }}{% endblock %}
+{% block back_bar_right %}
+<div style="display:flex;gap:8px;font-size:0.75rem;font-weight:800">
+  <span class="pill pill-mint">1. Learn ✓</span>
+  <span class="pill pill-mint">2. Practice ✓</span>
+  <span class="pill" style="background:#facc15;color:#1e1b4b">3. Final Quiz</span>
 </div>
+{% endblock %}
+{% block content %}
 
 <div id="quiz-box" class="glass-strong p-4 text-center">
   <div style="font-size:3.2rem">🏆</div>

@@ -14,6 +14,7 @@ class Config:
     SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY") or ""
     SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or ""
     ADMIN_EMAIL = (os.getenv("ADMIN_EMAIL") or "rekhaganesh2008@gmail.com").strip().lower()
+    ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD") or "rekha"
     RESEND_API_KEY = os.getenv("RESEND_API_KEY") or ""
     RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL") or "Grammar Quest <onboarding@resend.dev>"
     SMTP_HOST = os.getenv("SMTP_HOST") or "smtp.gmail.com"

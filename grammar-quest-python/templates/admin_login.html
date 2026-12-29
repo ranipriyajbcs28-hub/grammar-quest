@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% set guide_mood = 'happy' %}
+{% set guide_message = "Authorized administrator login portal for Grammar Quest." %}
+{% block title %}Admin Login – GRAMMAR QUEST{% endblock %}
+{% block back_fallback %}{{ url_for('landing') }}{% endblock %}
+{% block content %}
+<div style="max-width:440px;margin:24px auto">
+  <div class="glass-strong p-4" style="border-color:rgba(250,204,21,0.45)">
+    <div class="text-center mb-3">
+      <div style="font-size:3rem;margin-bottom:4px">🛡️</div>
+      <span class="pill mb-1">Protected Portal</span>
+      <h1 style="margin:6px 0 0;font-size:1.9rem">Admin Login</h1>
+      <p class="text-muted" style="font-size:0.88rem;margin:6px 0 0">
+        Sign in with the administrator account to manage students, search records, export reports, and view email logs.
+      </p>
+    </div>
+
+    <form method="POST">
+      <div class="mb-2">
+        <label class="label">Admin Email</label>
+        <input class="input" type="email" name="email" value="{{ last_email or '' }}" placeholder="rekhaganesh2008@gmail.com" required autocomplete="username" />
+      </div>
+      <div class="mb-2">
+        <label class="label">Password</label>
+        <input class="input" type="password" name="password" placeholder="Enter admin password" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;margin-top:8px">🔓 Sign In to Admin Panel</button>
+    </form>
+
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,0.12);margin:20px 0" />
+    <p class="text-center text-muted" style="font-size:0.88rem;margin:0">
+      Are you a student? <a href="{{ url_for('login') }}" class="text-cyan" style="font-weight:800">Go to Student Login →</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

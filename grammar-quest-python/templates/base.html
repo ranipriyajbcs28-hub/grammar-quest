@@ -12,7 +12,7 @@
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="{{ url_for('dashboard' if student else 'landing') }}" class="brand">
+      <a href="{{ url_for('admin_dashboard' if (student and student.get('auth_mode') == 'admin-portal') else ('dashboard' if student else 'landing')) }}" class="brand">
         <span class="brand-badge">🎡</span>
         <span>
           <span class="brand-title">GRAMMAR QUEST</span>
@@ -28,7 +28,7 @@
         <a href="{{ url_for('progress') }}" class="nav-link {% if request.endpoint == 'progress' %}active{% endif %}">📈 Progress</a>
         <a href="{{ url_for('profile') }}" class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}">👤 Profile</a>
         {% if student.is_admin %}
-        <a href="{{ url_for('admin_dashboard') }}" class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">🛡️ Admin</a>
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-link {% if request.endpoint in ('admin_dashboard', 'admin_student_detail') %}active{% endif %}">🛡️ Admin</a>
         {% endif %}
       </nav>
       {% endif %}
@@ -39,8 +39,9 @@
         <a href="{{ url_for('profile') }}" class="avatar-circle" style="background: {{ student.avatar_color or '#8b5cf6' }}" title="{{ student.full_name }}">
           {{ student.full_name | initials }}
         </a>
-        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a>
+        <a href="{{ url_for('admin_logout' if student.get('auth_mode') == 'admin-portal' else 'logout') }}" class="btn btn-danger btn-sm">Logout</a>
         {% else %}
+        <a href="{{ url_for('admin_login') }}" class="btn btn-ghost btn-sm">🛡️ Admin</a>
         <a href="{{ url_for('login') }}" class="btn btn-ghost btn-sm">Login</a>
         <a href="{{ url_for('register') }}" class="btn btn-gold btn-sm">Register</a>
         {% endif %}
@@ -58,24 +59,32 @@
     {% endif %}
   {% endwith %}
 
-  <main class="container" style="padding-top:24px;padding-bottom:96px">
+  <main class="container" style="padding-top:20px;padding-bottom:96px">
+    {% block back_bar %}
+    <div class="back-bar">
+      <button type="button" class="back-btn" onclick="window.gqBack('{% block back_fallback %}{{ url_for('dashboard' if student else 'landing') }}{% endblock %}')">
+        ← Back
+      </button>
+      {% block back_bar_right %}{% endblock %}
+    </div>
+    {% endblock %}
     {% block content %}{% endblock %}
   </main>
 
   <!-- Floating Connection Mode Badge -->
   <div class="mode-badge" title="Database backend status">
-    {% if supabase_connected %}🟢 Supabase Connected{% else %}🟡 Local SQLite Mode (add .env for Supabase){% endif %}
+    {% if supabase_connected %}🟢 Supabase Connected{% else %}🟡 Local SQLite Mode{% endif %}
     {% if model_loaded %} • 🧠 ML {{ (model_metrics.get('logistic_regression_cv_acc', 0) * 100) | round(1) }}%{% endif %}
   </div>
 
-  <!-- Animated Emoji Guide Mascot ("Grammy Owl") -->
+  <!-- Animated Emoji Guide Mascot ("Grammy Owl") — bubble hidden until emoji is clicked -->
   <div class="emoji-guide-fab">
-    <div id="guide-bubble" class="guide-bubble">
+    <div id="guide-bubble" class="guide-bubble" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
         <strong style="color:#fde047;font-size:0.78rem;letter-spacing:0.04em;text-transform:uppercase">Grammy Owl Guide</strong>
         <button id="guide-close" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:0.9rem" title="Hide">✕</button>
       </div>
-      <div id="guide-text">{{ guide_message | default("Hi! I'm Grammy Owl 🦉! Log in with your email & password to spin the wheel, learn grammar, and climb the leaderboard!") }}</div>
+      <div id="guide-text">{{ guide_message | default("Hi! I'm Grammy Owl 🦉! Ask me for a grammar rule or study hint anytime — I guide you without giving away direct answers!") }}</div>
       <a id="guide-link" href="#" style="display:none;margin-top:8px;color:#67e8f9;font-weight:800;font-size:0.8rem;text-decoration:underline">Open Topic →</a>
       <form id="guide-form" class="guide-ask-row">
         <input id="guide-input" type="text" placeholder="Ask for a hint or rule (no answers!)..." aria-label="Ask Grammy Owl" />
@@ -85,12 +94,21 @@
     <button id="guide-avatar" type="button" class="guide-avatar" title="Click Grammy Owl for guidance!">
       {% set m = guide_mood | default('welcome') %}
       {% if m == 'excited' %}🤩{% elif m == 'study' %}🦉{% elif m == 'cheer' %}🥳{% elif m == 'fire' %}🔥{% elif m == 'trophy' %}🏆{% elif m == 'think' %}🤔{% elif m == 'happy' %}😊{% else %}👋{% endif %}
+      <span id="guide-dot" class="guide-dot" style="display:none"></span>
     </button>
   </div>
 
   <script src="{{ url_for('static', filename='js/sound.js') }}"></script>
   <script src="{{ url_for('static', filename='js/emoji_guide.js') }}"></script>
   <script>
+    window.gqBack = function (fallbackUrl) {
+      const sameOrigin = document.referrer && document.referrer.startsWith(window.location.origin);
+      if (sameOrigin && window.history.length > 1 && document.referrer !== window.location.href) {
+        window.history.back();
+      } else {
+        window.location.href = fallbackUrl || '/';
+      }
+    };
     (function () {
       const btn = document.getElementById('mute-toggle');
       if (!btn) return;

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% set s = detail.student %}
+{% block title %}Student Details: {{ s.full_name }} – Admin{% endblock %}
+{% block back_fallback %}{{ url_for('admin_dashboard') }}{% endblock %}
+{% block back_bar_right %}
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">🛡️ All Students</a>
+{% endblock %}
+{% block content %}
+<div class="glass-strong p-3 mb-3" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+  <div style="display:flex;align-items:center;gap:14px">
+    <div class="avatar-circle" style="width:62px;height:62px;font-size:1.4rem;background:{{ s.avatar_color or '#8b5cf6' }}">{{ s.full_name | initials }}</div>
+    <div>
+      <h1 style="margin:0;font-size:1.8rem">{{ s.full_name }}</h1>
+      <div class="text-muted" style="font-size:0.9rem">{{ s.email }}</div>
+      <div class="text-dim" style="font-size:0.8rem">{{ s.student_class }} • {{ s.school_name or 'No school entered' }} • Joined {{ (s.created_at or '')[:10] }}</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill {{ 'pill-mint' if s.is_active else 'pill-rose' }}">{{ 'Active' if s.is_active else 'Disabled' }}</span>
+    {% if not s.is_admin %}
+    <form method="POST" action="{{ url_for('admin_reset_student', student_id=s.id) }}" onsubmit="return confirm('Reset ALL progress and scores for {{ s.full_name }}?');">
+      <button type="submit" class="btn btn-ghost btn-sm">↻ Reset Progress</button>
+    </form>
+    <form method="POST" action="{{ url_for('admin_delete_student', student_id=s.id) }}" onsubmit="return confirm('Permanently delete {{ s.full_name }}?');">
+      <button type="submit" class="btn btn-danger btn-sm">🗑️ Delete Student</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="grid-4 mb-3">
+  <div class="glass p-2"><div class="label">Overall Rank</div><div class="font-display text-gold" style="font-size:1.8rem">{{ ('#' + detail.overall.rank|string) if detail.overall else 'Unranked' }}</div></div>
+  <div class="glass p-2"><div class="label">Total Points</div><div class="font-display text-mint" style="font-size:1.8rem">{{ detail.overall.total_points if detail.overall else 0 }}</div></div>
+  <div class="glass p-2"><div class="label">Topics Completed</div><div class="font-display text-cyan" style="font-size:1.8rem">{{ detail.overall.topics_completed if detail.overall else 0 }} / 11</div></div>
+  <div class="glass p-2"><div class="label">Quiz Attempts / Spins</div><div class="font-display" style="font-size:1.8rem">{{ detail.attempts | length }} / {{ detail.spins | length }}</div></div>
+</div>
+
+<!-- Edit Student Info -->
+<div class="glass-strong p-3 mb-3">
+  <h2 style="margin-top:0">Edit Student Details</h2>
+  <form method="POST" action="{{ url_for('admin_edit_student', student_id=s.id) }}">
+    <div class="grid-3 mb-2">
+      <div>
+        <label class="label">Full Name</label>
+        <input class="input" type="text" name="full_name" value="{{ s.full_name }}" required />
+      </div>
+      <div>
+        <label class="label">Class</label>
+        <input class="input" type="text" name="student_class" value="{{ s.student_class }}" />
+      </div>
+      <div>
+        <label class="label">School Name</label>
+        <input class="input" type="text" name="school_name" value="{{ s.school_name or '' }}" />
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">💾 Save Changes</button>
+  </form>
+</div>
+
+<!-- 11-Topic Progress Matrix -->
+<div class="glass-strong p-3 mb-3 table-wrap">
+  <h2 style="margin-top:0">11-Topic Progress Breakdown</h2>
+  <table>
+    <thead><tr><th>Topic</th><th>Learn</th><th>Practice</th><th>Final Quiz Best</th><th>Topic Rank</th></tr></thead>
+    <tbody>
+      {% for t in detail.topics %}
+      {% set p = detail.prog_map.get(t.id | int, {}) %}
+      {% set b = detail.topic_bests.get(t.id | int) %}
+      <tr>
+        <td><strong>{{ t.name }}</strong></td>
+        <td>{{ '✅ Completed' if p.get('learn_completed') else '—' }}</td>
+        <td>{{ ('✅ ' + p.get('practice_best_correct',0)|string + '/10') if p.get('practice_completed') else '—' }}</td>
+        <td class="text-gold">{{ (b.best_score_points|string + ' pts (' + b.best_accuracy_percent|round(0)|string + '%, ' + (b.best_time_seconds | duration) + ')') if b else '—' }}</td>
+        <td>{{ ('#' + b.rank|string) if b else '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Quiz Attempt History -->
+<div class="glass-strong p-3 mb-3 table-wrap">
+  <h2 style="margin-top:0">Full Quiz Attempt History</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Topic</th><th>Score</th><th>Correct</th><th>Accuracy</th><th>Time</th><th>Best?</th></tr></thead>
+    <tbody>
+      {% for a in detail.attempts %}
+      {% set tp = topics_by_id.get(a.topic_id | int) %}
+      <tr>
+        <td class="text-dim" style="font-size:0.78rem">{{ (a.completed_at or '')[:19].replace('T',' ') }}</td>
+        <td><strong>{{ tp.name if tp else a.topic_id }}</strong></td>
+        <td class="text-gold font-display">{{ a.score_points }} pts</td>
+        <td class="text-mint">{{ a.correct_answers }}/{{ a.total_questions }}</td>
+        <td class="text-cyan">{{ a.accuracy_percent | round(1) }}%</td>
+        <td>{{ a.time_taken_seconds | duration }}</td>
+        <td>{% if a.is_best_score %}<span class="pill pill-mint">Best</span>{% else %}Retry{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="text-center text-dim">No quiz attempts recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Spin History -->
+<div class="glass-strong p-3 table-wrap">
+  <h2 style="margin-top:0">Recent Wheel Spins</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Topic Selected</th></tr></thead>
+    <tbody>
+      {% for sp in detail.spins %}
+      {% set tp = topics_by_id.get(sp.topic_id | int) %}
+      <tr>
+        <td class="text-dim" style="font-size:0.78rem">{{ (sp.spun_at or '')[:19].replace('T',' ') }}</td>
+        <td><strong>{{ tp.name if tp else sp.topic_id }}</strong></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="2" class="text-center text-dim">No spins recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,7 +1,8 @@
 /**
  * Grammy Owl – Animated Emoji Guide Mascot!
- * Guides students step-by-step on every page AND connects directly to our
- * locally trained scikit-learn Grammar Topic Classifier (/api/guide/ask).
+ * Description / bubble stays HIDDEN until the user clicks the emoji avatar.
+ * Connects to our locally trained scikit-learn Grammar Topic Classifier (/api/guide/ask)
+ * and strictly returns GUIDANCE / HINTS ONLY (never direct quiz answers).
  */
 window.EmojiGuide = (function () {
   const MOODS = {
@@ -16,11 +17,17 @@ window.EmojiGuide = (function () {
     welcome: '👋',
   };
 
-  let open = true;
-  let avatarEl, bubbleEl, textEl, linkEl, inputEl, formEl;
+  let open = false;
+  let avatarEl, bubbleEl, textEl, linkEl, inputEl, formEl, dotEl;
 
-  function say(emojiOrMood, message, actionUrl = null, actionLabel = 'Open Topic →') {
-    if (!bubbleEl || !textEl) return;
+  function setVisible(isVisible) {
+    open = Boolean(isVisible);
+    if (bubbleEl) bubbleEl.style.display = open ? 'block' : 'none';
+    if (open && dotEl) dotEl.style.display = 'none';
+  }
+
+  function say(emojiOrMood, message, actionUrl = null, actionLabel = 'Open Topic →', forceOpen = false) {
+    if (!textEl) return;
     if (avatarEl) {
       avatarEl.textContent = MOODS[emojiOrMood] || emojiOrMood || '🦉';
     }
@@ -34,8 +41,11 @@ window.EmojiGuide = (function () {
         linkEl.style.display = 'none';
       }
     }
-    open = true;
-    bubbleEl.style.display = 'block';
+    if (forceOpen) {
+      setVisible(true);
+    } else if (!open && dotEl) {
+      dotEl.style.display = 'block';
+    }
   }
 
   function init() {
@@ -45,20 +55,22 @@ window.EmojiGuide = (function () {
     linkEl = document.getElementById('guide-link');
     inputEl = document.getElementById('guide-input');
     formEl = document.getElementById('guide-form');
+    dotEl = document.getElementById('guide-dot');
     const closeBtn = document.getElementById('guide-close');
 
     if (!avatarEl || !bubbleEl) return;
 
+    // Always start collapsed until the user clicks the emoji
+    setVisible(false);
+
     avatarEl.addEventListener('click', () => {
       window.GQSound?.click();
-      open = !open;
-      bubbleEl.style.display = open ? 'block' : 'none';
+      setVisible(!open);
     });
 
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
-        open = false;
-        bubbleEl.style.display = 'none';
+        setVisible(false);
       });
     }
 
@@ -67,7 +79,7 @@ window.EmojiGuide = (function () {
         e.preventDefault();
         const q = inputEl.value.trim();
         if (!q) return;
-        say('think', 'Let me check my trained Grammar Quest brain... 🧠');
+        say('think', 'Let me check my trained Grammar Quest brain... 🧠', null, '', true);
         try {
           const res = await fetch('/api/guide/ask', {
             method: 'POST',
@@ -76,7 +88,7 @@ window.EmojiGuide = (function () {
           });
           const data = await res.json();
           if (!res.ok) {
-            say('oops', data.error || 'Could not classify that sentence right now.');
+            say('oops', data.error || 'Could not classify that sentence right now.', null, '', true);
             return;
           }
           inputEl.value = '';
@@ -85,15 +97,16 @@ window.EmojiGuide = (function () {
             'study',
             data.message,
             data.url,
-            `Study ${data.topic_name.split(' ')[0]} Rules →`
+            `Study ${data.topic_name.split(' ')[0]} Rules →`,
+            true
           );
         } catch {
-          say('oops', 'Oops! Could not reach my helper right now. Please try again!');
+          say('oops', 'Oops! Could not reach my helper right now. Please try again!', null, '', true);
         }
       });
     }
   }
 
   document.addEventListener('DOMContentLoaded', init);
-  return { say };
+  return { say, open: () => setVisible(true), close: () => setVisible(false) };
 })();

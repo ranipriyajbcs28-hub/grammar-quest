@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Learn: {{ topic.name }} – GRAMMAR QUEST{% endblock %}
-{% block content %}
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
-  <a href="{{ url_for('dashboard') }}" class="text-muted" style="font-weight:800;font-size:0.9rem">← Back to Dashboard</a>
-  <div style="display:flex;gap:8px;font-size:0.75rem;font-weight:800">
-    <span class="pill" style="background:#7c3aed;color:#fff;border-color:#c4b5fd">1. Learn</span>
-    <a href="{{ url_for('topic_practice', slug=topic.slug) }}" class="pill {{ 'pill-mint' if learn_completed else '' }}">2. Practice</a>
-    <span class="pill" style="opacity:0.5">3. Final Quiz</span>
-  </div>
+{% block back_fallback %}{{ url_for('dashboard') }}{% endblock %}
+{% block back_bar_right %}
+<div style="display:flex;gap:8px;font-size:0.75rem;font-weight:800">
+  <span class="pill" style="background:#7c3aed;color:#fff;border-color:#c4b5fd">1. Learn</span>
+  <a href="{{ url_for('topic_practice', slug=topic.slug) }}" class="pill {{ 'pill-mint' if learn_completed else '' }}">2. Practice</a>
+  <span class="pill" style="opacity:0.5">3. Final Quiz</span>
 </div>
+{% endblock %}
+{% block content %}
 
 <div class="glass-strong p-3 mb-3" style="background:linear-gradient(135deg, {{ topic.color }}BB, #1e1b4bEE)">
   <div class="pill mb-1">Dashboard 1 – Learn • Topic #{{ topic.wheelOrder }}</div>

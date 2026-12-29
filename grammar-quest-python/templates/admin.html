@@ -1,48 +1,133 @@
 {% extends "base.html" %}
-{% block title %}Admin Dashboard – GRAMMAR QUEST{% endblock %}
+{% block title %}Admin Control Center – GRAMMAR QUEST{% endblock %}
+{% block back_fallback %}{{ url_for('landing') }}{% endblock %}
+{% block back_bar_right %}
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+  <a href="{{ url_for('admin_export_students_csv', q=search_query) }}" class="btn btn-ghost btn-sm">⬇️ Export Students CSV</a>
+  <a href="{{ url_for('admin_export_leaderboard_csv') }}" class="btn btn-ghost btn-sm">⬇️ Export Leaderboard CSV</a>
+  <a href="{{ url_for('admin_logout') }}" class="btn btn-danger btn-sm">Logout Admin</a>
+</div>
+{% endblock %}
 {% block content %}
 <div class="mb-3">
-  <span class="pill mb-1">🛡️ Protected Admin Dashboard</span>
-  <h1 style="margin:4px 0 0;font-size:2rem">Control Center</h1>
-  <p class="text-dim" style="font-size:0.84rem;margin:4px 0 0">Authorized strictly for <strong>{{ admin_email }}</strong> • Leaderboard alerts sent here only.</p>
+  <span class="pill mb-1">🛡️ Protected Admin Control Center</span>
+  <h1 style="margin:4px 0 0;font-size:2rem">Admin Dashboard</h1>
+  <p class="text-dim" style="font-size:0.84rem;margin:4px 0 0">Authorized strictly for <strong>{{ admin_email }}</strong> • Full student directory, search, reports, question management &amp; email alerts.</p>
 </div>
 
+<!-- Summary KPIs -->
 <div class="grid-4 mb-3">
-  <div class="glass p-2"><div class="label">Students</div><div class="font-display" style="font-size:2rem">{{ overview.students | length }}</div></div>
-  <div class="glass p-2"><div class="label">Quiz Attempts</div><div class="font-display text-cyan" style="font-size:2rem">{{ overview.attempts | length }}</div></div>
-  <div class="glass p-2"><div class="label">Rank Alert Logs</div><div class="font-display text-gold" style="font-size:2rem">{{ overview.email_logs | length }}</div></div>
-  <div class="glass p-2"><div class="label">ML Model CV Acc</div><div class="font-display text-mint" style="font-size:2rem">{{ (model_metrics.get('logistic_regression_cv_acc',0)*100) | round(1) }}%</div></div>
+  <div class="glass p-2"><div class="label">Total Students</div><div class="font-display" style="font-size:2rem">{{ overview.stats.total_students }}</div><div class="text-dim" style="font-size:0.74rem">{{ overview.stats.active_students }} active</div></div>
+  <div class="glass p-2"><div class="label">Schools</div><div class="font-display text-gold" style="font-size:2rem">{{ overview.stats.total_schools }}</div><div class="text-dim" style="font-size:0.74rem">Unique schools registered</div></div>
+  <div class="glass p-2"><div class="label">Quiz Attempts</div><div class="font-display text-cyan" style="font-size:2rem">{{ overview.stats.total_attempts }}</div><div class="text-dim" style="font-size:0.74rem">Avg pts: {{ overview.stats.avg_points }}</div></div>
+  <div class="glass p-2"><div class="label">Email Logs / ML</div><div class="font-display text-mint" style="font-size:2rem">{{ overview.email_logs | length }}</div><div class="text-dim" style="font-size:0.74rem">ML CV {{ (model_metrics.get('logistic_regression_cv_acc',0)*100) | round(1) }}%</div></div>
 </div>
 
-<!-- Registered Students -->
+<!-- Search & Complete Student Details Directory -->
+<div class="glass-strong p-3 mb-3">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+    <h2 style="margin:0">All Students Directory ({{ overview.students | length }} / {{ overview.all_students_count }})</h2>
+  </div>
+  <form method="GET" action="{{ url_for('admin_dashboard') }}" class="search-row mb-2">
+    <input id="admin-student-search" class="input" type="search" name="q" value="{{ search_query }}" placeholder="Search by student name, email, school name, or class..." />
+    <button type="submit" class="btn btn-primary btn-sm">🔍 Search</button>
+    {% if search_query %}
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">Clear</a>
+    {% endif %}
+  </form>
+
+  <div class="table-wrap">
+    <table id="students-table">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>School &amp; Class</th>
+          <th>Rank / Points</th>
+          <th>Progress</th>
+          <th>Avg Acc.</th>
+          <th>Attempts / Spins</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in overview.students %}
+        <tr data-search="{{ (s.full_name ~ ' ' ~ s.email ~ ' ' ~ (s.school_name or '') ~ ' ' ~ (s.student_class or '')) | lower }}">
+          <td>
+            <a href="{{ url_for('admin_student_detail', student_id=s.id) }}" style="font-weight:800;color:#fde047;text-decoration:underline">{{ s.full_name }}</a>
+            {% if s.is_admin %}<span class="pill" style="margin-left:4px;padding:2px 6px;font-size:0.62rem">ADMIN</span>{% endif %}
+            <div class="text-muted" style="font-size:0.76rem">{{ s.email }}</div>
+            <div class="text-dim" style="font-size:0.7rem">Joined: {{ (s.created_at or '')[:10] }}</div>
+          </td>
+          <td>
+            <div><strong>{{ s.school_name or '—' }}</strong></div>
+            <div class="text-dim" style="font-size:0.76rem">{{ s.student_class or '10th Standard' }}</div>
+          </td>
+          <td>
+            <div class="font-display text-gold">{{ s.total_points }} pts</div>
+            <div class="text-dim" style="font-size:0.74rem">{{ ('Rank #' + s.overall_rank|string) if s.overall_rank else 'Unranked' }}</div>
+          </td>
+          <td>
+            <div style="font-weight:800;font-size:0.84rem" class="text-mint">{{ s.topics_completed }} / 11 Quiz</div>
+            <div class="text-dim" style="font-size:0.72rem">L: {{ s.learn_count }} • P: {{ s.practice_count }}</div>
+          </td>
+          <td class="text-cyan" style="font-weight:800">{{ s.avg_accuracy }}%</td>
+          <td class="text-muted" style="font-size:0.82rem">{{ s.total_attempts }} quizzes<br><span class="text-dim">{{ s.spins_count }} spins</span></td>
+          <td><span class="pill {{ 'pill-mint' if s.is_active else 'pill-rose' }}">{{ 'Active' if s.is_active else 'Disabled' }}</span></td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a href="{{ url_for('admin_student_detail', student_id=s.id) }}" class="btn btn-primary btn-sm">View</a>
+              {% if not s.is_admin %}
+              <form method="POST" action="{{ url_for('admin_toggle_student', student_id=s.id) }}">
+                <input type="hidden" name="active" value="{{ '0' if s.is_active else '1' }}" />
+                <input type="hidden" name="return_to" value="{{ request.full_path }}" />
+                <button type="submit" class="btn btn-ghost btn-sm">{{ 'Disable' if s.is_active else 'Enable' }}</button>
+              </form>
+              <form method="POST" action="{{ url_for('admin_reset_student', student_id=s.id) }}" onsubmit="return confirm('Reset ALL progress and scores for {{ s.full_name }}?');">
+                <input type="hidden" name="return_to" value="{{ request.full_path }}" />
+                <button type="submit" class="btn btn-ghost btn-sm">Reset</button>
+              </form>
+              <form method="POST" action="{{ url_for('admin_delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete student {{ s.full_name }} permanently?');">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-dim">No matching students found{% if search_query %} for "{{ search_query }}"{% endif %}.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Overall Leaderboard Snapshot -->
 <div class="glass-strong p-3 mb-3 table-wrap">
-  <h2 style="margin-top:0">Registered Students</h2>
+  <h2 style="margin-top:0">Live Overall Leaderboard Snapshot</h2>
   <table>
-    <thead><tr><th>Name</th><th>Email</th><th>Class / School</th><th>Status</th><th>Action</th></tr></thead>
+    <thead><tr><th>Rank</th><th>Student</th><th>School</th><th>Points</th><th>Topics</th><th>Avg Accuracy</th><th>Best Time</th></tr></thead>
     <tbody>
-      {% for s in overview.students %}
+      {% for r in overview.overall_leaderboard[:20] %}
       <tr>
-        <td><strong>{{ s.full_name }}</strong></td>
-        <td class="text-muted">{{ s.email }}</td>
-        <td class="text-dim">{{ s.student_class }} {{ ('• ' + s.school_name) if s.school_name else '' }}</td>
-        <td><span class="pill {{ 'pill-mint' if s.is_active else 'pill-rose' }}">{{ 'Active' if s.is_active else 'Disabled' }}</span></td>
-        <td>
-          <form method="POST" action="{{ url_for('admin_toggle_student', student_id=s.id) }}">
-            <input type="hidden" name="active" value="{{ '0' if s.is_active else '1' }}" />
-            <button type="submit" class="btn btn-ghost btn-sm">{{ 'Disable' if s.is_active else 'Enable' }}</button>
-          </form>
-        </td>
+        <td class="font-display text-gold">#{{ r.rank }}</td>
+        <td><a href="{{ url_for('admin_student_detail', student_id=r.student_id) }}" style="font-weight:800;text-decoration:underline">{{ r.student_name }}</a></td>
+        <td class="text-dim">{{ r.school_name or '—' }}</td>
+        <td class="font-display text-mint">{{ r.total_points }} pts</td>
+        <td>{{ r.topics_completed }} / 11</td>
+        <td class="text-cyan">{{ (r.average_accuracy or 0) | round(1) }}%</td>
+        <td>{{ r.total_best_time_seconds | duration }}</td>
       </tr>
       {% else %}
-      <tr><td colspan="5" class="text-center text-dim">No students registered yet.</td></tr>
+      <tr><td colspan="7" class="text-center text-dim">No leaderboard entries yet.</td></tr>
       {% endfor %}
     </tbody>
   </table>
 </div>
 
-<!-- Add Custom Quiz Question -->
+<!-- Manage Quiz Questions (Add + List/Delete Custom) -->
 <div class="glass-strong p-3 mb-3">
-  <h2 style="margin-top:0">Add Quiz Question</h2>
+  <h2 style="margin-top:0">Add Custom Quiz Question</h2>
   <form method="POST" action="{{ url_for('admin_add_question') }}">
     <div class="grid-2 mb-2">
       <div>
@@ -77,6 +162,31 @@
     </div>
     <button type="submit" class="btn btn-mint btn-sm">➕ Add Question</button>
   </form>
+
+  {% if overview.custom_questions %}
+  <hr style="border:none;border-top:1px solid rgba(255,255,255,0.12);margin:20px 0" />
+  <h3 style="margin:0 0 10px">Added Custom Questions ({{ overview.custom_questions | length }})</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Topic</th><th>Question</th><th>Difficulty</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for cq in overview.custom_questions %}
+        {% set ct = topics_by_id.get(cq.topic_id | int) %}
+        <tr>
+          <td>{{ ct.name if ct else cq.topic_id }}</td>
+          <td>{{ cq.prompt }}</td>
+          <td><span class="pill pill-cyan">{{ cq.difficulty }}</span></td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_delete_question', qid=cq.id) }}" onsubmit="return confirm('Delete this question?');">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
 </div>
 
 <!-- Email Alert Logs -->
@@ -114,4 +224,19 @@
     </tbody>
   </table>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Instant live filter on top of server-side search
+  const searchInput = document.getElementById('admin-student-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('#students-table tbody tr[data-search]').forEach(tr => {
+        tr.style.display = !q || tr.dataset.search.includes(q) ? '' : 'none';
+      });
+    });
+  }
+</script>
 {% endblock %}

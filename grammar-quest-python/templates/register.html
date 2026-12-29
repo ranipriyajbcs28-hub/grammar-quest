@@ -2,6 +2,7 @@
 {% set guide_mood = 'excited' %}
 {% set guide_message = "Yay! Fill in your name, email & password to join Grammar Quest! Then I'll take you straight to the Spinning Wheel! 🎡" %}
 {% block title %}Student Registration – GRAMMAR QUEST{% endblock %}
+{% block back_fallback %}{{ url_for('login') }}{% endblock %}
 {% block content %}
 <div style="max-width:500px;margin:18px auto">
   <div class="glass-strong p-4">

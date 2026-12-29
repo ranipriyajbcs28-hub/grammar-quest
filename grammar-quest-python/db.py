@@ -10,6 +10,7 @@ Dual-mode Database & Auth Layer for GRAMMAR QUEST (Python + Supabase).
 
 from __future__ import annotations
 
+import hmac
 import json
 import sqlite3
 import urllib.error
@@ -344,6 +345,55 @@ def login_student(email: str, password: str) -> tuple[dict | None, str | None]:
         }, None
     finally:
         conn.close()
+
+
+def verify_admin_login(email: str, password: str) -> tuple[dict | None, str | None]:
+    """Dedicated admin login verifying ADMIN_EMAIL and ADMIN_PASSWORD."""
+    clean_email = email.strip().lower()
+    if not clean_email or not password:
+        return None, "Please enter both admin email and password."
+    if not (
+        hmac.compare_digest(clean_email, Config.ADMIN_EMAIL)
+        and hmac.compare_digest(password, Config.ADMIN_PASSWORD)
+    ):
+        return None, "Invalid admin email or password."
+
+    now = utc_now()
+    admin_id = f"admin-{uuid.uuid5(uuid.NAMESPACE_DNS, clean_email)}"
+    if not Config.supabase_enabled():
+        init_local_db()
+        conn = _get_conn()
+        try:
+            existing = conn.execute("SELECT * FROM students WHERE lower(email) = ?", (clean_email,)).fetchone()
+            if existing:
+                admin_id = existing["id"]
+                conn.execute(
+                    "UPDATE students SET is_admin = 1, is_active = 1 WHERE id = ?",
+                    (admin_id,),
+                )
+            else:
+                conn.execute(
+                    """
+                    INSERT INTO students (id, full_name, email, password_hash, student_class, school_name, is_admin, is_active, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?)
+                    """,
+                    (admin_id, "Admin (Rekha)", clean_email, generate_password_hash(password), "Administrator", "Grammar Quest Admin", now),
+                )
+            conn.commit()
+        finally:
+            conn.close()
+
+    return {
+        "id": admin_id,
+        "full_name": "Admin (Rekha)",
+        "email": clean_email,
+        "student_class": "Administrator",
+        "school_name": "Grammar Quest Admin",
+        "avatar_color": "#f97316",
+        "is_admin": True,
+        "auth_mode": "admin-portal",
+        "created_at": now,
+    }, None
 
 
 def send_password_reset(email: str) -> tuple[bool, str]:
@@ -868,37 +918,268 @@ def log_email_event(event: dict) -> None:
 # Admin Data Helpers (Strictly verified server-side!)
 # ============================================================================
 
-def get_admin_overview(token: str | None = None) -> dict[str, Any]:
+def get_admin_overview(token: str | None = None, search_query: str = "") -> dict[str, Any]:
     raw = load_content()
+    q = (search_query or "").strip().lower()
+
     if Config.supabase_enabled() and Config.SUPABASE_SERVICE_ROLE_KEY:
         _, students = _sb_request("GET", "/rest/v1/students?select=*&order=created_at.desc", use_service_key=True)
-        _, attempts = _sb_request("GET", "/rest/v1/quiz_attempts?select=*&order=completed_at.desc&limit=100", use_service_key=True)
+        _, attempts = _sb_request("GET", "/rest/v1/quiz_attempts?select=*&order=completed_at.desc&limit=200", use_service_key=True)
         _, logs = _sb_request("GET", "/rest/v1/email_notification_logs?select=*&order=sent_at.desc&limit=100", use_service_key=True)
+        overall_lb = get_overall_leaderboard(token)
+        lb_by_sid = {r["student_id"]: r for r in overall_lb}
+        enriched = []
+        for s in (students if isinstance(students, list) else []):
+            lb = lb_by_sid.get(s["id"], {})
+            s_attempts = [a for a in (attempts or []) if a.get("student_id") == s["id"]]
+            row = {
+                **s,
+                "topics_completed": int(lb.get("topics_completed") or 0),
+                "total_points": int(lb.get("total_points") or 0),
+                "overall_rank": lb.get("rank"),
+                "avg_accuracy": round(float(lb.get("average_accuracy") or 0), 1),
+                "total_attempts": len(s_attempts),
+                "spins_count": 0,
+                "learn_count": 0,
+                "practice_count": 0,
+                "last_activity": s_attempts[0].get("completed_at") if s_attempts else s.get("created_at"),
+            }
+            if not q or any(q in str(row.get(k) or "").lower() for k in ("full_name", "email", "school_name", "student_class")):
+                enriched.append(row)
+        schools = {str(s.get("school_name") or "").strip().lower() for s in enriched if (s.get("school_name") or "").strip()}
         return {
-            "students": students if isinstance(students, list) else [],
+            "students": enriched,
+            "all_students_count": len(students) if isinstance(students, list) else 0,
             "attempts": attempts if isinstance(attempts, list) else [],
             "email_logs": logs if isinstance(logs, list) else [],
-            "overall_leaderboard": get_overall_leaderboard(token),
+            "overall_leaderboard": overall_lb,
             "topics": raw["topics"],
             "custom_questions": [],
+            "stats": {
+                "total_students": len(students) if isinstance(students, list) else 0,
+                "active_students": sum(1 for s in (students or []) if s.get("is_active")),
+                "total_schools": len(schools),
+                "total_attempts": len(attempts or []),
+                "avg_points": round(sum(r["total_points"] for r in enriched) / len(enriched), 1) if enriched else 0,
+            },
         }
 
     conn = _get_conn()
     try:
-        students = [dict(r) for r in conn.execute("SELECT id, full_name, email, student_class, school_name, is_active, is_admin, created_at FROM students ORDER BY created_at DESC").fetchall()]
-        attempts = [dict(r) for r in conn.execute("SELECT qa.*, s.full_name AS student_name FROM quiz_attempts qa JOIN students s ON s.id = qa.student_id ORDER BY qa.completed_at DESC LIMIT 100").fetchall()]
+        all_students = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, full_name, email, student_class, school_name, avatar_color, is_active, is_admin, created_at FROM students ORDER BY created_at DESC"
+            ).fetchall()
+        ]
+        attempts = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT qa.*, s.full_name AS student_name, s.email AS student_email, s.school_name FROM quiz_attempts qa JOIN students s ON s.id = qa.student_id ORDER BY qa.completed_at DESC LIMIT 200"
+            ).fetchall()
+        ]
         logs = [dict(r) for r in conn.execute("SELECT * FROM email_notification_logs ORDER BY sent_at DESC LIMIT 100").fetchall()]
         custom_qs = [dict(r) for r in conn.execute("SELECT * FROM custom_quiz_questions ORDER BY created_at DESC").fetchall()]
-        for q in custom_qs:
-            q["options"] = json.loads(q["options_json"])
+        for cq in custom_qs:
+            cq["options"] = json.loads(cq["options_json"])
+
+        overall_lb = get_overall_leaderboard()
+        lb_by_sid = {r["student_id"]: r for r in overall_lb}
+
+        prog_counts = {
+            r["student_id"]: dict(r)
+            for r in conn.execute(
+                "SELECT student_id, SUM(learn_completed) AS learn_count, SUM(practice_completed) AS practice_count, MAX(updated_at) AS last_prog FROM topic_progress GROUP BY student_id"
+            ).fetchall()
+        }
+        attempt_counts = {
+            r["student_id"]: dict(r)
+            for r in conn.execute(
+                "SELECT student_id, COUNT(*) AS total_attempts, MAX(completed_at) AS last_quiz FROM quiz_attempts GROUP BY student_id"
+            ).fetchall()
+        }
+        spin_counts = {
+            r["student_id"]: r["spins_count"]
+            for r in conn.execute(
+                "SELECT student_id, COUNT(*) AS spins_count FROM spin_history GROUP BY student_id"
+            ).fetchall()
+        }
+
+        enriched_all = []
+        for s in all_students:
+            sid = s["id"]
+            lb = lb_by_sid.get(sid, {})
+            pc = prog_counts.get(sid, {})
+            ac = attempt_counts.get(sid, {})
+            last_act = max(
+                [x for x in (ac.get("last_quiz"), pc.get("last_prog"), s.get("created_at")) if x],
+                default=s.get("created_at"),
+            )
+            enriched_all.append(
+                {
+                    **s,
+                    "topics_completed": int(lb.get("topics_completed") or 0),
+                    "total_points": int(lb.get("total_points") or 0),
+                    "overall_rank": lb.get("rank"),
+                    "avg_accuracy": round(float(lb.get("average_accuracy") or 0), 1),
+                    "total_attempts": int(ac.get("total_attempts") or 0),
+                    "spins_count": int(spin_counts.get(sid) or 0),
+                    "learn_count": int(pc.get("learn_count") or 0),
+                    "practice_count": int(pc.get("practice_count") or 0),
+                    "last_activity": last_act,
+                }
+            )
+
+        if q:
+            filtered = [
+                r
+                for r in enriched_all
+                if any(q in str(r.get(k) or "").lower() for k in ("full_name", "email", "school_name", "student_class"))
+            ]
+        else:
+            filtered = enriched_all
+
+        non_admin_students = [r for r in enriched_all if not r.get("is_admin")]
+        schools = {str(r.get("school_name") or "").strip().lower() for r in enriched_all if (r.get("school_name") or "").strip()}
         return {
-            "students": students,
+            "students": filtered,
+            "all_students_count": len(enriched_all),
             "attempts": attempts,
             "email_logs": logs,
-            "overall_leaderboard": get_overall_leaderboard(),
+            "overall_leaderboard": overall_lb,
             "topics": raw["topics"],
             "custom_questions": custom_qs,
+            "stats": {
+                "total_students": len(non_admin_students),
+                "active_students": sum(1 for s in non_admin_students if s.get("is_active")),
+                "total_schools": len(schools),
+                "total_attempts": len(attempts),
+                "avg_points": round(sum(r["total_points"] for r in non_admin_students) / len(non_admin_students), 1)
+                if non_admin_students
+                else 0,
+            },
         }
+    finally:
+        conn.close()
+
+
+def get_admin_student_detail(student_id: str) -> dict[str, Any] | None:
+    raw = load_content()
+    if Config.supabase_enabled() and Config.SUPABASE_SERVICE_ROLE_KEY:
+        _, rows = _sb_request("GET", f"/rest/v1/students?id=eq.{urllib.parse.quote(student_id)}&select=*", use_service_key=True)
+        if not rows:
+            return None
+        stu = rows[0]
+        prog_map = get_student_progress_map(student_id)
+        attempts = get_student_attempts(student_id)
+        spins = get_spin_history(student_id, limit=50)
+        overall_lb = get_overall_leaderboard()
+        my_overall = next((r for r in overall_lb if r["student_id"] == student_id), None)
+        return {
+            "student": stu,
+            "prog_map": prog_map,
+            "topic_bests": {},
+            "attempts": attempts,
+            "spins": spins,
+            "overall": my_overall,
+            "topics": raw["topics"],
+        }
+
+    conn = _get_conn()
+    try:
+        row = conn.execute(
+            "SELECT id, full_name, email, student_class, school_name, avatar_color, is_active, is_admin, created_at FROM students WHERE id = ?",
+            (student_id,),
+        ).fetchone()
+        if not row:
+            return None
+        stu = dict(row)
+        prog_map = {
+            int(r["topic_id"]): dict(r)
+            for r in conn.execute("SELECT * FROM topic_progress WHERE student_id = ?", (student_id,)).fetchall()
+        }
+        attempts = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM quiz_attempts WHERE student_id = ? ORDER BY completed_at DESC", (student_id,)
+            ).fetchall()
+        ]
+        spins = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM spin_history WHERE student_id = ? ORDER BY spun_at DESC LIMIT 50", (student_id,)
+            ).fetchall()
+        ]
+        topic_bests = {}
+        for t in raw["topics"]:
+            tlb = get_topic_leaderboard(int(t["id"]))
+            match = next((r for r in tlb if r["student_id"] == student_id), None)
+            if match:
+                topic_bests[int(t["id"])] = match
+        overall_lb = get_overall_leaderboard()
+        my_overall = next((r for r in overall_lb if r["student_id"] == student_id), None)
+        return {
+            "student": stu,
+            "prog_map": prog_map,
+            "topic_bests": topic_bests,
+            "attempts": attempts,
+            "spins": spins,
+            "overall": my_overall,
+            "topics": raw["topics"],
+        }
+    finally:
+        conn.close()
+
+
+def update_student_admin(student_id: str, full_name: str, student_class: str, school_name: str) -> None:
+    payload = {
+        "full_name": full_name.strip(),
+        "student_class": student_class.strip() or "10th Standard",
+        "school_name": school_name.strip(),
+    }
+    if Config.supabase_enabled() and Config.SUPABASE_SERVICE_ROLE_KEY:
+        _sb_request("PATCH", f"/rest/v1/students?id=eq.{urllib.parse.quote(student_id)}", payload, use_service_key=True)
+        return
+    conn = _get_conn()
+    try:
+        conn.execute(
+            "UPDATE students SET full_name = ?, student_class = ?, school_name = ? WHERE id = ?",
+            (payload["full_name"], payload["student_class"], payload["school_name"], student_id),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def reset_student_progress(student_id: str) -> None:
+    if Config.supabase_enabled() and Config.SUPABASE_SERVICE_ROLE_KEY:
+        for table in ("topic_progress", "topic_leaderboard", "quiz_attempts", "spin_history"):
+            _sb_request("DELETE", f"/rest/v1/{table}?student_id=eq.{urllib.parse.quote(student_id)}", use_service_key=True)
+        return
+    conn = _get_conn()
+    try:
+        for table in ("topic_progress", "topic_leaderboard", "quiz_attempts", "spin_history"):
+            conn.execute(f"DELETE FROM {table} WHERE student_id = ?", (student_id,))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def delete_student(student_id: str) -> bool:
+    if Config.supabase_enabled() and Config.SUPABASE_SERVICE_ROLE_KEY:
+        _, rows = _sb_request("GET", f"/rest/v1/students?id=eq.{urllib.parse.quote(student_id)}&select=email", use_service_key=True)
+        if rows and rows[0].get("email", "").lower() == Config.ADMIN_EMAIL:
+            return False
+        _sb_request("DELETE", f"/rest/v1/students?id=eq.{urllib.parse.quote(student_id)}", use_service_key=True)
+        return True
+    conn = _get_conn()
+    try:
+        row = conn.execute("SELECT email FROM students WHERE id = ?", (student_id,)).fetchone()
+        if not row or row["email"].lower() == Config.ADMIN_EMAIL:
+            return False
+        conn.execute("DELETE FROM students WHERE id = ?", (student_id,))
+        conn.commit()
+        return True
     finally:
         conn.close()
 

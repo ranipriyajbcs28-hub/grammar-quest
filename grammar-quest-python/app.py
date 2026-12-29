@@ -6,6 +6,8 @@ with Built-In Trained ML Grammar Guide Model & Emoji Guide Mascot!
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import pickle
 import re
@@ -14,6 +16,7 @@ from typing import Any
 
 from flask import (
     Flask,
+    Response,
     flash,
     jsonify,
     redirect,
@@ -87,17 +90,30 @@ def login_required(fn):
     return wrapper
 
 
+def _safe_next_url(candidate: str | None, fallback: str) -> str:
+    if candidate and candidate.startswith("/") and not candidate.startswith("//") and "\\" not in candidate:
+        return candidate
+    return fallback
+
+
 def admin_required(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
         stu = current_student()
         if not stu:
-            return redirect(url_for("login", next=request.path))
+            flash("Please sign in through the Admin Login portal to continue.", "info")
+            return redirect(url_for("admin_login", next=request.path))
         if not (stu.get("is_admin") and stu.get("email", "").lower() == Config.ADMIN_EMAIL):
             flash("Admin Dashboard is restricted strictly to the authorized administrator account.", "error")
             return redirect(url_for("dashboard"))
         return fn(*args, **kwargs)
     return wrapper
+
+
+@app.errorhandler(404)
+def handle_not_found(_err):
+    flash("That page was not found — redirected you safely.", "info")
+    return redirect(url_for("dashboard" if current_student() else "landing"))
 
 
 def recommend_next_topic(student_id: str, token: str | None) -> dict:
@@ -166,9 +182,7 @@ def login():
 
         session["student"] = student
         flash(f"Welcome to Grammar Quest, {student['full_name']}! 🎉 Spin the wheel to begin!", "success")
-        next_url = request.args.get("next") or url_for("dashboard")
-        if not next_url.startswith("/"):
-            next_url = url_for("dashboard")
+        next_url = _safe_next_url(request.args.get("next"), url_for("dashboard"))
         return redirect(next_url)
 
     return render_template("login.html")
@@ -206,9 +220,40 @@ def register():
 
 @app.route("/logout")
 def logout():
+    was_admin = bool((current_student() or {}).get("auth_mode") == "admin-portal")
     session.pop("student", None)
-    flash("Logged out safely. Come back soon to spin & win! 👋", "info")
-    return redirect(url_for("login"))
+    flash("Logged out safely. Come back soon! 👋", "info")
+    return redirect(url_for("admin_login" if was_admin else "login"))
+
+
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    stu = current_student()
+    if stu and stu.get("is_admin") and stu.get("email", "").lower() == Config.ADMIN_EMAIL:
+        return redirect(url_for("admin_dashboard"))
+
+    if request.method == "POST":
+        email = request.form.get("email", "")
+        password = request.form.get("password", "")
+        admin_user, err = db.verify_admin_login(email, password)
+        if err:
+            flash(err, "error")
+            return render_template("admin_login.html", last_email=email)
+        session["student"] = admin_user
+        flash("Welcome to the Grammar Quest Admin Control Center! 🛡️", "success")
+        next_url = _safe_next_url(request.args.get("next"), url_for("admin_dashboard"))
+        if not next_url.startswith("/admin"):
+            next_url = url_for("admin_dashboard")
+        return redirect(next_url)
+
+    return render_template("admin_login.html")
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("student", None)
+    flash("Admin logged out safely.", "info")
+    return redirect(url_for("admin_login"))
 
 
 # ============================================================================
@@ -242,11 +287,15 @@ def dashboard():
     current_rank = f"#{my_overall['rank']}" if my_overall else "Unranked"
     progress_pct = round((topics_completed / len(TOPICS)) * 100)
 
+    completed_ids = list(topic_bests.keys())
+    remaining_topics = [t for t in TOPICS if int(t["id"]) not in topic_bests]
+
     return render_template(
         "dashboard.html",
         prog_map=prog_map,
         topic_bests=topic_bests,
-        completed_ids=list(topic_bests.keys()),
+        completed_ids=completed_ids,
+        remaining_topics=remaining_topics,
         spins=spins,
         topics_by_id=TOPICS_BY_ID,
         rec=rec,
@@ -256,7 +305,7 @@ def dashboard():
         current_rank=current_rank,
         progress_pct=progress_pct,
         guide_mood="excited",
-        guide_message=f"Hi {stu['full_name'].split()[0]}! Click the glowing SPIN button to pick your grammar topic, or ask me any grammar doubt! 🎡",
+        guide_message=f"Hi {stu['full_name'].split()[0]}! Click the glowing SPIN button to pick your next uncompleted topic, or ask me for a grammar hint! 🎡",
     )
 
 
@@ -269,6 +318,9 @@ def api_record_spin():
     angle = float(data.get("angle", 0.0))
     if topic_id not in TOPICS_BY_ID:
         return jsonify({"error": "Invalid topic"}), 400
+    tlb = db.get_topic_leaderboard(topic_id, stu.get("access_token"))
+    if any(r["student_id"] == stu["id"] for r in tlb):
+        return jsonify({"error": "This topic is already completed and won't repeat on your wheel."}), 400
     row = db.record_spin(stu["id"], topic_id, angle, stu.get("access_token"))
     return jsonify({"ok": True, "spin": row, "topic": TOPICS_BY_ID[topic_id]})
 
@@ -494,14 +546,121 @@ def profile():
 @admin_required
 def admin_dashboard():
     stu = current_student()
-    overview = db.get_admin_overview(stu.get("access_token"))
+    search_query = request.args.get("q", "").strip()
+    overview = db.get_admin_overview(stu.get("access_token"), search_query=search_query)
     return render_template(
         "admin.html",
         overview=overview,
+        search_query=search_query,
         topics_by_id=TOPICS_BY_ID,
         email_provider=Config.email_provider(),
         guide_mood="happy",
-        guide_message="Welcome Admin! Manage students, inspect rankings, add questions, and review leaderboard alert logs here. 🛡️",
+        guide_message="Welcome Admin! Search students by name, email, or school, inspect full records, export CSV reports, and manage questions here. 🛡️",
+    )
+
+
+@app.route("/admin/student/<student_id>")
+@admin_required
+def admin_student_detail(student_id: str):
+    detail = db.get_admin_student_detail(student_id)
+    if not detail:
+        flash("Student record not found.", "error")
+        return redirect(url_for("admin_dashboard"))
+    return render_template(
+        "admin_student.html",
+        detail=detail,
+        topics_by_id=TOPICS_BY_ID,
+        guide_mood="study",
+        guide_message="Reviewing full student progress, quiz attempts, and spin history.",
+    )
+
+
+@app.route("/admin/student/<student_id>/edit", methods=["POST"])
+@admin_required
+def admin_edit_student(student_id: str):
+    full_name = request.form.get("full_name", "").strip()
+    student_class = request.form.get("student_class", "10th Standard").strip()
+    school_name = request.form.get("school_name", "").strip()
+    if len(full_name) < 2:
+        flash("Student name must be at least 2 characters.", "error")
+    else:
+        db.update_student_admin(student_id, full_name, student_class, school_name)
+        flash("Student details updated successfully! ✨", "success")
+    return redirect(_safe_next_url(request.form.get("return_to"), url_for("admin_student_detail", student_id=student_id)))
+
+
+@app.route("/admin/student/<student_id>/reset", methods=["POST"])
+@admin_required
+def admin_reset_student(student_id: str):
+    db.reset_student_progress(student_id)
+    flash("Student progress, quiz attempts, spin history, and leaderboard scores have been reset.", "info")
+    return redirect(_safe_next_url(request.form.get("return_to"), url_for("admin_student_detail", student_id=student_id)))
+
+
+@app.route("/admin/student/<student_id>/delete", methods=["POST"])
+@admin_required
+def admin_delete_student(student_id: str):
+    if db.delete_student(student_id):
+        flash("Student account and associated records deleted.", "info")
+    else:
+        flash("Cannot delete the protected administrator account.", "error")
+    return redirect(url_for("admin_dashboard"))
+
+
+@app.route("/admin/export/students.csv")
+@admin_required
+def admin_export_students_csv():
+    stu = current_student()
+    overview = db.get_admin_overview(stu.get("access_token"), search_query=request.args.get("q", ""))
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["Name", "Email", "Class", "School", "Status", "Rank", "Total Points", "Topics Completed", "Avg Accuracy (%)", "Quiz Attempts", "Spins", "Created At", "Last Activity"])
+    for s in overview["students"]:
+        writer.writerow([
+            s.get("full_name", ""),
+            s.get("email", ""),
+            s.get("student_class", ""),
+            s.get("school_name", ""),
+            "Active" if s.get("is_active") else "Disabled",
+            f"#{s['overall_rank']}" if s.get("overall_rank") else "Unranked",
+            s.get("total_points", 0),
+            s.get("topics_completed", 0),
+            s.get("avg_accuracy", 0),
+            s.get("total_attempts", 0),
+            s.get("spins_count", 0),
+            s.get("created_at", ""),
+            s.get("last_activity", ""),
+        ])
+    return Response(
+        buf.getvalue(),
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=grammar_quest_students.csv"},
+    )
+
+
+@app.route("/admin/export/leaderboard.csv")
+@admin_required
+def admin_export_leaderboard_csv():
+    stu = current_student()
+    rows = db.get_overall_leaderboard(stu.get("access_token"))
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["Rank", "Student Name", "School", "Class", "Total Points", "Topics Completed", "Avg Accuracy (%)", "Total Best Time (s)"])
+    for r in rows:
+        writer.writerow([
+            r.get("rank", ""),
+            r.get("student_name", ""),
+            r.get("school_name", ""),
+            r.get("student_class", ""),
+            r.get("total_points", 0),
+            r.get("topics_completed", 0),
+            r.get("average_accuracy", 0),
+            r.get("total_best_time_seconds", 0),
+        ])
+    return Response(
+        buf.getvalue(),
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=grammar_quest_leaderboard.csv"},
     )
 
 
@@ -522,7 +681,7 @@ def admin_toggle_student(student_id: str):
     active = request.form.get("active") == "1"
     db.toggle_student_active(student_id, active)
     flash("Student status updated.", "success")
-    return redirect(url_for("admin_dashboard"))
+    return redirect(_safe_next_url(request.form.get("return_to"), url_for("admin_dashboard")))
 
 
 @app.route("/admin/question/add", methods=["POST"])
