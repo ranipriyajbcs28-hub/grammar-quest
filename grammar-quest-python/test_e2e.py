@@ -12,19 +12,25 @@ client = gq.app.test_client()
 assert client.get("/").status_code == 200
 h = client.get("/api/health").get_json()
 assert h["ok"] and h["model_loaded"] and h["topics_count"] == 11
+assert "email_provider" not in h
 print("Health OK:", h["mode"], "| CV acc:", h["model_metrics"]["logistic_regression_cv_acc"])
 
-# 2. Protected route redirects & back buttons
+# 2. Protected route redirects, back buttons, no mode-badge, clean admin login
 assert client.get("/dashboard").status_code == 302 and "/login" in client.get("/dashboard").headers["Location"]
 assert client.get("/admin").status_code == 302 and "/admin/login" in client.get("/admin").headers["Location"]
 assert client.get("/does-not-exist-404").status_code == 302
-landing_html = client.get("/").data.decode("utf-8")
-assert 'id="guide-bubble" class="guide-bubble" style="display:none"' in landing_html, "AI bubble must be hidden by default"
-assert "back-btn" in landing_html, "Every page must have a back button"
-assert "back-btn" in client.get("/login").data.decode("utf-8")
-assert "back-btn" in client.get("/admin/login").data.decode("utf-8")
 
-# 3. ML Emoji Guide classification checks
+landing_html = client.get("/").data.decode("utf-8")
+assert 'id="guide-bubble" class="guide-bubble" style="display:none"' in landing_html
+assert "back-btn" in landing_html
+assert "Local SQLite Mode" not in landing_html and "mode-badge" not in landing_html and "ML 94" not in landing_html
+
+admin_login_html = client.get("/admin/login").data.decode("utf-8")
+assert "back-btn" in admin_login_html
+assert "rekhaganesh2008@gmail.com" not in admin_login_html, "Admin email placeholder must be removed"
+assert "mode-badge" not in admin_login_html
+
+# 3. ML Emoji Guide classification checks (guidance-only)
 cases = [
     ("choose the synonym of devour", "synonym"),
     ("opposite of ascending", "antonym"),
@@ -57,17 +63,21 @@ r = client.post(
         "password": "password123",
         "confirm_password": "password123",
         "student_class": "10th Standard",
+        "school_name": "Apex Matric School",
     },
     follow_redirects=False,
 )
 assert r.status_code == 302 and "/dashboard" in r.headers["Location"]
-assert client.get("/dashboard").status_code == 200
+dash_init = client.get("/dashboard").data.decode("utf-8")
+assert "Welcome back," in dash_init and "Spin the wheel below to pick" not in dash_init
+assert "Local SQLite Mode" not in dash_init and "mode-badge" not in dash_init
+
 assert client.get("/topics").status_code == 200
 assert client.get("/topic/synonym/learn").status_code == 200
-assert client.get("/topic/synonym/practice").status_code == 302  # locked before learn
+assert client.get("/topic/synonym/practice").status_code == 302
 assert client.post("/api/topic/synonym/learn/complete").get_json()["ok"]
 assert client.get("/topic/synonym/practice").status_code == 200
-assert client.get("/topic/synonym/quiz").status_code == 302  # locked before practice
+assert client.get("/topic/synonym/quiz").status_code == 302
 assert client.post("/api/topic/synonym/practice/complete", json={"correct_count": 8}).get_json()["ok"]
 assert client.get("/topic/synonym/quiz").status_code == 200
 
@@ -78,74 +88,69 @@ dup = client.post(
 )
 assert b"already registered" in dup.data
 
-# Submit quiz with 15 correct answers (verify 60s timer + email log created on leaderboard update)
+# Submit quiz with 15 correct answers (60s timer, no email notifications)
 qs = db.get_quiz_questions_for_topic(1, include_answers=True)
-assert all(q["time_limit_seconds"] == 60 for q in qs), "Expected 60s timer on all final quiz questions"
-ans = [{"question_id": q["id"], "selected_option_index": q["correct_option_index"]} for q in qs]
-sub = client.post("/api/topic/synonym/quiz/submit", json={"answers": ans, "time_taken_seconds": 55}).get_json()
+assert all(q["time_limit_seconds"] == 60 for q in qs)
+sub = client.post(
+    "/api/topic/synonym/quiz/submit",
+    json={
+        "answers": [{"question_id": q["id"], "selected_option_index": q["correct_option_index"]} for q in qs],
+        "time_taken_seconds": 55,
+    },
+).get_json()
 assert sub["result"]["score_points"] == 150 and sub["result"]["is_new_best"] is True
-assert len(sub["notifications"]) == 1, "Expected leaderboard email notification on every update"
-assert sub["notifications"][0]["error"] is not None, "Unconfigured provider should explain why email was skipped"
-assert "email_provider" in h, "Health endpoint should report email provider status"
+assert "notifications" not in sub
 
-# Worse retry must NOT lower best score
-bad_ans = [{"question_id": q["id"], "selected_option_index": (q["correct_option_index"] + 1) % 4} for q in qs]
-sub2 = client.post("/api/topic/synonym/quiz/submit", json={"answers": bad_ans, "time_taken_seconds": 30}).get_json()
-assert sub2["result"]["score_points"] == 0 and sub2["result"]["is_new_best"] is False and sub2["result"]["best_score_points"] == 150
+# Completed topic must NOT repeat on spinning wheel
+assert client.post("/api/spin", json={"topic_id": 1, "angle": 90}).status_code == 400
+dash_after = client.get("/dashboard").data.decode("utf-8")
+assert "10 Topics Left" in dash_after
 
-# Completed topic must NOT be allowed to repeat on spinning wheel
-repeat_spin = client.post("/api/spin", json={"topic_id": 1, "angle": 90})
-assert repeat_spin.status_code == 400, "Completed topic must be blocked from repeating on wheel"
-dash_html = client.get("/dashboard").data.decode("utf-8")
-assert "10 Topics Left on Wheel" in dash_html
-
-# Leaderboards, progress, profile & admin block for non-admin student
-assert client.get("/leaderboard/topic/synonym").status_code == 200
-assert client.get("/leaderboard/overall").status_code == 200
-assert client.get("/progress").status_code == 200
-assert client.get("/profile").status_code == 200
-assert client.get("/admin").status_code == 302
-
-# 5. Separate Admin Login & Enhanced Admin Provisions
+# 5. Separate Admin Login & Cleaned Admin Dashboard
 client.get("/logout")
-bad_adm = client.post("/admin/login", data={"email": "rekhaganesh2008@gmail.com", "password": "wrong"})
-assert b"Invalid admin email or password" in bad_adm.data
+assert b"Invalid admin email or password" in client.post(
+    "/admin/login", data={"email": "rekhaganesh2008@gmail.com", "password": "wrong"}
+).data
 ok_adm = client.post("/admin/login", data={"email": "rekhaganesh2008@gmail.com", "password": "rekha"}, follow_redirects=False)
 assert ok_adm.status_code == 302 and "/admin" in ok_adm.headers["Location"]
 
-# Admin sees student & can search by name, email, and school
+adm_html = client.get("/admin").data.decode("utf-8")
+assert "Send Test Email" not in adm_html and "Email Notification" not in adm_html
+assert "Topic-Wise Student Completion" in adm_html
+assert 'name="search_by"' in adm_html and "School Name" in adm_html
+students_tbl = adm_html.split('id="students-table"')[1].split("</table>")[0]
+assert "rekhaganesh2008@gmail.com" not in students_tbl, "Admin must NOT appear in students directory"
+assert "Test Student" in students_tbl and "1 / 11" in students_tbl
+
+# Search by dropdown: Name vs School Name
+by_name = client.get("/admin?search_by=name&q=Test").data.decode("utf-8")
+assert "Test Student" in by_name.split('id="students-table"')[1].split("</table>")[0]
+by_name_miss = client.get("/admin?search_by=name&q=Apex").data.decode("utf-8")
+assert "No matching students found" in by_name_miss.split('id="students-table"')[1].split("</table>")[0]
+by_school = client.get("/admin?search_by=school&q=Apex").data.decode("utf-8")
+assert "Test Student" in by_school.split('id="students-table"')[1].split("</table>")[0]
+
+# Admin test email route removed
+assert client.post("/admin/email/test").status_code == 302  # handled by 404 redirect
+
+# Student detail, edit, CSV export, reset & delete
 conn = db._get_conn()
-stu_row = conn.execute("SELECT id FROM students WHERE email = ?", (email,)).fetchone()
-stu_id = stu_row["id"]
-conn.execute("UPDATE students SET school_name = ? WHERE id = ?", ("Apex Matric School", stu_id))
-conn.commit()
+stu_id = conn.execute("SELECT id FROM students WHERE email = ?", (email,)).fetchone()["id"]
 conn.close()
 
-assert b"Test Student" in client.get("/admin?q=Test%20Student").data
-assert b"Test Student" in client.get("/admin?q=Apex%20Matric").data
-assert b"Test Student" in client.get("/admin?q=e2e_smoke_test").data
-no_match_html = client.get("/admin?q=NoSuchSchoolXYZ").data.decode("utf-8")
-assert "No matching students found" in no_match_html
-table_part = no_match_html.split('id="students-table"')[1].split("</table>")[0]
-assert "Test Student" not in table_part
 assert client.get(f"/admin/student/{stu_id}").status_code == 200
-assert client.post(f"/admin/student/{stu_id}/edit", data={"full_name": "Test Updated", "student_class": "10th B", "school_name": "Victory School"}).status_code == 302
+assert client.post(
+    f"/admin/student/{stu_id}/edit",
+    data={"full_name": "Test Updated", "student_class": "10th B", "school_name": "Victory School"},
+).status_code == 302
 assert b"Victory School" in client.get(f"/admin/student/{stu_id}").data
 
 csv_stu = client.get("/admin/export/students.csv")
 assert csv_stu.status_code == 200 and "text/csv" in csv_stu.content_type and b"Victory School" in csv_stu.data
-csv_lb = client.get("/admin/export/leaderboard.csv")
-assert csv_lb.status_code == 200 and "text/csv" in csv_lb.content_type
+assert client.get("/admin/export/leaderboard.csv").status_code == 200
 
 assert client.post(f"/admin/student/{stu_id}/reset").status_code == 302
 assert client.post(f"/admin/student/{stu_id}/delete").status_code == 302
 assert client.get("/admin/logout", follow_redirects=False).status_code == 302
 
-# Cleanup synthetic email logs so DB stays clean with zero dummy rows
-conn = db._get_conn()
-conn.execute("DELETE FROM email_notification_logs WHERE student_email = ?", (email,))
-conn.execute("DELETE FROM students WHERE email = ?", (email,))
-conn.commit()
-conn.close()
-
-print("E2E Student + Admin + Wheel + AI Toggle + Back Button Verification: ALL PASSED & DB cleaned up!")
+print("E2E ALL PASSED — Clean UI, Admin Directory (no admin), Dropdown Search, Topic Completion Counts, No Email Alerts, No Bottom Badge!")

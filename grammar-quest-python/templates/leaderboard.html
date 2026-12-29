@@ -3,11 +3,7 @@
 {% block content %}
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
   <div>
-    <div class="pill mb-1">{{ '🥇 Topic-Wise Leaderboard' if mode == 'topic' else '👑 Overall Leaderboard' }}</div>
-    <h1 style="margin:4px 0 0;font-size:2rem">{{ topic.name if mode == 'topic' else 'Grammar Quest Champions' }}</h1>
-    <p class="text-dim" style="font-size:0.84rem;margin:4px 0 0">
-      {{ 'Ranked by best valid score (fastest completion time breaks ties). Real database records only.' if mode == 'topic' else 'Calculated from best valid score across all 11 topics (max 1,650 pts).' }}
-    </p>
+    <h1 style="margin:0;font-size:2rem">{{ topic.name if mode == 'topic' else 'Overall Leaderboard' }}</h1>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     {% if mode == 'topic' %}

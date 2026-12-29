@@ -918,21 +918,38 @@ def log_email_event(event: dict) -> None:
 # Admin Data Helpers (Strictly verified server-side!)
 # ============================================================================
 
-def get_admin_overview(token: str | None = None, search_query: str = "") -> dict[str, Any]:
+def get_admin_overview(token: str | None = None, search_query: str = "", search_by: str = "name") -> dict[str, Any]:
     raw = load_content()
     q = (search_query or "").strip().lower()
+    mode = (search_by or "name").strip().lower()
+    if mode not in ("name", "school"):
+        mode = "name"
+
+    def _matches_search(row: dict) -> bool:
+        if not q:
+            return True
+        if mode == "school":
+            return q in str(row.get("school_name") or "").lower()
+        return q in str(row.get("full_name") or "").lower()
 
     if Config.supabase_enabled() and Config.SUPABASE_SERVICE_ROLE_KEY:
-        _, students = _sb_request("GET", "/rest/v1/students?select=*&order=created_at.desc", use_service_key=True)
+        _, students_raw = _sb_request("GET", "/rest/v1/students?select=*&order=created_at.desc", use_service_key=True)
         _, attempts = _sb_request("GET", "/rest/v1/quiz_attempts?select=*&order=completed_at.desc&limit=200", use_service_key=True)
-        _, logs = _sb_request("GET", "/rest/v1/email_notification_logs?select=*&order=sent_at.desc&limit=100", use_service_key=True)
         overall_lb = get_overall_leaderboard(token)
         lb_by_sid = {r["student_id"]: r for r in overall_lb}
-        enriched = []
-        for s in (students if isinstance(students, list) else []):
+
+        # Exclude admin account(s) from student directory
+        students_only = [
+            s for s in (students_raw if isinstance(students_raw, list) else [])
+            if not s.get("is_admin") and str(s.get("email") or "").lower() != Config.ADMIN_EMAIL
+        ]
+        student_id_set = {s["id"] for s in students_only}
+
+        enriched_all = []
+        for s in students_only:
             lb = lb_by_sid.get(s["id"], {})
             s_attempts = [a for a in (attempts or []) if a.get("student_id") == s["id"]]
-            row = {
+            enriched_all.append({
                 **s,
                 "topics_completed": int(lb.get("topics_completed") or 0),
                 "total_points": int(lb.get("total_points") or 0),
@@ -943,24 +960,39 @@ def get_admin_overview(token: str | None = None, search_query: str = "") -> dict
                 "learn_count": 0,
                 "practice_count": 0,
                 "last_activity": s_attempts[0].get("completed_at") if s_attempts else s.get("created_at"),
-            }
-            if not q or any(q in str(row.get(k) or "").lower() for k in ("full_name", "email", "school_name", "student_class")):
-                enriched.append(row)
-        schools = {str(s.get("school_name") or "").strip().lower() for s in enriched if (s.get("school_name") or "").strip()}
+            })
+
+        filtered = [r for r in enriched_all if _matches_search(r)]
+        topic_stats = []
+        for t in raw["topics"]:
+            tlb = [r for r in get_topic_leaderboard(int(t["id"]), token) if r.get("student_id") in student_id_set]
+            topic_stats.append({
+                "id": t["id"],
+                "wheelOrder": t["wheelOrder"],
+                "name": t["name"],
+                "slug": t["slug"],
+                "color": t["color"],
+                "students_completed": len(tlb),
+                "learn_completed": 0,
+                "practice_completed": 0,
+                "avg_score": round(sum(float(r.get("best_score_points") or 0) for r in tlb) / len(tlb), 1) if tlb else 0,
+            })
+
+        schools = {str(s.get("school_name") or "").strip().lower() for s in enriched_all if (s.get("school_name") or "").strip()}
         return {
-            "students": enriched,
-            "all_students_count": len(students) if isinstance(students, list) else 0,
+            "students": filtered,
+            "all_students_count": len(enriched_all),
             "attempts": attempts if isinstance(attempts, list) else [],
-            "email_logs": logs if isinstance(logs, list) else [],
-            "overall_leaderboard": overall_lb,
+            "overall_leaderboard": [r for r in overall_lb if r.get("student_id") in student_id_set],
+            "topic_stats": topic_stats,
             "topics": raw["topics"],
             "custom_questions": [],
             "stats": {
-                "total_students": len(students) if isinstance(students, list) else 0,
-                "active_students": sum(1 for s in (students or []) if s.get("is_active")),
+                "total_students": len(enriched_all),
+                "active_students": sum(1 for s in enriched_all if s.get("is_active")),
                 "total_schools": len(schools),
-                "total_attempts": len(attempts or []),
-                "avg_points": round(sum(r["total_points"] for r in enriched) / len(enriched), 1) if enriched else 0,
+                "total_attempts": sum(s["total_attempts"] for s in enriched_all),
+                "avg_points": round(sum(r["total_points"] for r in enriched_all) / len(enriched_all), 1) if enriched_all else 0,
             },
         }
 
@@ -969,21 +1001,25 @@ def get_admin_overview(token: str | None = None, search_query: str = "") -> dict
         all_students = [
             dict(r)
             for r in conn.execute(
-                "SELECT id, full_name, email, student_class, school_name, avatar_color, is_active, is_admin, created_at FROM students ORDER BY created_at DESC"
+                "SELECT id, full_name, email, student_class, school_name, avatar_color, is_active, is_admin, created_at FROM students WHERE is_admin = 0 AND lower(email) != ? ORDER BY created_at DESC",
+                (Config.ADMIN_EMAIL,),
             ).fetchall()
         ]
+        student_id_set = {s["id"] for s in all_students}
         attempts = [
             dict(r)
             for r in conn.execute(
-                "SELECT qa.*, s.full_name AS student_name, s.email AS student_email, s.school_name FROM quiz_attempts qa JOIN students s ON s.id = qa.student_id ORDER BY qa.completed_at DESC LIMIT 200"
+                "SELECT qa.*, s.full_name AS student_name, s.email AS student_email, s.school_name FROM quiz_attempts qa JOIN students s ON s.id = qa.student_id WHERE s.is_admin = 0 AND lower(s.email) != ? ORDER BY qa.completed_at DESC LIMIT 200",
+                (Config.ADMIN_EMAIL,),
             ).fetchall()
         ]
-        logs = [dict(r) for r in conn.execute("SELECT * FROM email_notification_logs ORDER BY sent_at DESC LIMIT 100").fetchall()]
         custom_qs = [dict(r) for r in conn.execute("SELECT * FROM custom_quiz_questions ORDER BY created_at DESC").fetchall()]
         for cq in custom_qs:
             cq["options"] = json.loads(cq["options_json"])
 
-        overall_lb = get_overall_leaderboard()
+        overall_lb = [r for r in get_overall_leaderboard() if r.get("student_id") in student_id_set]
+        for idx, r in enumerate(overall_lb, start=1):
+            r["rank"] = idx
         lb_by_sid = {r["student_id"]: r for r in overall_lb}
 
         prog_counts = {
@@ -1030,32 +1066,68 @@ def get_admin_overview(token: str | None = None, search_query: str = "") -> dict
                 }
             )
 
-        if q:
-            filtered = [
-                r
-                for r in enriched_all
-                if any(q in str(r.get(k) or "").lower() for k in ("full_name", "email", "school_name", "student_class"))
-            ]
-        else:
-            filtered = enriched_all
+        filtered = [r for r in enriched_all if _matches_search(r)]
 
-        non_admin_students = [r for r in enriched_all if not r.get("is_admin")]
+        # Topic-wise student completion counts (excluding admin)
+        topic_lb_agg = {
+            int(r["topic_id"]): dict(r)
+            for r in conn.execute(
+                """
+                SELECT tl.topic_id, COUNT(*) AS completed_cnt, ROUND(AVG(tl.best_score_points), 1) AS avg_score
+                FROM topic_leaderboard tl
+                JOIN students s ON s.id = tl.student_id
+                WHERE s.is_admin = 0 AND lower(s.email) != ?
+                GROUP BY tl.topic_id
+                """,
+                (Config.ADMIN_EMAIL,),
+            ).fetchall()
+        }
+        topic_prog_agg = {
+            int(r["topic_id"]): dict(r)
+            for r in conn.execute(
+                """
+                SELECT tp.topic_id, SUM(tp.learn_completed) AS learn_cnt, SUM(tp.practice_completed) AS prac_cnt
+                FROM topic_progress tp
+                JOIN students s ON s.id = tp.student_id
+                WHERE s.is_admin = 0 AND lower(s.email) != ?
+                GROUP BY tp.topic_id
+                """,
+                (Config.ADMIN_EMAIL,),
+            ).fetchall()
+        }
+        topic_stats = []
+        for t in raw["topics"]:
+            tid = int(t["id"])
+            la = topic_lb_agg.get(tid, {})
+            pa = topic_prog_agg.get(tid, {})
+            topic_stats.append({
+                "id": tid,
+                "wheelOrder": t["wheelOrder"],
+                "name": t["name"],
+                "slug": t["slug"],
+                "color": t["color"],
+                "students_completed": int(la.get("completed_cnt") or 0),
+                "learn_completed": int(pa.get("learn_cnt") or 0),
+                "practice_completed": int(pa.get("prac_cnt") or 0),
+                "avg_score": float(la.get("avg_score") or 0),
+            })
+
         schools = {str(r.get("school_name") or "").strip().lower() for r in enriched_all if (r.get("school_name") or "").strip()}
         return {
             "students": filtered,
             "all_students_count": len(enriched_all),
             "attempts": attempts,
-            "email_logs": logs,
             "overall_leaderboard": overall_lb,
+            "topic_stats": topic_stats,
             "topics": raw["topics"],
             "custom_questions": custom_qs,
             "stats": {
-                "total_students": len(non_admin_students),
-                "active_students": sum(1 for s in non_admin_students if s.get("is_active")),
+                "total_students": len(enriched_all),
+                "active_students": sum(1 for s in enriched_all if s.get("is_active")),
                 "total_schools": len(schools),
                 "total_attempts": len(attempts),
-                "avg_points": round(sum(r["total_points"] for r in non_admin_students) / len(non_admin_students), 1)
-                if non_admin_students
+                "avg_points": round(sum(r["total_points"] for r in enriched_all) / len(enriched_all), 1)
+                if enriched_all
                 else 0,
             },
         }

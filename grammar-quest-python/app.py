@@ -28,7 +28,6 @@ from flask import (
 
 from config import Config
 import db
-import emailer
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = Config.SECRET_KEY
@@ -450,12 +449,7 @@ def api_quiz_submit(slug: str):
     time_taken = int(data.get("time_taken_seconds") or 60)
 
     result = db.submit_quiz_attempt(stu, topic, answers, time_taken)
-    notifications = []
-    try:
-        notifications = emailer.dispatch_leaderboard_emails(result, stu.get("access_token"))
-    except Exception as exc:
-        print(f"[EMAIL] Unexpected error dispatching leaderboard email: {exc}", flush=True)
-    return jsonify({"ok": True, "result": result, "notifications": notifications})
+    return jsonify({"ok": True, "result": result})
 
 
 # ============================================================================
@@ -547,15 +541,18 @@ def profile():
 def admin_dashboard():
     stu = current_student()
     search_query = request.args.get("q", "").strip()
-    overview = db.get_admin_overview(stu.get("access_token"), search_query=search_query)
+    search_by = request.args.get("search_by", "name").strip().lower()
+    if search_by not in ("name", "school"):
+        search_by = "name"
+    overview = db.get_admin_overview(stu.get("access_token"), search_query=search_query, search_by=search_by)
     return render_template(
         "admin.html",
         overview=overview,
         search_query=search_query,
+        search_by=search_by,
         topics_by_id=TOPICS_BY_ID,
-        email_provider=Config.email_provider(),
         guide_mood="happy",
-        guide_message="Welcome Admin! Search students by name, email, or school, inspect full records, export CSV reports, and manage questions here. 🛡️",
+        guide_message="Admin dashboard ready. Search students by name or school name, inspect topic completion counts, and export CSV reports.",
     )
 
 
@@ -611,7 +608,11 @@ def admin_delete_student(student_id: str):
 @admin_required
 def admin_export_students_csv():
     stu = current_student()
-    overview = db.get_admin_overview(stu.get("access_token"), search_query=request.args.get("q", ""))
+    overview = db.get_admin_overview(
+        stu.get("access_token"),
+        search_query=request.args.get("q", ""),
+        search_by=request.args.get("search_by", "name"),
+    )
     buf = io.StringIO()
     writer = csv.writer(buf)
     writer.writerow(["Name", "Email", "Class", "School", "Status", "Rank", "Total Points", "Topics Completed", "Avg Accuracy (%)", "Quiz Attempts", "Spins", "Created At", "Last Activity"])
@@ -662,17 +663,6 @@ def admin_export_leaderboard_csv():
         mimetype="text/csv",
         headers={"Content-Disposition": "attachment; filename=grammar_quest_leaderboard.csv"},
     )
-
-
-@app.route("/admin/email/test", methods=["POST"])
-@admin_required
-def admin_test_email():
-    res = emailer.send_test_email()
-    if res["status"] == "sent":
-        flash(f"Test email sent successfully to {res['recipient']} via {res['provider'].upper()}! ✅", "success")
-    else:
-        flash(f"Test email {res['status']} ({res['provider']}): {res['error']}", "error")
-    return redirect(url_for("admin_dashboard"))
 
 
 @app.route("/admin/student/<student_id>/toggle", methods=["POST"])
@@ -798,7 +788,6 @@ def api_health():
             "ok": True,
             "backend": "python-flask",
             "mode": "supabase" if Config.supabase_enabled() else "local-sqlite",
-            "email_provider": Config.email_provider(),
             "model_loaded": MODEL_BUNDLE is not None,
             "model_metrics": MODEL_METRICS,
             "topics_count": len(TOPICS),

@@ -71,12 +71,6 @@
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Floating Connection Mode Badge -->
-  <div class="mode-badge" title="Database backend status">
-    {% if supabase_connected %}🟢 Supabase Connected{% else %}🟡 Local SQLite Mode{% endif %}
-    {% if model_loaded %} • 🧠 ML {{ (model_metrics.get('logistic_regression_cv_acc', 0) * 100) | round(1) }}%{% endif %}
-  </div>
-
   <!-- Animated Emoji Guide Mascot ("Grammy Owl") — bubble hidden until emoji is clicked -->
   <div class="emoji-guide-fab">
     <div id="guide-bubble" class="guide-bubble" style="display:none">
